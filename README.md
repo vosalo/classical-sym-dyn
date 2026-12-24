@@ -2,13 +2,8 @@
 
 A research formalization of two-sided one-dimensional shifts of finite type
 (edge shifts of finite nonnegative integer matrices), their dimension
-groups, sign–gyration obstructions, and conjugacy.
-
-**Status (24 December 2026): partial results, not a proof of general
-decidability.** The library gives checked conjugacy theorems on specific
-domains and a number of checked structural and arithmetic results.
-For arbitrary primitive matrices the solver still requires two
-unproved general inputs. The main formalization uses Lean 4.28.0 and
+groups, sign–gyration obstructions, and conjugacy, and some results.
+The main formalization uses Lean 4.28.0 and
 Std; the separate rational companion uses mathlib.
 
 See [RESULTS.md](RESULTS.md) for precise scope and theorem names.
