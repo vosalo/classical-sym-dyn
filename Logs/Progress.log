@@ -1,0 +1,70 @@
+IntegralCorrection.polynomial_delay {n : ℕ} (hn : 3 ≤ n) (l : ℕ) {U : Matrix (Fin n) (Fin n) (Polynomial ℤ)}
+  (p : Normal (Polynomial.X ^ (2 * l)) U) : Word (Polynomial.X ^ l) U
+IntegralCorrection.central {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι] {A B G H : Sq ι R} {d : R}
+  (hs : Spare ι) (gh : G * H = 1) (hg : H * G = 1) (cong : Congr d G 1) (w : Word 1 A) (inv : A * B = 1) :
+  Normal d (G * A * H * B)
+IntegralCorrection.aligned_iff {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι] {A B C : Sq ι R} {d : R}
+  (w : Word 1 B) (bc : B * C = 1) (cb : C * B = 1) : Aligned d A B ↔ Normal d (A * C)
+IntegralCorrection.Rotation.cycle (m i r : ℕ) (hi : 0 < i) (hr : r ≤ i) :
+  have t := Polynomial.X;
+  have q := 1 - t ^ i;
+  ∃ U V,
+    Word 1 U ∧
+      Word 1 V ∧
+        U * Rotation.F q = Rotation.F q * V ∧
+          Rotation.Acts q (t ^ (i - r)) U ∧
+            Congr (t ^ m) U 1 ∧
+              Congr (t ^ m) V 1 ∧ Normal (t ^ m) U ∧ Aligned (t ^ i) U (Rotation.ratioWord (t ^ r) (t ^ (i - r)) * V)
+SFTDimension.MissingPeriod.leastCutoff_spec {d : ℕ} {A : Mat d d} (h : Primitive A) (N : ℕ) :
+  (∃ m, MissingPeriod.leastCutoff A = some m ∧ m ≤ N) ↔ Cutoff (OrbitCount.count A) N
+SFTDimension.MissingPeriod.search_iff {d : ℕ} {A : Mat d d} (h : Primitive A) (hd : 1 < d)
+  (cs : List FiniteImage.Coset) :
+  MissingPeriod.search A cs = true ↔ ∃ C ∈ cs, ∃ w ⊆ C.alphabet, Feasible (OrbitCount.count A) fun i => C.total i w % i
+SFTDimension.Compression.sound.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [AddCommGroup X] [AddCommGroup Y] {T : AddAut X}
+  {U : AddAut Y} {D : AddSubgroup X} {E : AddSubgroup Y} {B l : ℕ} {R Γ : ℕ → AddAut Y} {h : X ≃+ Y}
+  (hD : Compression.Stable T D) (hE : Compression.Stable U E) (ht : Function.Semiconj ⇑h ⇑T ⇑U)
+  (rt : ∀ i < l, Commute (R i) U) (hc : Compression.Compatible R Γ l) (hl : Γ l = 1) (dh : Compression.Clears B D E h)
+  (dr : ∀ i < l, Compression.Clears B E E (R i))
+  (hf :
+    Compression.Carries (Compression.localAt B (Compression.unionTime hD))
+      (Compression.localAt B (Compression.unionTime hE)) (h.trans (Γ 0)))
+  (hs :
+    ∀ i < l,
+      Compression.Carries (Compression.localAt B (Compression.unionTime hE))
+        (Compression.localAt B (Compression.unionTime hE)) (Compression.step R Γ i)) :
+  Function.Semiconj ⇑(h.trans (Compression.dyadic R l)) ⇑T ⇑U ∧
+    Compression.Carries (Compression.unionTime hD) (Compression.unionTime hE) (h.trans (Compression.dyadic R l))
+SFTDimension.Compression.signed_sound.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {A : Type u_3} [AddCommGroup X]
+  [AddCommGroup Y] [AddCommGroup A] {T : AddAut X} {U : AddAut Y} {D : Compression.Node T} {E : Compression.Node U}
+  {B l : ℕ} {R Γ : ℕ → AddAut Y} {h : X ≃+ Y} {a : A} {w : ℕ → A} (hd : Compression.Generated D)
+  (he : Compression.Generated E) (hc : Compression.Compatible R Γ l) (hl : Γ l = 1)
+  (dh : Compression.Clears B (↑D) (↑E) h) (dr : ∀ i < l, Compression.Clears B (↑E) (↑E) (R i))
+  (c : Compression.BasisCosts D E A)
+  (b :
+    Compression.BasisCosts (Compression.extend (Compression.primeTo B) D) (Compression.extend (Compression.primeTo B) E)
+      A)
+  (start : c.start (h.trans (Compression.dyadic R l)) = b.start (h.trans (Compression.dyadic R l)))
+  (match_edge :
+    ∀ (F G : Compression.Node U),
+      (Compression.system U).Edge F G →
+        c.edge.value F G =
+          b.edge.value (Compression.extend (Compression.primeTo B) F) (Compression.extend (Compression.primeTo B) G))
+  (p : b.Scores (h.trans (Γ 0)) a) (q : ∀ i < l, b.LoopScores (Compression.step R Γ i) (w i)) :
+  Function.Semiconj ⇑(h.trans (Compression.dyadic R l)) ⇑T ⇑U ∧
+    Compression.Carries (Compression.unionTime ⋯) (Compression.unionTime ⋯) (h.trans (Compression.dyadic R l)) ∧
+      c.Scores (h.trans (Compression.dyadic R l)) (a + ∑ i ∈ Finset.range l, 2 ^ i • w i)
+'IntegralCorrection.polynomial_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralCorrection.delayed_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralCorrection.aligned_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralCorrection.Rotation.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.MissingPeriod.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.MissingPeriod.dyadic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.MissingPeriod.trace_eq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.MissingPeriod.shortAtGap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.MissingPeriod.allAfter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.MissingPeriod.search_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Compression.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Compression.restrict_time' depends on axioms: [propext, Quot.sound]
+'SFTDimension.Compression.Character.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Compression.relative_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Compression.signed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

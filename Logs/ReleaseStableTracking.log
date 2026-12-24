@@ -1,0 +1,12 @@
+'SFTDimension.StableSmallComm.four_exact' depends on axioms: [propext, Quot.sound]
+'SFTDimension.StableSmallComm.conjUpper' depends on axioms: [propext]
+'SFTDimension.StableSmallComm.conjLower' depends on axioms: [propext]
+'SFTDimension.StableSmallComm.stable_comm' does not depend on any axioms
+'SFTDimension.StableSmallComm.one_spare' depends on axioms: [propext]
+'SFTDimension.StableSmallComm.split_spare' depends on axioms: [propext]
+'SFTDimension.StableTrackingNorm.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.StableTrackingNorm.discrete_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.StableTrackingNorm.fixed_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.StableTrackingNorm.fixed_split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.StableTrackingNorm.integral_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.StableTrackingNorm.integral_fixed_split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

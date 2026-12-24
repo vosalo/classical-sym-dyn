@@ -1,0 +1,6 @@
+name = "SFTDimension"
+version = "0.1.0"
+defaultTargets = ["SFTDimension"]
+
+[[lean_lib]]
+name = "SFTDimension"

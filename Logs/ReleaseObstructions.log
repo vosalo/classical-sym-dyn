@@ -1,0 +1,67 @@
+SFTDimension.GapQuotient.onto (a : GapQuotient.Counts) (N : Nat) (y : GapQuotient.Row) :
+  ∃ x, ∀ (n : Nat), GapQuotient.gap a n → n ≤ N → GapQuotient.code a N x n = y n % ↑(GapQuotient.modulus a N n)
+SFTDimension.GapQuotient.kernel (a : GapQuotient.Counts) (N : Nat) (x : GapQuotient.Row) :
+  (∀ (n : Nat), GapQuotient.gap a n → n ≤ N → GapQuotient.code a N x n = 0) ↔ GapQuotient.Allowed a N x
+SFTDimension.GapQuotient.quotient (a : GapQuotient.Counts) (N : Nat) (x y : GapQuotient.Row) :
+  GapQuotient.Same a N x y ↔ GapQuotient.Allowed a N fun i => x i - y i
+SFTDimension.GapQuotient.test (a : GapQuotient.Counts) (N : Nat) (x : GapQuotient.Row) (cut : Cutoff a N) :
+  BitScan.run (BitScan.encode a (GapQuotient.digits x)) N = true ↔
+    ∀ (i : Nat), GapQuotient.gap a i → i ≤ N → GapQuotient.code a N x i = 0
+SFTDimension.GapQuotient.congruent {a : GapQuotient.Counts} {N d : Nat} {A : Mat d d} (χ : Characters A) (U V : Iso A A)
+  (cut : Cutoff a N) : GapQuotient.Same a N (GapQuotient.row χ U) (GapQuotient.row χ V) ↔ Admissible a χ (remove U V)
+SFTDimension.CoupledObstruction.individually_of_support {a c : Nat → Nat}
+  (support : ∀ (n : Nat), 2 ≤ n → c n ≠ 0 → ∃ d, d % 2 = 1 ∧ n = 2 * d ∧ c n = d ∧ 2 ≤ a d) :
+  CoupledObstruction.Individually a c
+SFTDimension.CoupledObstruction.incompatible {a c : Nat → Nat} {d : Nat} (odd : d % 2 = 1) (gap₂ : a (2 * d) = 0)
+  (gap₄ : a (4 * d) = 0) (chi₂ : c (2 * d) = d) (chi₄ : c (4 * d) = 0) : ¬Feasible a c
+SFTDimension.CoupledObstruction.not_image {m : Nat} {A : Mat m m} (U : Iso A A) {d : Nat} (odd : d % 2 = 1)
+  (g₂ : OrbitCount.count A (2 * d) = 0) (g₄ : OrbitCount.count A (4 * d) = 0) (c₂ : Signed.chi U (2 * d) = d)
+  (c₄ : Signed.chi U (4 * d) = 0) : ¬InImage U
+SFTDimension.CoupledObstruction.separate {m r : Nat} {A : Mat m m} (d : Fin r → Nat) (U : (Fin r → Bool) → Iso A A)
+  (odd : ∀ (i : Fin r), d i % 2 = 1) (g₂ : ∀ (i : Fin r), OrbitCount.count A (2 * d i) = 0)
+  (g₄ : ∀ (i : Fin r), OrbitCount.count A (4 * d i) = 0)
+  (c₂ : ∀ (b : Fin r → Bool) (i : Fin r), Signed.chi (U b) (2 * d i) = if b i = true then d i else 0)
+  (c₄ : ∀ (b : Fin r → Bool) (i : Fin r), Signed.chi (U b) (4 * d i) = 0) {b c : Fin r → Bool}
+  (h : InImage (remove (U b) (U c))) : b = c
+SFTDimension.Signed.triangular_diagonal_keep {d : Nat} {U V : Mat d d} (f : Fin d → Nat)
+  (hu : ∀ (i j : Fin d), 0 < Bipartite.mult U i j → f i ≤ f j)
+  (hv : ∀ (i j : Fin d), 0 < Bipartite.mult V i j → f i ≤ f j) :
+  ∃ E D,
+    ∀ (m : Nat) (i : Fin (OrbitCount.count (U.thenM V) m)),
+      (E.prod D).active m (OrbitCount.representative (U.thenM V) m i) = true
+SFTDimension.Signed.cost_diagonal {d n : Nat} (f : Fin d → Nat) (F G F₀ G₀ : Signed.ZMat d d)
+  (hf : ∀ (i j : Fin d), f j < f i → F.entry i j = 0) (hg : ∀ (i j : Fin d), f j < f i → G.entry i j = 0)
+  (df : ∀ (i j : Fin d), F₀.entry i j = if f i = f j then F.entry i j else 0)
+  (dg : ∀ (i j : Fin d), G₀.entry i j = if f i = f j then G.entry i j else 0) (hn : 0 < n) :
+  Signed.cost F G n = Signed.cost F₀ G₀ n
+SFTDimension.Signed.sg_shift {d n : Nat} {A : Mat d d} (F : BlockIso A A) (h : ∀ (x : Point A), F.act x = x.shift 1)
+  (hn : 0 < n) : Periodic.sg (PeriodicAction.action F) n = OrbitCount.count A n % n
+SFTDimension.Signed.cost_time_nonnegative {d n : Nat} (A : Mat d d) (hn : 0 < n) :
+  Signed.cost (Signed.integral A) (Signed.integral (Mat.id d)) n = OrbitCount.count A n % n
+SFTDimension.Signed.signedCount_trace {d : Nat} (T : Signed.ZMat d d) (k : Nat) (hk : 0 < k) :
+  Signed.trZ (T.iter k) = Signed.signedTotal (Signed.signedCount T) k
+SFTDimension.Signed.cost_time_signed {d n : Nat} (T : Signed.ZMat d d) (a : Nat → Int) (hn : 0 < n)
+  (trace : ∀ (k : Nat), 0 < k → k ≤ n → Signed.trZ (T.iter k) = Signed.signedTotal a k) :
+  ↑(Signed.cost T (Signed.integral (Mat.id d)) n) = a n % ↑n
+SFTDimension.Signed.cost_time_exact {d n : Nat} (T : Signed.ZMat d d) (hn : 0 < n) :
+  ↑(Signed.cost T (Signed.integral (Mat.id d)) n) = Signed.signedCount T n % ↑n
+SFTDimension.Signed.cost_time_trace_invariant {d n e : Nat} (T : Signed.ZMat d d) (W : Signed.ZMat e e) (hn : 0 < n)
+  (trace : ∀ (k : Nat), 0 < k → k ≤ n → Signed.trZ (T.iter k) = Signed.trZ (W.iter k)) :
+  Signed.cost T (Signed.integral (Mat.id d)) n = Signed.cost W (Signed.integral (Mat.id e)) n
+SFTDimension.Signed.cost_time_power {d n : Nat} (T V : Signed.ZMat d d) (tv : T.mul V = Signed.integral (Mat.id d))
+  (vt : V.mul T = Signed.integral (Mat.id d)) (k : Nat) (hn : 0 < n) :
+  Signed.cost (T.iter (k + 1)) (V.iter k) n = (k + 1) * Signed.cost T (Signed.integral (Mat.id d)) n % n
+SFTDimension.Signed.reflection_time_cost {m d n : Nat} (T V : Signed.ZMat m m) (hd : 0 < d)
+  (tv : T.mul V = Signed.integral (Mat.id m)) (vt : V.mul T = Signed.integral (Mat.id m)) (hn : 0 < n)
+  (tr : ∀ (k : Nat), 0 < k → k ≤ n → Signed.trZ (T.iter k) = Signed.signedTotal (Signed.reflectionCounts d) k) :
+  Signed.cost (T.iter d) (V.iter (d - 1)) n = if n = 2 * d then d else 0
+'SFTDimension.GapQuotient.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.CoupledObstruction.individually_of_support' depends on axioms: [propext, Quot.sound]
+'SFTDimension.CoupledObstruction.incompatible' depends on axioms: [propext, Quot.sound]
+'SFTDimension.CoupledObstruction.not_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.CoupledObstruction.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Signed.cost_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Signed.signedCount_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Signed.cost_time_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Signed.cost_time_trace_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Signed.reflection_time_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

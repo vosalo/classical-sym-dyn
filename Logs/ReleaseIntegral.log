@@ -1,0 +1,110 @@
+SFTDimension.Unmarked.correct {d e : Nat} {A : Mat d d} {B : Mat e e} {χ : Iso A B → Nat → Nat}
+  {cs : List FiniteImage.Coset} (ha : Primitive A) (hb : Primitive B) (arith : Unmarked.Arithmetic χ cs)
+  (nec : Decision.Necessity (OrbitCount.count A) χ)
+  (build :
+    ∀ (U : Iso A B),
+      Feasible (OrbitCount.count A) (χ U) → Nonempty (Unmarked.Comparison A B (OrbitCount.count A) (χ U))) :
+  Unmarked.test A B cs = true ↔ Topology.Conjugate A B
+structure SFTDimension.Unmarked.Arithmetic {d e : Nat} {A : Mat d d} {B : Mat e e} (χ : Iso A B → Nat → Nat)
+  (cs : List FiniteImage.Coset) : Prop
+number of parameters: 6
+fields:
+  SFTDimension.Unmarked.Arithmetic.real : ∀ (C : FiniteImage.Coset),
+      C ∈ cs →
+        ∀ (w : List FiniteImage.Coset.Letter),
+          w ⊆ C.alphabet → ∃ U, FiniteImage.Agrees (OrbitCount.counts A) (OrbitCount.count A) C w (χ U)
+  SFTDimension.Unmarked.Arithmetic.all : ∀ (U : Iso A B),
+      ∃ C, C ∈ cs ∧ ∃ w, w ⊆ C.alphabet ∧ FiniteImage.Agrees (OrbitCount.counts A) (OrbitCount.count A) C w (χ U)
+constructor:
+  SFTDimension.Unmarked.Arithmetic.mk {d e : Nat} {A : Mat d d} {B : Mat e e} {χ : Iso A B → Nat → Nat}
+    {cs : List FiniteImage.Coset}
+    (real :
+      ∀ (C : FiniteImage.Coset),
+        C ∈ cs →
+          ∀ (w : List FiniteImage.Coset.Letter),
+            w ⊆ C.alphabet → ∃ U, FiniteImage.Agrees (OrbitCount.counts A) (OrbitCount.count A) C w (χ U))
+    (all :
+      ∀ (U : Iso A B),
+        ∃ C, C ∈ cs ∧ ∃ w, w ⊆ C.alphabet ∧ FiniteImage.Agrees (OrbitCount.counts A) (OrbitCount.count A) C w (χ U)) :
+    Unmarked.Arithmetic χ cs
+structure SFTDimension.Unmarked.Comparison {d e : Nat} (A : Mat d d) (B : Mat e e) (a c : Nat → Nat) : Type 1
+number of parameters: 6
+fields:
+  SFTDimension.Unmarked.Comparison.T : Relative.Tower
+  SFTDimension.Unmarked.Comparison.m : Nat
+  SFTDimension.Unmarked.Comparison.k : Nat
+  SFTDimension.Unmarked.Comparison.gap : 2 * self.m + 2 < self.k
+  SFTDimension.Unmarked.Comparison.delta : self.T.B self.k
+  SFTDimension.Unmarked.Comparison.isolated : Relative.Plan a self.m → self.T.B self.k
+  SFTDimension.Unmarked.Comparison.signed : self.T.Reads self.m self.delta c
+  SFTDimension.Unmarked.Comparison.auxiliary : ∀ (p : Relative.Plan a self.m),
+      self.T.Reads self.m (self.isolated p) (Periodic.sg p.action)
+  SFTDimension.Unmarked.Comparison.graph : ∀ (p : Relative.Plan a self.m),
+      self.T.down self.m self.k ⋯ self.delta = self.T.down self.m self.k ⋯ (self.isolated p) →
+        ∃ D, d ≤ D ∧ e ≤ D ∧ Rectangle.Chain (Rectangle.pad A D) (Rectangle.pad B D)
+constructor:
+  SFTDimension.Unmarked.Comparison.mk {d e : Nat} {A : Mat d d} {B : Mat e e} {a c : Nat → Nat} (T : Relative.Tower)
+    (m k : Nat) (gap : 2 * m + 2 < k) (delta : T.B k) (isolated : Relative.Plan a m → T.B k)
+    (signed : T.Reads m delta c) (auxiliary : ∀ (p : Relative.Plan a m), T.Reads m (isolated p) (Periodic.sg p.action))
+    (graph :
+      ∀ (p : Relative.Plan a m),
+        T.down m k ⋯ delta = T.down m k ⋯ (isolated p) →
+          ∃ D, d ≤ D ∧ e ≤ D ∧ Rectangle.Chain (Rectangle.pad A D) (Rectangle.pad B D)) :
+    Unmarked.Comparison A B a c
+structure SFTDimension.Relative.Comparison {d e : Nat} {A : Mat d d} {B : Mat e e} (U : Iso A B) (a c : Nat → Nat) :
+  Type 1
+number of parameters: 7
+fields:
+  SFTDimension.Relative.Comparison.T : Relative.Tower
+  SFTDimension.Relative.Comparison.m : Nat
+  SFTDimension.Relative.Comparison.k : Nat
+  SFTDimension.Relative.Comparison.gap : 2 * self.m + 2 < self.k
+  SFTDimension.Relative.Comparison.delta : self.T.B self.k
+  SFTDimension.Relative.Comparison.isolated : Relative.Plan a self.m → self.T.B self.k
+  SFTDimension.Relative.Comparison.signed : self.T.Reads self.m self.delta c
+  SFTDimension.Relative.Comparison.auxiliary : ∀ (p : Relative.Plan a self.m),
+      self.T.Reads self.m (self.isolated p) (Periodic.sg p.action)
+  SFTDimension.Relative.Comparison.positive : ∀ (p : Relative.Plan a self.m),
+      self.T.down self.m self.k ⋯ self.delta = self.T.down self.m self.k ⋯ (self.isolated p) → Relative.IntegralLift U
+constructor:
+  SFTDimension.Relative.Comparison.mk {d e : Nat} {A : Mat d d} {B : Mat e e} {U : Iso A B} {a c : Nat → Nat}
+    (T : Relative.Tower) (m k : Nat) (gap : 2 * m + 2 < k) (delta : T.B k) (isolated : Relative.Plan a m → T.B k)
+    (signed : T.Reads m delta c) (auxiliary : ∀ (p : Relative.Plan a m), T.Reads m (isolated p) (Periodic.sg p.action))
+    (positive : ∀ (p : Relative.Plan a m), T.down m k ⋯ delta = T.down m k ⋯ (isolated p) → Relative.IntegralLift U) :
+    Relative.Comparison U a c
+SFTDimension.FullRange.prescribed {n d e : Nat} {A : Mat d d} {B : Mat e e} (hn : 0 < n) (a : Strong A (Little.full n))
+  (b : Strong B (Little.full n)) (U : Iso A B) : ∃ F, PeriodicAction.Traversal A B U.act F
+SFTDimension.PowerLift.realize_at {d e n k l : Nat} {A : Mat d d} {B : Mat e e} (U : Iso A B) {R : Mat d e}
+  {S : Mat e d} (rep : Represents U.act R k) (h : SE A B R S (k + l)) (hn : k + l ≤ n) :
+  ∃ F V,
+    PeriodicAction.Traversal (A.pow n) (B.pow n) V.act F ∧
+      PeriodicAction.Traversal (B.pow n) (A.pow n) V.inv F.flip ∧
+        F.m = 2 ∧
+          F.n = 2 ∧
+            (∀ (x : Dim (A.pow n)), PowerLift.cofinal B n (V.act x) = U.act (PowerLift.cofinal A n x)) ∧
+              ∀ (y : Dim (B.pow n)), PowerLift.cofinal A n (V.inv y) = U.inv (PowerLift.cofinal B n y)
+SFTDimension.Baker.stabilized (k q t : Nat) (hq : 0 < q) (ht : 0 < t) (divides : k ∣ q ^ t ∨ k + 1 ∣ q ^ t) :
+  ∃ F, F.m = t ∧ F.n = t
+SFTDimension.TriangleSG.triangle {a b c : Nat} {A : Mat a a} {B : Mat b b} {C : Mat c c} {R : Mat a b} {T : Mat b c}
+  {W : Mat c a} {S : Mat b a} {X : Mat c b} {Z : Mat a c} (rt : R.thenM T = Z) (tw : T.thenM W = S) (wr : W.thenM R = X)
+  (rs : R.thenM S = A) (sr : S.thenM R = B) (tx : T.thenM X = B) (xt : X.thenM T = C) (zw : Z.thenM W = A)
+  (wz : W.thenM Z = C) (n : Nat) (hn : 0 < n) :
+  Periodic.sg (PeriodicAction.action (Bipartite.elementary zw wz)) n =
+    (Periodic.sg (PeriodicAction.action (Bipartite.elementary rs sr)) n +
+        Periodic.sg (PeriodicAction.action (Bipartite.elementary tx xt)) n) %
+      n
+'SFTDimension.Unmarked.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Williams.conjugate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.FullRange.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.PowerLift.realize_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Baker.stabilized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.PeriodicAction.necessity_at_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Relative.Tower.local_exact' depends on axioms: [propext, Quot.sound]
+'SFTDimension.Relative.Tower.factorial_count' depends on axioms: [propext, Quot.sound]
+'SFTDimension.PeriodicAction.sg_then' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.TriangleSG.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.ParallelSG.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.RenameSG.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.LatticePath.Character.path_independent' depends on axioms: [propext]
+'SFTDimension.LagBound.findFull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.GapQuotient.cosets' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+Audited 364 modules, 20381 declarations (13303 theorems, 5665 definitions including opaques). Axioms: [Quot.sound,
+ propext,
+ Classical.choice]

@@ -1,0 +1,167 @@
+SFTDimension.Hub.Succinct.complete :
+  (∀ (X : Succinct.Instance), Succinct.Upper X) ∧
+    ∀ (L : List Bool → Prop), Tape.PolynomialSpace L → ∃ R, Succinct.Reduction L R
+def SFTDimension.Hub.Succinct.Upper : Succinct.Instance → Prop :=
+fun X =>
+  Succinct.Promise.Preflight X ∧
+    (∀ (t : Nat), Scan.Small X.b (Succinct.Promise.run X t)) ∧
+      Succinct.storage X ≤ (9 * X.size + 24) * (2 * X.size + 3) ∧
+        ∃ n z, (∀ (t : Nat), n ≤ t → Succinct.Promise.run X t = Scan.State.done z) ∧ (z = true ↔ X.Valid ∧ X.Yes)
+def SFTDimension.Hub.Succinct.Reduction : (List Bool → Prop) → Tape.Recognizer → Prop :=
+fun L R =>
+  ∀ (x : List Bool),
+    have X := R.output x;
+    have P := Tape.Generator.emit R x;
+    Tape.Generator.Bounds R x ∧
+      X.first = Circuit.Context.plug P (Circuit.Context.fixed false) ∧
+        X.second = Circuit.Context.plug P (Circuit.Context.fixed true) ∧
+          X.size ≤ Tape.Poly.val x.length R.polynomial ∧
+            X.Restricted ∧
+              Succinct.SquarePositive (Succinct.graph X.d X.first) ∧
+                Succinct.SquarePositive (Succinct.graph X.d X.second) ∧
+                  (X.Yes ↔ L x) ∧ (SFTDimension.Strong (Succinct.graph X.d X.first) (Succinct.graph X.d X.second) ↔ L x)
+def SFTDimension.Hub.Tape.PolynomialSpace : (List Bool → Prop) → Prop :=
+fun L => ∃ R, R.Halts ∧ ∀ (x : List Bool), L x ↔ R.accepts x
+def SFTDimension.Hub.Succinct.Instance.Valid : Succinct.Instance → Prop :=
+fun X =>
+  0 < X.b ∧
+    X.d ≤ 2 ^ X.b ∧
+      Circuit.fits (2 ^ X.b) X.first ∧
+        Circuit.fits (2 ^ X.b) X.second ∧
+          Succinct.Ordered X.v (Succinct.graph X.d X.first) ∧ Succinct.Ordered X.v (Succinct.graph X.d X.second)
+def SFTDimension.Hub.Succinct.Instance.Restricted : Succinct.Instance → Prop :=
+fun X => X.Valid ∧ Redirect (Succinct.graph X.d X.first) (Succinct.graph X.d X.second) ∧ OneLiteral X.first X.second
+def SFTDimension.Hub.Succinct.Instance.Yes : Succinct.Instance → Prop :=
+fun X => SFTDimension.Topology.Conjugate (Succinct.graph X.d X.first) (Succinct.graph X.d X.second)
+def SFTDimension.Hub.Succinct.Instance.input : (X : Succinct.Instance) → Scan.Input X.d X.d :=
+fun X =>
+  { a := fun i j => Succinct.VM.query X.first ↑i ↑j, c := fun i j => Succinct.VM.query X.second ↑i ↑j, u := X.v,
+    v := X.v, b := X.b }
+def SFTDimension.Hub.Tape.Generator.Bounds : Tape.Recognizer → List Bool → Prop :=
+fun R x =>
+  have ops := Tape.Assembly.schedule (Tape.keys R.q (R.W x.length));
+  ops.length = Tape.Poly.val x.length (Tape.Generator.tableTicks R) ∧
+    (∀ (k : Nat),
+        have r := List.foldl (Tape.Assembly.runOp R.control) Tape.Assembly.empty (List.take k ops);
+        Tape.Assembly.Within (2 ^ Tape.Poly.val x.length R.address) r ∧ Tape.Assembly.weight r ≤ 4 + 37 * k) ∧
+      (∀ (k : Nat),
+          (Tape.Start.scan (List.take k x)).fst < (Tape.Start.scan (List.take k x)).snd ∧
+            (Tape.Start.scan (List.take k x)).snd ≤ 2 ^ (2 * x.length)) ∧
+        Tape.Start.initial R x < Tape.cap R.q (R.W x.length) ∧
+          ∀ (side : Bool),
+            (Circuit.Context.fixed side).weight + Circuit.Literal.vertices.weight ≤ 320 ∧
+              Circuit.Context.bounded (Tape.Generator.emit R x) (2 ^ Tape.Poly.val x.length R.address)
+                  (Circuit.Context.fixed side) ∧
+                Circuit.Literal.bounded (Tape.Generator.emit R x) (2 ^ Tape.Poly.val x.length R.address)
+                  Circuit.Literal.vertices
+SFTDimension.Hub.Scan.decides {d e : Nat} {A : SFTDimension.Mat d d} {B : SFTDimension.Mat e e} (H : SFTDimension.Hub A)
+  (K : SFTDimension.Hub B) (ha : Binary A) (hb : Binary B) {F G : Circuit} (hf : F.Presents A) (hg : G.Presents B)
+  (b : Nat) (hs : max d e ≤ 2 ^ b) :
+  have P := Scan.fromCircuits F G H.vertex K.vertex b;
+  (∀ (i : Nat), Scan.Small b (Scan.iterate P (Scan.start P) i)) ∧
+    ∃ n z,
+      (∀ (t : Nat), n ≤ t → Scan.iterate P (Scan.start P) t = Scan.State.done z) ∧
+        (z = true ↔ SFTDimension.Topology.Conjugate A B)
+SFTDimension.Hub.Circuit.Machine.execute {L i j : Nat} {C : Circuit} (hL : 1 < L) (h : Circuit.fits L C) (hi : i < L)
+  (hj : j < L) :
+  (Circuit.Machine.code C).length ≤ 2 * C.nodes ∧
+    (∀ (a : Circuit.Machine.Instr), a ∈ Circuit.Machine.code C → Circuit.Machine.Instr.fits L a) ∧
+      List.foldl Circuit.Machine.step { i := i, j := j, stack := [] } (Circuit.Machine.code C) =
+          { i := i, j := j, stack := [Circuit.eval i j C] } ∧
+        ∀ (k : Nat),
+          Circuit.Machine.Safe L C.nodes
+            (List.foldl Circuit.Machine.step { i := i, j := j, stack := [] } (List.take k (Circuit.Machine.code C)))
+SFTDimension.Hub.Circuit.Context.uniform :
+  ∃ v c,
+    (∀ (s h : Bool), Circuit.Context.occurs h (c s) = 1) ∧
+      (∀ (s : Bool), (c s).weight + v.weight ≤ 320) ∧
+        ∀ {b : Nat} (P : Circuit.Program b),
+          Circuit.Literal.value P v = Gadget.N (Machine.size b) ∧
+            Circuit.Literal.bounded P (2 ^ (2 * b + 4)) v ∧
+              ∀ (s : Bool),
+                Circuit.Context.plug P (c s) = P.compile s ∧ Circuit.Context.bounded P (2 ^ (2 * b + 4)) (c s)
+SFTDimension.Hub.Tape.conjugate_iff {q w : Nat} (T : Tape.Control q) (c : Tape.Config q w) :
+  have M := (T.program c).machine;
+  SFTDimension.Topology.Conjugate (M.dag.graph false) (M.dag.graph true) ↔ T.Accepts c
+SFTDimension.Hub.Tape.Recognizer.restricted (R : Tape.Recognizer) (x : List Bool) : (R.output x).Restricted
+SFTDimension.Hub.conjugate_iff {d e : Nat} {A : SFTDimension.Mat d d} {B : SFTDimension.Mat e e}
+  (H : SFTDimension.Hub A) (K : SFTDimension.Hub B) : SFTDimension.Topology.Conjugate A B ↔ H.Match K
+'SFTDimension.Hub.Succinct.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.Instance.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.Promise.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Scan.words_unique' depends on axioms: [propext, Quot.sound]
+'SFTDimension.Hub.Tape.Assembly.one_cost' depends on axioms: [propext, Quot.sound]
+'SFTDimension.Hub.Tape.Generator.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Residues.lcm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.conjugate_iff_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Hub.Succinct.decideHub_iff (X : Succinct.Instance) : Succinct.decideHub X = true ↔ X.Valid ∧ X.Yes
+SFTDimension.Hub.Succinct.decideHub_strong (X : Succinct.Instance) (v : X.Valid) :
+  Succinct.decideHub X = true ↔ SFTDimension.Strong (Succinct.graph X.d X.first) (Succinct.graph X.d X.second)
+SFTDimension.Hub.Succinct.uniform_reduction (L : List Bool → Prop) (h : Tape.PolynomialSpace L) :
+  ∃ R,
+    Succinct.Reduction L R ∧ ∀ (x : List Bool), (R.output x).Restricted ∧ (Succinct.decideHub (R.output x) = true ↔ L x)
+def SFTDimension.Hub.Succinct.decideHub : Succinct.Instance → Bool :=
+fun X =>
+  if Succinct.Promise.valid X = true then Succinct.execute X.input (Succinct.Clock.ticks X.b) (Scan.start X.input)
+  else false
+def SFTDimension.Hub.Succinct.Clock.exponent : Nat → Nat :=
+fun b => (2 * b + 4) * ((b + 2) * 8 + 4)
+'SFTDimension.Hub.Succinct.Clock.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.decideHub_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.decideHub_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.uniform_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Hub.Succinct.Bits.complete :
+  (∀ (xs : List Bool), (Succinct.Bits.decideBits xs = true ↔ Succinct.Bits.language xs) ∧ Succinct.Bits.Budgeted xs) ∧
+    ∀ (L : List Bool → Prop), Tape.PolynomialSpace L → ∃ R, Succinct.Bits.Generates L R
+def SFTDimension.Hub.Succinct.Bits.language : List Bool → Prop :=
+fun xs => ∃ X, X.Valid ∧ X.Yes ∧ Succinct.Bits.encode X = xs
+def SFTDimension.Hub.Succinct.Bits.Budgeted : List Bool → Prop :=
+fun xs =>
+  4 * Succinct.Bits.attempts xs ≤ xs.length + 4 ∧
+    ∀ (X : Succinct.Instance),
+      Succinct.Bits.decode xs = some X →
+        Succinct.Upper X ∧
+          Succinct.storage X + (Succinct.Clock.exponent X.b + 1) ≤ (18 * xs.length + 50) * (2 * xs.length + 5)
+def SFTDimension.Hub.Succinct.Bits.Generates : (List Bool → Prop) → Tape.Recognizer → Prop :=
+fun L R =>
+  Succinct.Reduction L R ∧
+    ∀ (x : List Bool),
+      Succinct.Bits.decode (Succinct.Bits.reduce R x) = some (R.output x) ∧
+        (Succinct.Bits.reduce R x).length + Tape.Poly.val x.length (Tape.Generator.tableTicks R) + x.length + 320 ≤
+            Tape.Poly.val x.length (Succinct.Bits.printBound R) ∧
+          (Succinct.Bits.decideBits (Succinct.Bits.reduce R x) = true ↔ L x)
+SFTDimension.Hub.Succinct.Bits.roundtrip (X : Succinct.Instance) (h : X.Valid) :
+  Succinct.Bits.decode (Succinct.Bits.encode X) = some X
+SFTDimension.Hub.Succinct.Bits.attempts_bound (xs : List Bool) : 4 * Succinct.Bits.attempts xs ≤ xs.length + 4
+SFTDimension.Hub.Succinct.Bits.correct (xs : List Bool) : Succinct.Bits.decideBits xs = true ↔ Succinct.Bits.language xs
+SFTDimension.Hub.Succinct.Bits.strong_iff (xs : List Bool) :
+  Succinct.Bits.decideBits xs = true ↔
+    ∃ X,
+      X.Valid ∧
+        SFTDimension.Strong (Succinct.graph X.d X.first) (Succinct.graph X.d X.second) ∧ Succinct.Bits.encode X = xs
+SFTDimension.Hub.Succinct.Bits.one_bit_hard (L : List Bool → Prop) (h : Tape.PolynomialSpace L) :
+  ∃ R,
+    Succinct.Bits.Generates L R ∧
+      ∀ (x : List Bool),
+        have X := Succinct.Bits.choose (R.output x);
+        X.Valid ∧
+          Succinct.Bits.BitApart X ∧
+            Redirect (Succinct.graph X.d X.first) (Succinct.graph X.d X.second) ∧
+              Succinct.SquarePositive (Succinct.graph X.d X.first) ∧
+                Succinct.SquarePositive (Succinct.graph X.d X.second) ∧
+                  (Succinct.Bits.encode X).length + Tape.Poly.val x.length (Tape.Generator.tableTicks R) + x.length +
+                        320 ≤
+                      Tape.Poly.val x.length (Succinct.Bits.printChoice R) ∧
+                    (Succinct.Bits.decideBits (Succinct.Bits.encode X) = true ↔ L x)
+def SFTDimension.Hub.Succinct.Bits.BitApart : Succinct.Instance → Prop :=
+fun X =>
+  ∃ p s,
+    p.length = 8 ∧ Succinct.Bits.tree X.b X.first = p ++ true :: s ∧ Succinct.Bits.tree X.b X.second = p ++ false :: s
+'SFTDimension.Hub.Succinct.Bits.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.Bits.roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.Bits.canonical' does not depend on any axioms
+'SFTDimension.Hub.Succinct.Bits.attempts_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.Bits.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.Bits.one_bit_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Hub.Succinct.Bits.fuel_fits' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,766 @@
+def SFTDimension.Signed.First : {d e : Nat} → Mat d d → Mat e e → Prop :=
+fun {d e} A B => (∃ U, Signed.Compatible U) → Topology.Conjugate A B
+def SFTDimension.Signed.Descent : {d e : Nat} → Mat d d → Mat e e → Prop :=
+fun {d e} A B =>
+  ∀ (t : Signed.Representative A B), Feasible (OrbitCount.count A) t.path.value → ∃ n, Product A B (t.R.thenM (B.pow n))
+structure SFTDimension.ConjugacyFront.Arithmetic : Type
+number of parameters: 0
+fields:
+  SFTDimension.ConjugacyFront.Arithmetic.make : {i j : Nat} →
+      (X : Mat i i) → (Y : Mat j j) → Primitive X → Primitive Y → FilteredDecision.Packet X Y
+  SFTDimension.ConjugacyFront.Arithmetic.valid : ∀ {i j : Nat} (X : Mat i i) (Y : Mat j j) (x : Primitive X)
+      (y : Primitive Y), FilteredDecision.Verified X Y (self.make X Y x y)
+constructor:
+  SFTDimension.ConjugacyFront.Arithmetic.mk
+    (make : {i j : Nat} → (X : Mat i i) → (Y : Mat j j) → Primitive X → Primitive Y → FilteredDecision.Packet X Y)
+    (valid :
+      ∀ {i j : Nat} (X : Mat i i) (Y : Mat j j) (x : Primitive X) (y : Primitive Y),
+        FilteredDecision.Verified X Y (make X Y x y)) :
+    ConjugacyFront.Arithmetic
+inductive SFTDimension.FilteredDecision.Verified : {d e : Nat} →
+  (A : Mat d d) → (B : Mat e e) → FilteredDecision.Packet A B → Prop
+number of parameters: 4
+constructors:
+SFTDimension.FilteredDecision.Verified.empty : ∀ {d e : Nat} {A : Mat d d} {B : Mat e e},
+  ¬Nonempty (Iso A B) → FilteredDecision.Verified A B none
+SFTDimension.FilteredDecision.Verified.seed : ∀ {d e : Nat} {A : Mat d d} {B : Mat e e} {E : Type}
+  [inst : Lean.Grind.Ring E] (F : FilteredRadical.Filtration E) (s : List (FilteredRadical.U E)),
+  F.Projects s →
+    ∀ (p : Signed.DenseImage.Param (FilteredRadical.U E) A) (t : Signed.Effective.Data A B)
+      (gs : List (Signed.Effective.Data A A)),
+      Signed.DenseImage.Encodes p gs (FilteredOrbit.alphabet (s ++ F.radical)) →
+        FilteredDecision.Verified A B (some (t, gs))
+def SFTDimension.ConjugacyFront.FirstOnPrimitive : Prop :=
+∀ {i j : Nat} (X : Mat i i) (Y : Mat j j), Primitive X → Primitive Y → Signed.First X Y
+structure SFTDimension.LagModulus.Limit : Type
+number of parameters: 0
+fields:
+  SFTDimension.LagModulus.Limit.lag : Nat → Nat → Nat → Nat
+  SFTDimension.LagModulus.Limit.valid : ∀ {i j c : Nat} (X : Mat i i) (Y : Mat j j),
+      Primitive X →
+        Primitive Y →
+          ArithMixReduce.cap X ≤ c →
+            ArithMixReduce.cap Y ≤ c → Topology.Conjugate X Y → Signed.Effective.bounded X Y (self.lag i j c) = true
+constructor:
+  SFTDimension.LagModulus.Limit.mk (lag : Nat → Nat → Nat → Nat)
+    (valid :
+      ∀ {i j c : Nat} (X : Mat i i) (Y : Mat j j),
+        Primitive X →
+          Primitive Y →
+            ArithMixReduce.cap X ≤ c →
+              ArithMixReduce.cap Y ≤ c → Topology.Conjugate X Y → Signed.Effective.bounded X Y (lag i j c) = true) :
+    LagModulus.Limit
+def SFTDimension.WanderReturn.Combined : {d e : Nat} → Mat d d → Mat e e → Prop :=
+fun {d e} A B => WanderReturn.Domain A B ∨ WanderReturn.SplitDomain A B
+def SFTDimension.WanderReturn.Domain : {d e : Nat} → Mat d d → Mat e e → Prop :=
+fun {d e} A B =>
+  WanderExtra.FiniteOrbits A ∧ WanderExtra.PeriodicFixed A ∨
+    WanderExtra.FiniteOrbits B ∧ WanderExtra.PeriodicFixed B ∨
+      ReturnDecision.Returns A ∧
+        ReturnDecision.Returns B ∧
+          ((∀ (x : Point A), Components.Nonwandering x) ∨ ∀ (y : Point B), Components.Nonwandering y)
+def SFTDimension.WanderReturn.SplitDomain : {d e : Nat} → Mat d d → Mat e e → Prop :=
+fun {d e} A B =>
+  ReturnDecision.Returns (WanderReturn.part A true) ∧
+    ReturnDecision.Returns (WanderReturn.part B true) ∧
+      (WanderExtra.FiniteOrbits (WanderReturn.part A false) ∧ WanderExtra.PeriodicFixed (WanderReturn.part A false) ∨
+        WanderExtra.FiniteOrbits (WanderReturn.part B false) ∧ WanderExtra.PeriodicFixed (WanderReturn.part B false))
+def SFTDimension.ReturnDecision.Returns : {d : Nat} → Mat d d → Prop :=
+fun {d} A => ∀ (C : Components.Component A), ReturnDecision.Simple (ReturnDecision.ret C)
+def SFTDimension.ReturnDecision.Simple : {d : Nat} → Mat d d → Prop :=
+fun {d} A => ∃ P, ArithMixReduce.Small P ∧ Topology.Conjugate A P
+SFTDimension.Main.primitive_conditional (limit : LagModulus.Limit) (first : ConjugacyFront.FirstOnPrimitive) :
+  Combine.Correct fun {i j} => Main.primitiveSolver limit
+'SFTDimension.Main.primitive_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Main.decide_primitive_from_comparison (arith : ConjugacyFront.Arithmetic)
+  (build :
+    ∀ {i j : Nat} (X : Mat i i) (Y : Mat j j),
+      Primitive X → Primitive Y → Unmarked.tiny X ≠ true → ConjugacyFront.CompareOnce X Y) :
+  Combine.Correct fun {i j} => ConjugacyFront.mixing arith
+'SFTDimension.Main.decide_primitive_from_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Main.minimum_le {d e : Nat} {A : Mat d d} {B : Mat e e} (x : Primitive A) (y : Primitive B)
+  (u : ∃ U, Signed.Compatible U) {n : Nat} (s : Steps A B n) : (Main.minimumLag x y u).val ≤ n
+'SFTDimension.Main.minimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Main.lower_bound {d e : Nat} {A : Mat d d} {B : Mat e e} (x : Primitive A) (y : Primitive B) (L : Nat)
+  (miss : SingleLag.check A B L = false) (k : Nat) : Steps A B k → L < k
+'SFTDimension.Main.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Main.decide_with_rules {d e : Nat} {A : Mat d d} {B : Mat e e} (h : WanderReturn.Combined A B) :
+  (MinimalRules.decideWithRules A B h).isSome = true ↔ Topology.Conjugate A B
+'SFTDimension.Main.decide_with_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Main.tiny_first {d e : Nat} {A : Mat d d} {B : Mat e e} (y : Primitive B) (h : Unmarked.tiny A = true) :
+  Signed.First A B
+'SFTDimension.Main.tiny_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Signed.descent_split {d e : Nat} {A : Mat d d} {B : Mat e e} :
+  Signed.Descent A B ↔ Signed.First A B ∧ ((∃ U, Signed.Compatible U) → Signed.Descent A A)
+'SFTDimension.Signed.descent_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Signed.descent_at_conjugacy {d e : Nat} {A : Mat d d} {B : Mat e e} (h : Topology.Conjugate A B) :
+  Signed.Descent A B ↔ Signed.Descent A A
+'SFTDimension.Signed.descent_at_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Signed.Effective.findBridge_minimal {d e k l L : Nat} {A : Mat d d} {B : Mat e e} {P : Mat d e}
+  {Q : Mat e d} (x : Primitive A) (y : Primitive B) (h : Signed.Effective.findBridge A B L = some (P, Q, k, l))
+  {R : Mat d e} {S : Mat e d} {u v : Nat} (a : Signed.Effective.screen A B R S u v = some true) : k + l ≤ u + v
+'SFTDimension.Signed.Effective.findBridge_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.BridgeLength.same_profile {d e k n l r : Nat} {A : Mat d d} {B : Mat e e} {P : Mat d e} {Q : Mat e d}
+  {P' : Mat d e} {Q' : Mat e d} (x : Primitive A) (y : Primitive B) (h : SE A B P Q (k + n)) (h' : SE A B P' Q' (l + r))
+  {i j : Nat} :
+  P.thenM (B.pow i) = P'.thenM (B.pow j) → Signed.Effective.screen A B P Q k n = Signed.Effective.screen A B P' Q' l r
+'SFTDimension.BridgeLength.same_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SingleLag.profile_eq {d e L k l : Nat} {A : Mat d d} {B : Mat e e} {P : Mat d e} {Q : Mat e d}
+  (x : Primitive A) (y : Primitive B) (h : SE A B P Q (k + l)) (le : k + l ≤ L) :
+  SingleLag.profile A B P L = Signed.Effective.screen A B P Q k l
+'SFTDimension.SingleLag.profile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SingleLag.check_eq {d e : Nat} {A : Mat d d} {B : Mat e e} (x : Primitive A) (y : Primitive B) (L : Nat) :
+  SingleLag.check A B L = Signed.Effective.bounded A B L
+'SFTDimension.SingleLag.check_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LagModulus.first_iff :
+  ConjugacyFront.FirstOnPrimitive ↔
+    ∀ (d e c L : Nat),
+      ∃ n, UniformBox.covers (fun {i j} => LagModulus.compatibleAt L) LagModulus.positive d e c n = true
+'SFTDimension.LagModulus.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LagModulus.lift_works {d e c L : Nat} {A : Mat d d} {B : Mat e e} (first : ConjugacyFront.FirstOnPrimitive)
+  (x : Primitive A) (y : Primitive B) (a : ArithMixReduce.cap A ≤ c) (b : ArithMixReduce.cap B ≤ c)
+  (pass : Signed.Effective.bounded A B L = true) : Steps A B (LagModulus.liftLength ⋯ d e c L)
+'SFTDimension.LagModulus.lift_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LagModulus.lift_optimal {d e c n L : Nat} (first : ConjugacyFront.FirstOnPrimitive)
+  (p : UniformBox.covers (fun {i j} => LagModulus.compatibleAt L) LagModulus.positive d e c n = true) :
+  LagModulus.liftLength ⋯ d e c L ≤ n
+'SFTDimension.LagModulus.lift_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LagModulus.Upper.limit (u : LagModulus.Upper) : LagModulus.Limit
+'SFTDimension.LagModulus.Upper.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LagModulus.ofSolver (f : Combine.Solver) (g : Combine.Correct fun {i j} => f) : LagModulus.Upper
+'SFTDimension.LagModulus.ofSolver' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LagModulus.ofArithmetic (r : ConjugacyFront.Arithmetic) : LagModulus.Upper
+'SFTDimension.LagModulus.ofArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.ConjugacyFront.periodic_iff {d e : Nat} {A : Mat d d} {B : Mat e e} {r : FilteredDecision.Packet A B}
+  (a : Primitive A) (b : Primitive B) (v : FilteredDecision.Verified A B r) :
+  FilteredDecision.run r = true ↔ ∃ U, Signed.Compatible U
+'SFTDimension.ConjugacyFront.periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.ConjugacyFront.all_periods {d e : Nat} {A : Mat d d} {B : Mat e e} {r : FilteredDecision.Packet A B}
+  (a : Primitive A) (b : Primitive B) (v : FilteredDecision.Verified A B r) (s : TwoVertex.FullSupply A) :
+  FilteredDecision.run r = true ↔ Nonempty (Iso A B)
+'SFTDimension.ConjugacyFront.all_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.ConjugacyFront.mixing_iff (R : ConjugacyFront.Arithmetic) :
+  (Combine.Correct fun {i j} => ConjugacyFront.mixing R) ↔ ConjugacyFront.FirstOnPrimitive
+'SFTDimension.ConjugacyFront.mixing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.ConjugacyFront.nonwandering_correct {d e : Nat} {A : Mat d d} {B : Mat e e} (R : ConjugacyFront.Arithmetic)
+  (p : ConjugacyFront.FirstOnPrimitive)
+  (w : (∀ (x : Point A), Components.Nonwandering x) ∨ ∀ (x : Point B), Components.Nonwandering x) :
+  ConjugacyFront.nonwandering R A B = true ↔ Topology.Conjugate A B
+'SFTDimension.ConjugacyFront.nonwandering_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.ConjugacyFront.split_correct {d e : Nat} {A : Mat d d} {B : Mat e e} (R : ConjugacyFront.Arithmetic)
+  (p : ConjugacyFront.FirstOnPrimitive)
+  (w :
+    WanderExtra.FiniteOrbits (WanderReturn.part A false) ∧ WanderExtra.PeriodicFixed (WanderReturn.part A false) ∨
+      WanderExtra.FiniteOrbits (WanderReturn.part B false) ∧ WanderExtra.PeriodicFixed (WanderReturn.part B false)) :
+  ConjugacyFront.split R A B = true ↔ Topology.Conjugate A B
+'SFTDimension.ConjugacyFront.split_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.ReturnDecision.correct {d e : Nat} {A : Mat d d} {B : Mat e e} (a : ReturnDecision.Returns A)
+  (b : ReturnDecision.Returns B) (ha : Components.Antichain A ∨ Components.Antichain B) :
+  ReturnDecision.check A B a b = true ↔ Topology.Conjugate A B
+'SFTDimension.ReturnDecision.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.WanderReturn.correct {d e : Nat} {A : Mat d d} {B : Mat e e} (h : WanderReturn.Combined A B) :
+  WanderReturn.check A B h = true ↔ Topology.Conjugate A B
+'SFTDimension.WanderReturn.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.MinimalRules.Answer.optimal {d e : Nat} {A : Mat d d} {B : Mat e e} (p : MinimalRules.Answer A B) :
+  p.r = max p.block.m p.block.n
+'SFTDimension.MinimalRules.Answer.optimal' depends on axioms: [propext, Quot.sound]
+SFTDimension.JointSigned.word_iff {n : Nat} {D : JointSigned.Inputs n} (l : List (JointSigned.Change D)) :
+  (JointSigned.run l).isSome = true ↔ ∃ x, ImplicitOrbit.Generated l x ∧ JointSigned.condition x
+'SFTDimension.JointSigned.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.FilteredOrbit.dense {E : Type} [Lean.Grind.Ring E] (F : FilteredRadical.Filtration E)
+  (s : List (FilteredRadical.U E)) (hs : F.Projects s) : ImplicitOrbit.Dense (FilteredOrbit.alphabet (s ++ F.radical))
+'SFTDimension.FilteredOrbit.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Stream.Physical.physicalSequence {d e h : Nat} {s : Fin (e + 2)} {A B : Rectangle.Counts (e + 2)}
+  (D : Stream.Physical.Embedding d e (Stream.proj (Stream.SeriesSlot.position s))) (j : Fin d) (hh : 0 < h)
+  {X Y : Whitehead.Auto (Stream.Board d)} (eq : Stream.EqualAt (4 * h - 1) X Y) (F : Stream.Physical.Operator e)
+  (src : Stream.Physical.Presents ((D.lifted Y.f).comp F) A)
+  (dst : Stream.Physical.Presents ((D.lifted X.f).comp F) B) :
+  ∃ t,
+    Stream.Physical.Trace D.m s h A B t ∧ Whitehead.Hom.comp (Stream.Physical.evaluate t) (D.lifted Y.f) = D.lifted X.f
+'SFTDimension.Stream.Physical.physicalSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Stream.Physical.rightPhysicalEndpoint {e h : Nat} {A B : Rectangle.Counts (e + 2)} {s : Fin (e + 2)}
+  {d : Nat} {W : Whitehead.Space} {l : Whitehead.Hom (Stream.Board e) W} (D : Stream.Physical.Embedding d e l)
+  (j : Fin d) {X Y : Whitehead.Auto (Stream.Board d)} (hh : 0 < h) (eq : Stream.EqualAt (4 * h - 1) X Y)
+  {x : Fin (e + 2) → (Stream.Board e).carrier} (a : Stream.Physical.RightColumns A x) (data : D.VectorData (x s))
+  {y : Fin (e + 2) → (Stream.Board e).carrier} (initial : x = (D.lifted Y.f).fn ∘ y)
+  (final : Stream.Physical.RightColumns B ((D.lifted X.f).fn ∘ y)) :
+  ∃ R t,
+    R.comp (D.lifted Y.f) = D.lifted X.f ∧
+      Stream.Physical.RightWord D.m (x s) h t.length R ∧ Stream.Physical.Trajectory h s A B t
+'SFTDimension.Stream.Physical.rightPhysicalEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Stream.Physical.Trajectory.conjugate_negative {e h : Nat} {H : Rectangle.Positive.Layout (e + 2)}
+  {R Q : Rectangle.Counts (e + 2)} {t : List (Rectangle.Counts (e + 2))} {i j : Nat} {M : Mat i i} {N : Mat j j}
+  {u : i ≤ e + 2} {v : j ≤ e + 2} (src : Rectangle.Move (Rectangle.unit M u) (Rectangle.lab (H.old R)))
+  (dst : Rectangle.Move (Rectangle.unit N v) (Rectangle.lab (H.old Q))) (hh : 0 < h)
+  (p : Stream.Physical.Trajectory h H.s (H.table R) (H.table Q) t) (a : H.Reserves R) (b : H.Reserves Q)
+  (seed : ∀ (r : Fin (e + 2)), r ≠ H.s → H.seed r + 1 < h)
+  (loss : ∀ (X : Rectangle.Counts (e + 2)), X ∈ t → Stream.Physical.Trajectory.Negative H X) : Topology.Conjugate M N
+'SFTDimension.Stream.Physical.Trajectory.conjugate_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.PathMass.admissible {e h a b t n C : Nat} {H : Rectangle.Positive.Layout (e + 2)}
+  {R T : Rectangle.Counts (e + 2)} {xs : List (Rectangle.Counts (e + 2))}
+  (p : Stream.Physical.Trajectory h H.s (H.table R) (H.table T) xs)
+  (z : PathMass.Spent a b t (H.table R) (H.table T) xs n) (u : PathMass.Envelope a b C (H.table R)) (ht : 0 < t)
+  (hn : 2 * n ≤ t) (c : 0 < C) (hb : 0 < b) (gap : a * H.F.v < H.F.u * b) (r : H.Reserves R) (s' : H.Reserves T)
+  (hh : 0 < h) (late : AutomaticBound.burn C (a * H.F.v) (H.F.u * b) ≤ h)
+  (seeds : ∀ (i : Fin (e + 2)), i ≠ H.s → H.seed i + 1 < h) (supply : ∀ (i : Rectangle.Edge (e + 2)), H.bound 1 i < h) :
+  Rectangle.Chain (H.table R) (H.table T)
+'SFTDimension.PathMass.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.PathMass.conjugate {e h a b n C : Nat} {m : Fin 4 → Stream.Idx e} {w : List (Stream.Physical.Stroke e)}
+  {H : Rectangle.Positive.Layout (e + 2)} {R T : Rectangle.Counts (e + 2)} {i j : Nat} {M : Mat i i} {N : Mat j j}
+  {u : i ≤ e + 2} {v : j ≤ e + 2} (src : Rectangle.Move (Rectangle.unit M u) (Rectangle.lab (H.old R)))
+  (dst : Rectangle.Move (Rectangle.unit N v) (Rectangle.lab (H.old T))) (r : H.Reserves R) (s' : H.Reserves T)
+  (p : Stream.Physical.Trace m H.s h (H.table R) (H.table T) w) (hm : Function.Injective m) (sz : PathMass.Weight w n)
+  (start : PathMass.Envelope a b C (H.table R)) (c : 0 < C) (hb : 0 < b) (ab : b ≤ a) (gap : a * H.F.v < H.F.u * b)
+  (hh : 0 < h) (low : 2 * max 1 n * b ^ h ≤ a ^ h) (late : AutomaticBound.burn C (a * H.F.v) (H.F.u * b) ≤ h)
+  (seeds : ∀ (i : Fin (e + 2)), i ≠ H.s → H.seed i + 1 < h) (supply : ∀ (i : Rectangle.Edge (e + 2)), H.bound 1 i < h) :
+  Topology.Conjugate M N
+'SFTDimension.PathMass.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def SFTDimension.CornerDecision.Supply : Type 1 :=
+{i j : Nat} →
+  (A : Mat i i) → (B : Mat j j) → Primitive A → Primitive B → FullLagLimit.domain A B ≠ true → CornerDecision.Input A B
+structure SFTDimension.CornerDecision.Model {d e : Nat} (R S D E Q G : Type) [Lean.Grind.Ring R] [Lean.Grind.Ring S]
+  [Lean.Grind.Ring D] [Lean.Grind.Ring E] (X : Mat d d) (Y : Mat e e) : Type 1
+number of parameters: 14
+fields:
+  SFTDimension.CornerDecision.Model.pair : CornerDecision.PairData R S X Y
+  SFTDimension.CornerDecision.Model.F : FilteredRadical.Filtration D
+  SFTDimension.CornerDecision.Model.π : self.F.Quot E
+  SFTDimension.CornerDecision.Model.coords : Signed.Transport.Coordinates (FilteredRadical.U D) X
+  SFTDimension.CornerDecision.Model.graph : FilteredRadical.LoopGraph E Q G
+  SFTDimension.CornerDecision.Model.goal : Q
+  SFTDimension.CornerDecision.Model.read : self.graph.T self.goal → self.pair.Down
+  SFTDimension.CornerDecision.Model.enter : ∀ (a : self.pair.Down), Nonempty (self.graph.T self.goal)
+  SFTDimension.CornerDecision.Model.factors : self.graph.Exhausts self.goal
+constructor:
+  SFTDimension.CornerDecision.Model.mk {d e : Nat} {R S D E Q G : Type} [Lean.Grind.Ring R] [Lean.Grind.Ring S]
+    [Lean.Grind.Ring D] [Lean.Grind.Ring E] {X : Mat d d} {Y : Mat e e} (pair : CornerDecision.PairData R S X Y)
+    (F : FilteredRadical.Filtration D) (π : F.Quot E) (coords : Signed.Transport.Coordinates (FilteredRadical.U D) X)
+    (graph : FilteredRadical.LoopGraph E Q G) (goal : Q) (read : graph.T goal → pair.Down)
+    (enter : ∀ (a : pair.Down), Nonempty (graph.T goal)) (factors : graph.Exhausts goal) :
+    CornerDecision.Model R S D E Q G X Y
+def SFTDimension.OrderGraph.ShortFactors : {n : Nat} → Mat n n → Mat n n → Nat → Prop :=
+fun {n} X Y b =>
+  ∀ (s : Signed.Effective.Data X Y),
+    ∃ u, OrderGraph.Chain X b (Signed.integral Y) u ∧ u.Aligned (Signed.Transport.ofData s)
+SFTDimension.FullLagLimit.domain_iff {d e : Nat} {A : Mat d d} {B : Mat e e} (x : Primitive A) (y : Primitive B) :
+  FullLagLimit.domain A B = true ↔ Little.RankOne (A.pow (d - 1)) ∨ Little.RankOne (B.pow (e - 1))
+'SFTDimension.FullLagLimit.domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.FullLagLimit.compatible_iff {d e : Nat} {A : Mat d d} {B : Mat e e} (x : Primitive A) (y : Primitive B)
+  (D : FullLagLimit.domain A B = true) : FullLagLimit.check A B = true ↔ ∃ U, Signed.Compatible U
+'SFTDimension.FullLagLimit.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.FullLagLimit.first_lag {d e n : Nat} {A : Mat d d} {B : Mat e e} (x : Primitive A) (y : Primitive B)
+  (a : LagBound.findFull A = some n) (b : LagBound.findFull B = some n) :
+  ∃ P Q l r,
+    Signed.Effective.findBridge A B (FullLagLimit.depth A n + FullLagLimit.depth B n) = some (P, Q, l, r) ∧
+      Signed.Effective.screen A B P Q l r = some true ∧
+        max (FullLagLimit.depth A n - FullLagLimit.depth B n) (FullLagLimit.depth B n - FullLagLimit.depth A n) ≤
+            l + r ∧
+          l + r ≤ FullLagLimit.depth A n + FullLagLimit.depth B n ∧
+            FullLagLimit.depth A n + FullLagLimit.depth B n ≤ FullLagLimit.lag d e ∧
+              ∀ (k : Nat), l + r ≤ k ↔ ∃ R S, SE A B R S k
+'SFTDimension.FullLagLimit.first_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.FullLagLimit.complete (s : FullLagLimit.Remaining) : LagModulus.Limit
+'SFTDimension.FullLagLimit.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CornerLift.iso_iff_elements {R : Type} [Lean.Grind.Ring R] {p q : R} (hp : p * p = p) (hq : q * q = q) :
+  Nonempty (CornerLift.ModuleIso p q) ↔ ∃ x y, (∃ a, x = q * a * p) ∧ (∃ b, y = p * b * q) ∧ y * x = p ∧ x * y = q
+'SFTDimension.CornerLift.iso_iff_elements' depends on axioms: [propext]
+SFTDimension.CornerLift.prescribed_forward {R S : Type} [Lean.Grind.Ring R] [Lean.Grind.Ring S] {p q : R}
+  (π : FilteredRadical.Map R S) (sub : ∀ (a b : R), π.apply (a - b) = π.apply a - π.apply b)
+  (surj : Function.Surjective π.apply) (nil : ∀ (z : R), π.apply z = 0 → ∃ n, z ^ n = 0) (hp : p * p = p)
+  (hq : q * q = q) (C : CornerLift.Pair (π.apply p) (π.apply q)) {x : R} (sx : CornerLift.Corner p q x)
+  (hx : π.apply x = C.x) : ∃ D, D.x = x ∧ CornerLift.project π D = C
+'SFTDimension.CornerLift.prescribed_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CornerLift.filteredLiftIso {R S : Type} [Lean.Grind.Ring R] [Lean.Grind.Ring S] {p q : R}
+  (π : FilteredRadical.Map R S) (sub : ∀ (a b : R), π.apply (a - b) = π.apply a - π.apply b)
+  (F : FilteredRadical.Filtration R) (hp : p * p = p) (hq : q * q = q) (pick : S → R)
+  (onto : ∀ (s : S), π.apply (pick s) = s) (kernel : ∀ (a : R), π.apply a = 0 → (F.N 0).mem a)
+  (f : CornerLift.ModuleIso (π.apply p) (π.apply q)) : { g // CornerLift.projectIso π hp hq g = f }
+'SFTDimension.CornerLift.filteredLiftIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.FilteredRadical.Filtration.Quot.dense {E S : Type} [Lean.Grind.Ring E] [Lean.Grind.Ring S]
+  {F : FilteredRadical.Filtration E} (q : F.Quot S) (l : List (FilteredRadical.U S))
+  (gen : ∀ (u : FilteredRadical.U S), FilteredRadical.Gen l u) {G : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G]
+  (f : FilteredRadical.Map (FilteredRadical.U E) G) (univ : List G) (all : ∀ (g : G), g ∈ univ)
+  (a : FilteredRadical.U E) : ∃ b, FilteredRadical.Gen (q.generators l) b ∧ f.apply b = f.apply a
+'SFTDimension.FilteredRadical.Filtration.Quot.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.KernelTest.Observation.solve_iff {R S : Type} [Lean.Grind.Ring R] [Lean.Grind.Ring S]
+  {F : FilteredRadical.Filtration R} (Q : F.Quot S) {p q : R} (hp : p * p = p) (hq : q * q = q)
+  (C : CornerLift.Pair (Q.π.apply p) (Q.π.apply q)) (O : KernelTest.Observation R) (test : CornerLift.Pair p q → Bool)
+  (stable : ∀ (D E : CornerLift.Pair p q), O.reln.rel D.x E.x → O.reln.rel D.y E.y → test D = test E) :
+  (KernelTest.Observation.solve Q hp hq C O test).isSome = true ↔ ∃ E, CornerLift.project Q.π E = C ∧ test E = true
+'SFTDimension.KernelTest.Observation.solve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.FilteredRadical.LoopGraph.solve_spec {E Q G : Type} [Lean.Grind.Ring E]
+  (M : FilteredRadical.LoopGraph E Q G) [DecidableEq Q] (q : Q) (all : M.Exhausts q) :
+  (M.solve q = none ↔ ¬Nonempty (M.T q)) ∧
+    ∀ (x : M.T q) (l : List (FilteredRadical.U E)),
+      M.solve q = some (x, l) →
+        (∃ w, w ⊆ M.sys.letters ∧ w.length ≤ M.rounds ∧ ∃ e, M.ending w q e = x) ∧
+          (∀ (g : FilteredRadical.U E), FilteredRadical.Gen l g) ∧
+            l.length ≤ M.vertices.length * M.sys.letters.length ∧
+              ∀ (g : FilteredRadical.U E), g ∈ l → ∃ n, n ≤ 2 * M.rounds + 1 ∧ M.Walk M.start (M.act M.start g) n
+'SFTDimension.FilteredRadical.LoopGraph.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.NeighborWalk.Walk.counts_iff {L : Type} [LE L] {S : LatticePath.System L} {x y : L} (m n : Nat) :
+  (∃ p, NeighborWalk.Walk.counts p = (m, n)) ↔ S.power m y ≤ x ∧ S.power n x ≤ y
+'SFTDimension.NeighborWalk.Walk.counts_iff' depends on axioms: [propext]
+SFTDimension.FilteredRadical.LoopGraph.exhausts_of_atlas {E Q G : Type} [Lean.Grind.Ring E]
+  {M : FilteredRadical.LoopGraph E Q G} {q : Q} (all : ∀ (u : M.T q), Nonempty (M.AtlasWitness u)) : M.Exhausts q
+'SFTDimension.FilteredRadical.LoopGraph.exhausts_of_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.ShortLayer.Size.distance_at_point {V R : Type} [Lean.Grind.IntModule V] [Lean.Grind.NatModule R] [LE R]
+  [Std.IsLinearOrder R] [Lean.Grind.OrderedAdd R] (L : ShortLayer.Size V R) {D K m : Nat} {r : R} {w : Nat → V}
+  (v u : V) {B : Nat} (b : 0 < B) (pos : 0 ≤ r) (small : ∀ (i : Nat), i < m → L.len (w i) ≤ K • r)
+  (outside :
+    ∀ (j : Nat), 0 < j → j ≤ (4 * m * K + 1) ^ m → ∀ (c : Nat → Int), r ≤ L.len (↑j • v - ShortLayer.linear w c m))
+  (denom : D = 4 * (4 * m * K + 1) ^ m * B) (approx : ∃ a, L.len (↑D • u - ShortLayer.linear w a m) ≤ B • r) :
+  r ≤ (2 * (4 * m * K + 1) ^ m) • L.len (v - u)
+'SFTDimension.ShortLayer.Size.distance_at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Signed.Transport.ordinary_comp {d e f : Nat} {X : Mat d d} {Y : Mat e e} {Z : Mat f f}
+  {u : Signed.Transport (Signed.integral X) (Signed.integral Y)}
+  {w : Signed.Transport (Signed.integral Y) (Signed.integral Z)} (x : Primitive X) (y : Primitive Y) (z : Primitive Z) :
+  ((u.comp w).ordinary x z).iso.act = ((u.ordinary x y).iso.thenIso (w.ordinary y z).iso).act
+'SFTDimension.Signed.Transport.ordinary_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CosetLag.explicit_iff {d e : Nat} {X : Mat d d} {Y : Mat e e} (t : Signed.Effective.Data X Y)
+  (gs : List (Signed.Effective.Data X X)) (x : Primitive X) (y : Primitive Y) (h : CosetLag.Covers t gs) :
+  Signed.Effective.bounded X Y (CosetLag.cost t gs) = true ↔ ∃ U, Signed.Compatible U
+'SFTDimension.CosetLag.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CosetLag.Source.limit (R : CosetLag.Source) : LagModulus.Limit
+'SFTDimension.CosetLag.Source.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CornerDecision.Model.lag_iff {d e : Nat} {X : Mat d d} {Y : Mat e e} {R S D E Q G : Type}
+  [Lean.Grind.Ring R] [Lean.Grind.Ring S] [Lean.Grind.Ring D] [Lean.Grind.Ring E] [DecidableEq Q]
+  (M : CornerDecision.Model R S D E Q G X Y) (x : Primitive X) (y : Primitive Y) :
+  Signed.Effective.bounded X Y (CosetLag.budget (M.packet x y)) = true ↔ ∃ U, Signed.Compatible U
+'SFTDimension.CornerDecision.Model.lag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CornerDecision.find_iff {d e : Nat} {X : Mat d d} {Y : Mat e e} (R : CornerDecision.Supply)
+  (x : Primitive X) (y : Primitive Y) :
+  (CornerDecision.find (fun {i j} => R) X Y x y).isSome = true ↔ ∃ U, Signed.Compatible U
+'SFTDimension.CornerDecision.find_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CornerDecision.sound {d e : Nat} {X : Mat d d} {Y : Mat e e} (R : CornerDecision.Supply) (x : Primitive X)
+  (y : Primitive Y) {s : Signed.Effective.Data X Y} (eq : CornerDecision.find (fun {i j} => R) X Y x y = some s) :
+  Signed.Compatible s.iso
+'SFTDimension.CornerDecision.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CornerDecision.exact_obligation (R : CornerDecision.Supply) :
+  (Combine.Correct fun {i j} => (CornerDecision.upper fun {i j} => R).check) ↔ ConjugacyFront.FirstOnPrimitive
+'SFTDimension.CornerDecision.exact_obligation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.CornerDecision.rules_iff {d e : Nat} {X : Mat d d} {Y : Mat e e} (R : CornerDecision.Supply)
+  (first : ConjugacyFront.FirstOnPrimitive) (x : Primitive X) (y : Primitive Y) :
+  (CornerDecision.rules (fun {i j} => R) ⋯ X Y x y).isSome = true ↔ Topology.Conjugate X Y
+'SFTDimension.CornerDecision.rules_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.OrderGraph.exact_find {n b : Nat} {X Y : Mat n n} (x : Primitive X) (y : Primitive Y)
+  (f : OrderGraph.ShortFactors X Y b) : (OrderGraph.find X Y b x y).isSome = true ↔ ∃ U, Signed.Compatible U
+'SFTDimension.OrderGraph.exact_find' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.OrderGraph.sound {n b : Nat} {X Y : Mat n n} (x : Primitive X) (y : Primitive Y)
+  {s : Signed.Effective.Data X Y} (ok : OrderGraph.find X Y b x y = some s) :
+  CosetLag.lag s ≤ CosetLag.budget (OrderGraph.packet X Y b x y) ∧ Signed.Compatible s.iso
+'SFTDimension.OrderGraph.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.OrderGraph.lag_iff {n : Nat} {X Y : Mat n n} (x : Primitive X) (y : Primitive Y)
+  (f : OrderGraph.Factors X Y (OrderGraph.estimate X Y)) :
+  Signed.Effective.bounded X Y (OrderGraph.lag X Y x y) = true ↔ ∃ U, Signed.Compatible U
+'SFTDimension.OrderGraph.lag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.OrderGraph.decision_iff {n b : Nat} {X Y : Mat n n} (x : Primitive X) (y : Primitive Y)
+  (f : OrderGraph.ShortFactors X Y b) :
+  ((OrderGraph.find X Y b x y).isSome = true ↔ Topology.Conjugate X Y) ↔ Signed.First X Y
+'SFTDimension.OrderGraph.decision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.PrefixControl.Peak.control {d a b C : Nat} {A D : Rectangle.Counts d} {x : PrefixControl.Frame d}
+  {ws : List (List (PrefixControl.Frame d))} (p : PrefixControl.Peak a b A D x ws) (c : 0 < C)
+  (u : PathMass.Envelope a b C D) (X : Rectangle.Counts d) :
+  X ∈ PrefixControl.visits A x ws.flatten →
+    ∀ (j : Rectangle.Edge d), b ^ (j.extra + 1) * (D j - X j).natAbs ≤ C * a ^ (j.extra + 1)
+'SFTDimension.PrefixControl.Peak.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.Stream.Physical.Trajectory.conjugate_local {e h : Nat} {H : Rectangle.Positive.Layout (e + 2)}
+  {R Q : Rectangle.Counts (e + 2)} {t : List (Rectangle.Counts (e + 2))} {i j : Nat} {M : Mat i i} {N : Mat j j}
+  {u : i ≤ e + 2} {v : j ≤ e + 2} (src : Rectangle.Move (Rectangle.unit M u) (Rectangle.lab (H.old R)))
+  (dst : Rectangle.Move (Rectangle.unit N v) (Rectangle.lab (H.old Q))) (hh : 0 < h)
+  (p : Stream.Physical.Trajectory h H.s (H.table R) (H.table Q) t) (a : H.Reserves R) (b : H.Reserves Q)
+  (loss : ∀ (X : Rectangle.Counts (e + 2)), X ∈ t → Stream.Physical.Trajectory.LocalLoss H R Q X) :
+  Topology.Conjugate M N
+'SFTDimension.Stream.Physical.Trajectory.conjugate_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LoopShortening.shorten {A G H : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G] [Mul H] [One H] [Inv H]
+  [LayerSymbol.Laws H] {B m : Nat} {ρ : A → G} {x : LoopShortening.Word A} {N : Type} {τ : N → A → H}
+  {Good : (N → H) → Prop} (P : LoopShortening.Mesh ρ B m x) (hb : 0 < B) (s : LoopShortening.Stable ρ B τ Good) :
+  Good (LoopShortening.cuts τ x)
+'SFTDimension.LoopShortening.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LoopTracking.exact_track {A G : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G] {j k L m B r : Nat}
+  {ρ : A → G} {τ : Nat → A → G} {C : LoopTracking.Control G} {atom : G → Prop} (p : LoopTracking.Local C atom ρ τ B j k)
+  (a : ∀ (g : G), atom g → atom g⁻¹) (D : LoopShortening.Word A) (w : List (LoopShortening.Word A))
+  (P : LoopShortening.Mesh ρ B m (D ++ LoopShortening.rev w.flatten)) (hb : 0 < B)
+  (fixed : LoopTracking.Late fun N => LoopShortening.cuts τ D N = LoopShortening.read ρ D)
+  (short : ∀ (i : Nat) (hi : i < w.length), List.length w[i] ≤ L) (target : Nat → G)
+  (round :
+    ∀ (i : Nat), i ≤ w.length → LoopTracking.Near C r (target i) (LoopShortening.read ρ (List.take i w).flatten)) :
+  LoopTracking.Late fun N =>
+    LoopTracking.Track C atom target w.length (1 + k) (r + 1 + L * j) (fun i => (LoopTracking.prefixAt τ D w i N)⁻¹)
+      (LoopShortening.read ρ D)⁻¹
+'SFTDimension.LoopTracking.exact_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.IntegralRounding.estimate {K : Type} [Lean.Grind.Ring K] {d a : Nat} [LE K] [LT K]
+  (F : IntegralRounding.Floor K) [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K]
+  (P : IntegralRounding.Series K d) (h : IntegralRounding.Delay a P) {r : K} (hr : 0 ≤ r) (lt : r < 1) (i : Fin d)
+  (n : Nat) :
+  have M := IntegralRounding.rowMass (IntegralRounding.error F (IntegralRounding.plus P)) r i n;
+  (M + M) * (1 - r) ≤ ↑d * r ^ a
+'SFTDimension.IntegralRounding.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesInverse.column_bound {L : Type} [Lean.Grind.CommRing L] [LE L] [LT L] [Std.IsLinearOrder L]
+  [Std.LawfulOrderLT L] [Lean.Grind.OrderedRing L] [DecidableLE L] {r : L} (hr : 0 ≤ r) (diag : Bool) {x : Nat → L}
+  (hx : x 0 = 0) (e : Nat → L) (n : Nat) :
+  SeriesInverse.mass r (SeriesInverse.column diag x e) n ≤
+    SeriesInverse.mass r e n + SeriesInverse.mass r (SeriesInverse.err x) n +
+      SeriesInverse.mass r (SeriesInverse.err x) n * SeriesInverse.mass r e n
+'SFTDimension.SeriesInverse.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SupplyTolerance.local_of_scaled {e : Nat} {H : Rectangle.Positive.Layout (e + 2)}
+  {R Q X : Rectangle.Counts (e + 2)}
+  (p :
+    ∀ (i : Rectangle.Edge (e + 2)),
+      X i < min (H.table R i) (H.table Q i) →
+        ∃ c t,
+          SupplyTolerance.Small H c t ∧
+            t * (H.F.v ^ (i.extra + 1) * (min (H.table R i) (H.table Q i) - X i).natAbs) ≤ c * H.F.u ^ (i.extra + 1)) :
+  Stream.Physical.Trajectory.LocalLoss H R Q X
+'SFTDimension.SupplyTolerance.local_of_scaled' depends on axioms: [propext, Quot.sound]
+SFTDimension.SupplyTolerance.Blocks.atFrame {e t n C m : Nat} {H : Rectangle.Positive.Layout (e + 2)}
+  {R Q A B D : Rectangle.Counts (e + 2)} {xs : List (Rectangle.Counts (e + 2))} {f : PrefixControl.Frame (e + 2)}
+  {w : List (PrefixControl.Frame (e + 2))} (r : SupplyTolerance.Above H R Q D) (c : 0 < C)
+  (u : PathMass.Envelope H.F.u H.F.v C D) (start : PrefixControl.Frame.Tracks H.F.u H.F.v t m A D f)
+  (cost : PrefixControl.Local H.F.u H.F.v t w n) (ok : SupplyTolerance.Small H ((m + n) * (2 * C)) t)
+  (rest : SupplyTolerance.Blocks H R Q ((PrefixControl.run f w).act A) B xs) :
+  SupplyTolerance.Blocks H R Q (f.act A) B (PrefixControl.visits A f w ++ xs)
+'SFTDimension.SupplyTolerance.Blocks.atFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SupplyTolerance.conjugate {e h : Nat} {H : Rectangle.Positive.Layout (e + 2)}
+  {R Q : Rectangle.Counts (e + 2)} {xs : List (Rectangle.Counts (e + 2))} {i j : Nat} {M : Mat i i} {N : Mat j j}
+  {u : i ≤ e + 2} {v : j ≤ e + 2} (src : Rectangle.Move (Rectangle.unit M u) (Rectangle.lab (H.old R)))
+  (dst : Rectangle.Move (Rectangle.unit N v) (Rectangle.lab (H.old Q))) (hh : 0 < h)
+  (p : Stream.Physical.Trajectory h H.s (H.table R) (H.table Q) xs) (a : H.Reserves R) (b : H.Reserves Q)
+  (z : SupplyTolerance.Blocks H R Q (H.table R) (H.table Q) xs) : Topology.Conjugate M N
+'SFTDimension.SupplyTolerance.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SupplyTolerance.two_segments {e : Nat} {H : Rectangle.Positive.Layout (e + 2)}
+  {R Q : Rectangle.Counts (e + 2)} {i j : Nat} {M : Mat i i} {N : Mat j j} {u : i ≤ e + 2} {v : j ≤ e + 2}
+  (src : Rectangle.Move (Rectangle.unit M u) (Rectangle.lab (H.old R)))
+  (dst : Rectangle.Move (Rectangle.unit N v) (Rectangle.lab (H.old Q))) (a : H.Reserves R) (b : H.Reserves Q)
+  (approx :
+    ∀ (T : Nat),
+      0 < T →
+        ∃ h l r,
+          0 < h ∧
+            Stream.Physical.Trajectory h H.s (H.table R) (H.table Q) (l ++ r) ∧
+              (∀ (X : Rectangle.Counts (e + 2)), X ∈ l → SupplyTolerance.Initial H R Q X) ∧
+                ∀ (X : Rectangle.Counts (e + 2)), X ∈ r → SupplyTolerance.Within H R Q X T) :
+  Topology.Conjugate M N
+'SFTDimension.SupplyTolerance.two_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SFTDimension.RoundedMesh.Scale {A G : Type} [Mul G] [One G] [Inv G] (C : LoopTracking.Control G) (ρ : A → G)
+  (P : A → Prop) (B : Nat) : Type
+number of parameters: 9
+fields:
+  SFTDimension.RoundedMesh.Scale.deep : G → Prop
+  SFTDimension.RoundedMesh.Scale.grid : G → Prop
+  SFTDimension.RoundedMesh.Scale.unit : self.grid 1
+  SFTDimension.RoundedMesh.Scale.incl : ∀ {x : G}, self.grid x → self.deep x
+  SFTDimension.RoundedMesh.Scale.mul : ∀ {x y : G}, self.grid x → self.grid y → self.grid (x * y)
+  SFTDimension.RoundedMesh.Scale.inv : ∀ {x : G}, self.grid x → self.grid x⁻¹
+  SFTDimension.RoundedMesh.Scale.round : G → G
+  SFTDimension.RoundedMesh.Scale.fixed : ∀ {x : G}, self.grid x → self.round x = x
+  SFTDimension.RoundedMesh.Scale.inside : ∀ {x : G}, self.deep x → self.grid (self.round x)
+  SFTDimension.RoundedMesh.Scale.error : ∀ {x : G}, self.deep x → LoopTracking.Near C 1 x (self.round x)
+  SFTDimension.RoundedMesh.Scale.eliminate : ∀ {x : G},
+      self.grid x →
+        C.ball 4 x →
+          ∃ word, List.length word ≤ B ∧ (∀ (t : A × Bool), t ∈ word → P t.fst) ∧ LoopShortening.read ρ word = x
+constructor:
+  SFTDimension.RoundedMesh.Scale.mk {A G : Type} [Mul G] [One G] [Inv G] {C : LoopTracking.Control G} {ρ : A → G}
+    {P : A → Prop} {B : Nat} (deep grid : G → Prop) (unit : grid 1) (incl : ∀ {x : G}, grid x → deep x)
+    (mul : ∀ {x y : G}, grid x → grid y → grid (x * y)) (inv : ∀ {x : G}, grid x → grid x⁻¹) (round : G → G)
+    (fixed : ∀ {x : G}, grid x → round x = x) (inside : ∀ {x : G}, deep x → grid (round x))
+    (error : ∀ {x : G}, deep x → LoopTracking.Near C 1 x (round x))
+    (eliminate :
+      ∀ {x : G},
+        grid x →
+          C.ball 4 x →
+            ∃ word, List.length word ≤ B ∧ (∀ (t : A × Bool), t ∈ word → P t.fst) ∧ LoopShortening.read ρ word = x) :
+    RoundedMesh.Scale C ρ P B
+structure SFTDimension.RoundedMesh.Scale.Shrink {A G : Type} [Mul G] [One G] [Inv G] {C : LoopTracking.Control G}
+  {ρ : A → G} {B : Nat} (S : RoundedMesh.Scale C ρ (fun x => True) B) (P : A → Prop) : Type
+number of parameters: 10
+fields:
+  SFTDimension.RoundedMesh.Scale.Shrink.act : Nat → Nat → G → G
+  SFTDimension.RoundedMesh.Scale.Shrink.unit : ∀ (m i : Nat), self.act m i 1 = 1
+  SFTDimension.RoundedMesh.Scale.Shrink.zero : ∀ (m : Nat), 0 < m → ∀ (x : G), S.grid x → self.act m 0 x = 1
+  SFTDimension.RoundedMesh.Scale.Shrink.endAt : ∀ (m : Nat), 0 < m → ∀ (x : G), S.grid x → self.act m m x = x
+  SFTDimension.RoundedMesh.Scale.Shrink.mul : ∀ (m i : Nat),
+      i ≤ m → ∀ (x y : G), S.grid x → S.grid y → self.act m i (x * y) = self.act m i x * self.act m i y
+  SFTDimension.RoundedMesh.Scale.Shrink.closed : ∀ (m i : Nat), i ≤ m → ∀ (x : G), S.grid x → S.deep (self.act m i x)
+  SFTDimension.RoundedMesh.Scale.Shrink.slow : ∀ (x : G),
+      S.grid x →
+        LoopTracking.Late fun m => ∀ (i : Nat), i < m → LoopTracking.Near C 1 (self.act m (i + 1) x) (self.act m i x)
+  SFTDimension.RoundedMesh.Scale.Shrink.letters : ∀ (t : A × Bool), P t.fst → S.grid (LoopShortening.letter ρ t)
+  SFTDimension.RoundedMesh.Scale.Shrink.short : ∀ (m i : Nat),
+      i ≤ m → ∀ (t : A × Bool), P t.fst → C.ball 1 (self.act m i (LoopShortening.letter ρ t))
+constructor:
+  SFTDimension.RoundedMesh.Scale.Shrink.mk {A G : Type} [Mul G] [One G] [Inv G] {C : LoopTracking.Control G} {ρ : A → G}
+    {B : Nat} {S : RoundedMesh.Scale C ρ (fun x => True) B} {P : A → Prop} (act : Nat → Nat → G → G)
+    (unit : ∀ (m i : Nat), act m i 1 = 1) (zero : ∀ (m : Nat), 0 < m → ∀ (x : G), S.grid x → act m 0 x = 1)
+    (endAt : ∀ (m : Nat), 0 < m → ∀ (x : G), S.grid x → act m m x = x)
+    (mul : ∀ (m i : Nat), i ≤ m → ∀ (x y : G), S.grid x → S.grid y → act m i (x * y) = act m i x * act m i y)
+    (closed : ∀ (m i : Nat), i ≤ m → ∀ (x : G), S.grid x → S.deep (act m i x))
+    (slow :
+      ∀ (x : G),
+        S.grid x → LoopTracking.Late fun m => ∀ (i : Nat), i < m → LoopTracking.Near C 1 (act m (i + 1) x) (act m i x))
+    (letters : ∀ (t : A × Bool), P t.fst → S.grid (LoopShortening.letter ρ t))
+    (short : ∀ (m i : Nat), i ≤ m → ∀ (t : A × Bool), P t.fst → C.ball 1 (act m i (LoopShortening.letter ρ t))) :
+    S.Shrink P
+def SFTDimension.JointTracking.Expansion : {e : Nat} →
+  Rectangle.Positive.Layout (e + 2) →
+    Nat →
+      Rectangle.Counts (e + 2) →
+        Rectangle.Counts (e + 2) → Rectangle.Counts (e + 2) → Rectangle.Counts (e + 2) → Prop :=
+fun {e} H h A D K Z =>
+  ∃ l W c m t p,
+    Stream.Physical.Trajectory h H.s K Z l ∧
+      SupplyTolerance.Above H A D W ∧
+        0 < c ∧
+          PathMass.Envelope H.F.u H.F.v c W ∧
+            PathMass.Dist H.F.u H.F.v t (2 * c) m W K ∧
+              PathMass.Spent H.F.u H.F.v t K Z l p ∧ SupplyTolerance.Small H ((m + p) * (2 * c)) t
+def SFTDimension.JointTracking.ExpandAt : {G : Type} →
+  [inst : Mul G] →
+    [inst_1 : One G] →
+      [inst_2 : Inv G] →
+        {e : Nat} →
+          Rectangle.Positive.Layout (e + 2) →
+            Nat →
+              Rectangle.Counts (e + 2) →
+                Rectangle.Counts (e + 2) →
+                  (G → G → Rectangle.Counts (e + 2)) →
+                    LoopTracking.Control G → (G → Prop) → (Nat → G) → (Nat → G) → Nat → Nat → Prop :=
+fun {G} [Mul G] [One G] [Inv G] {e} H h A D table C atom L R n r =>
+  ∀ (i : Nat),
+    i ≤ n →
+      ∀ (u v u' v' : G),
+        JointTracking.Generated atom u →
+          JointTracking.Generated atom v →
+            JointTracking.AtTime C L R r i u v →
+              JointTracking.Atom atom u v u' v' → JointTracking.Expansion H h A D (table u v) (table u' v')
+SFTDimension.SeriesDeterminant.determinant_bound {K : Type} [Lean.Grind.CommRing K] {d a n : Nat} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] {r b : K} (hr : 0 ≤ r)
+  {E : SeriesDeterminant.Mat K d} (ha : 0 < a) (h : SeriesDeterminant.Delayed a E) (bp : 0 ≤ b) (hb : b ≤ 1)
+  (u : SeriesDeterminant.Bounded r b n E) :
+  SeriesInverse.mass r (SeriesDeterminant.deviation E) n ≤ ↑(SeriesDeterminant.cost d) * b
+'SFTDimension.SeriesDeterminant.determinant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.det_addRow {K : Type} [Lean.Grind.CommRing K] {d : Nat} (M : SeriesDeterminant.Mat K d)
+  (i j : Fin d) (x : Nat → K) (h : i ≠ j) :
+  SeriesDeterminant.det (SeriesDeterminant.addRow M i j x) = SeriesDeterminant.det M
+'SFTDimension.SeriesDeterminant.det_addRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.det_duplicate {K : Type} [Lean.Grind.CommRing K] {d : Nat}
+  (M : SeriesDeterminant.Mat K d) (i j : Fin d) (h : i ≠ j) (e : M i = M j) : SeriesDeterminant.det M = fun x => 0
+'SFTDimension.SeriesDeterminant.det_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.diagonal_mul {K : Type} [Lean.Grind.CommRing K] {d : Nat}
+  (M Y : SeriesDeterminant.Mat K d) (diag : ∀ (i j : Fin d), i ≠ j → M i j = fun x => 0) :
+  SeriesDeterminant.det (SeriesDeterminant.compose M Y) =
+    SeriesInverse.mul (SeriesDeterminant.det M) (SeriesDeterminant.det Y)
+'SFTDimension.SeriesDeterminant.diagonal_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.eliminate {K : Type} [Lean.Grind.CommRing K] {d a : Nat} {M : SeriesDeterminant.Mat K d}
+  (h : SeriesDeterminant.DeepMatrix a M) (ha : 0 < a) :
+  ∃ D, SeriesDeterminant.Sweep a (d * d) M D ∧ ∀ (i j : Fin d), i ≠ j → D i j = fun x => 0
+'SFTDimension.SeriesDeterminant.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.Sweep.integral {K : Type} [Lean.Grind.CommRing K] {d a n : Nat}
+  {M D : SeriesDeterminant.Mat K d} (s : SeriesDeterminant.Sweep a n M D)
+  (p : ∀ (i j : Fin d), SeriesInverse.Integral (M i j)) (i j : Fin d) : SeriesInverse.Integral (D i j)
+'SFTDimension.SeriesDeterminant.Sweep.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.deep_mul {K : Type} [Lean.Grind.CommRing K] {d a : Nat} {M : SeriesDeterminant.Mat K d}
+  (h : SeriesDeterminant.DeepMatrix a M) (ha : 0 < a) (Y : SeriesDeterminant.Mat K d) :
+  SeriesDeterminant.det (SeriesDeterminant.compose M Y) =
+    SeriesInverse.mul (SeriesDeterminant.det M) (SeriesDeterminant.det Y)
+'SFTDimension.SeriesDeterminant.deep_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.round_SL {K : Type} [Lean.Grind.CommRing K] {d a : Nat} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] {r b : K}
+  (F : IntegralRounding.Floor K) {P : IntegralRounding.Series K (d + 1)} (ha : 0 < a) (h : IntegralRounding.Delay a P)
+  (sl : SeriesDeterminant.det (SeriesDeterminant.entries (IntegralRounding.plus P)) = SeriesInverse.unit K) (hr : 0 ≤ r)
+  (lt : r < 1) (bp : 0 ≤ b) (hb : b ≤ 1) (costOK : r ^ a ≤ (b + b) * (1 - r))
+  (tiny : ↑(SeriesDeterminant.cost (d + 1)) * b + ↑(SeriesDeterminant.cost (d + 1)) * b ≤ 1) :
+  have A := SeriesDeterminant.entries (IntegralRounding.plus P);
+  have E := SeriesDeterminant.entries (IntegralRounding.error F (IntegralRounding.plus P));
+  SeriesDeterminant.Delayed a (SeriesDeterminant.correct E) ∧
+    (∀ (n : Nat), SeriesDeterminant.Bounded r (SeriesDeterminant.allowance (d + 1) b) n (SeriesDeterminant.correct E)) ∧
+      SeriesDeterminant.det (SeriesDeterminant.near (SeriesDeterminant.correct E)) = SeriesInverse.unit K ∧
+        SeriesDeterminant.det (SeriesDeterminant.compose A (SeriesDeterminant.near (SeriesDeterminant.correct E))) =
+            SeriesInverse.unit K ∧
+          ∀ (i j : Fin (d + 1)),
+            SeriesInverse.Integral
+              (SeriesDeterminant.compose A (SeriesDeterminant.near (SeriesDeterminant.correct E)) i j)
+'SFTDimension.SeriesDeterminant.round_SL' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.unchanged {K : Type} [Lean.Grind.CommRing K] {d : Nat} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (F : IntegralRounding.Floor K)
+  {A : IntegralRounding.Series K (d + 1)} (h : IntegralRounding.Integral A) :
+  SeriesDeterminant.correct (SeriesDeterminant.entries (IntegralRounding.error F A)) = fun x x_1 x_2 => 0
+'SFTDimension.SeriesDeterminant.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.OrderGraph.AtlasHeight.coordinate {V R : Type} [Lean.Grind.IntModule V] [Lean.Grind.NatModule R] [LE R]
+  [Std.IsLinearOrder R] [Lean.Grind.OrderedAdd R] {i n C F : Nat} {w : Nat → V} {μ : R} {L : ShortLayer.Size V R}
+  (h : OrderGraph.AtlasHeight.Minimum L μ w n) (p : 0 ≤ μ) (nz : μ ≠ 0) (k : 0 < C)
+  (short : ∀ (j : Nat), j < n → L.len (w j) ≤ C • μ) (hi : i < n) (a : Nat → Int)
+  (v : L.len (ShortLayer.linear w a n) ≤ (F * C) • μ) : (a i).natAbs ≤ F * (n * C) ^ n
+'SFTDimension.OrderGraph.AtlasHeight.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.OrderGraph.AtlasHeight.chart_transitions {V R : Type} [Lean.Grind.IntModule V] [Lean.Grind.NatModule R]
+  [LE R] [Std.IsLinearOrder R] [Lean.Grind.OrderedAdd R] {n K : Nat} {w : Nat → V} {μ : R} {L : ShortLayer.Size V R}
+  {unit : R} {r : Nat} {W : Type} [Lean.Grind.IntModule W] {u : Nat → W} {J : ShortLayer.Size W R} {ν : R} {E : Type}
+  [Lean.Grind.Ring E] {p q s : OrderGraph.Node n r} (M : OrderGraph.Fibres E p)
+  (source : OrderGraph.AtlasHeight.Chart L w n K μ unit) (target : OrderGraph.AtlasHeight.Chart J u n K ν unit)
+  (hq : OrderGraph.AtlasHeight.LocalBounds L w K unit q) (hs : OrderGraph.AtlasHeight.LocalBounds J u K unit s)
+  (t : Signed.Transport q.fst s.fst) (mark : OrderGraph.marks t) (f : OrderGraph.AtlasHeight.Short L w K unit t.R)
+  (g : OrderGraph.AtlasHeight.Short J u K unit t.S) (d : t.k + t.l ≤ 1) (a : M.T q)
+  (back : M.extend t.flip ⋯ (M.extend t mark a) = a) :
+  (M.graph (OrderGraph.height n K)).Transition ⟨q, a⟩ ⟨s, M.extend t mark a⟩ ∧
+    (M.graph (OrderGraph.height n K)).Transition ⟨s, M.extend t mark a⟩ ⟨q, a⟩
+'SFTDimension.OrderGraph.AtlasHeight.chart_transitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.LoopTracking.Commutator.tracking_local {A G : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G]
+  {B j k : Nat} {ρ : A → G} {τ : Nat → A → G} {C : LoopTracking.Control G} {atom poly root : G → Prop} (unit : poly 1)
+  (closed : ∀ (g h : G), poly g → poly h → poly (g * h)) (conv : ∀ (a : A), C.lim (fun N => τ N a) (ρ a))
+  (inside : ∀ (a : A × Bool), LoopTracking.Late fun N => poly (LoopShortening.letter (τ N) a))
+  (Φ : (a : A × Bool) → LoopTracking.Commutator.Formula C poly root fun N => LoopShortening.letter (τ N) a)
+  (bound : LoopTracking.Commutator.RootBound C atom poly root k)
+  (split :
+    ∀ (a : A × Bool), LoopTracking.Late fun N => LoopTracking.Walk atom (C.ball j) 1 (LoopShortening.letter (τ N) a)) :
+  LoopTracking.Local C atom ρ τ B j (max (4 * B * j) (1 + k))
+'SFTDimension.LoopTracking.Commutator.tracking_local' depends on axioms: [propext, Quot.sound]
+SFTDimension.LoopTracking.Commutator.root_bound_of_tiny {G : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G]
+  {k : Nat} {C : LoopTracking.Control G} {atom poly root : G → Prop} (neg : ∀ (g : G), root g → root g⁻¹)
+  (split :
+    ∀ (z : Nat → G),
+      LoopTracking.Commutator.Shrinks C root z → LoopTracking.Late fun N => LoopTracking.Walk atom (C.ball k) 1 (z N))
+  (factor :
+    ∀ (p x : Nat → G),
+      LoopTracking.Commutator.Admissible C poly p →
+        LoopTracking.Commutator.Shrinks C root x →
+          ∃ y,
+            LoopTracking.Commutator.Tiny C root y ∧
+              LoopTracking.Late fun N => y N = LoopTracking.Commutator.conj p x N) :
+  LoopTracking.Commutator.RootBound C atom poly root (1 + k)
+'SFTDimension.LoopTracking.Commutator.root_bound_of_tiny' depends on axioms: [propext, Quot.sound]
+SFTDimension.RoundedMesh.Scale.Shrink.make {A G : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G]
+  {C : LoopTracking.Control G} {ρ : A → G} {B : Nat} {P : A → Prop} {w : LoopShortening.Word A}
+  {F : RoundedMesh.Scale C ρ (fun x => True) B} (H : F.Shrink P) (p : ∀ (t : A × Bool), t ∈ w → P t.fst)
+  (e : LoopShortening.read ρ w = 1) : ∃ m, Nonempty (LoopShortening.Mesh ρ B m w)
+'SFTDimension.RoundedMesh.Scale.Shrink.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.RoundedMesh.track {A G : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G] {C S : LoopTracking.Control G}
+  {ρ : A → G} {τ : Nat → A → G} {B L n j k r : Nat} {P : A → Prop} {T : LoopTracking.Control G} {atom : G → Prop}
+  (F : RoundedMesh.Scale S ρ P L) (coarse : RoundedMesh.Scale T ρ (fun x => True) B) (shrink : coarse.Shrink P)
+  (hb : 0 < B) (p : LoopTracking.Local C atom ρ τ B j k) (a : ∀ (g : G), atom g → atom g⁻¹)
+  (incl : ∀ (x : G), S.ball 1 x → C.ball r x) (target : Nat → G) (start : target 0 = 1)
+  (deep : ∀ (i : Nat), i ≤ n → F.deep (target i))
+  (near : ∀ (i : Nat), i < n → LoopTracking.Near S 2 (target i) (target (i + 1))) (last : F.grid (target n))
+  (D : LoopShortening.Word A) (pd : ∀ (t : A × Bool), t ∈ D → P t.fst) (d : LoopShortening.read ρ D = target n)
+  (fixed : LoopTracking.Late fun N => LoopShortening.cuts τ D N = LoopShortening.read ρ D) :
+  ∃ X, LoopTracking.Track C atom target n (1 + k) (r + 1 + L * j) X (target n)⁻¹
+'SFTDimension.RoundedMesh.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.JointTracking.serialize {G : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G]
+  {C : LoopTracking.Control G} {atom : G → Prop} {k r n : Nat} {L R X Y : Nat → G} {a b : G}
+  (l : LoopTracking.Track C atom L n k r X a) (z : LoopTracking.Track C atom R n k r Y b) (l0 : L 0 = 1) (r0 : R 0 = 1)
+  {V : G → G → Prop} (v : V 1 1)
+  (step :
+    ∀ (i : Nat),
+      i ≤ n →
+        ∀ (u v u' v' : G),
+          V u v → JointTracking.AtTime C L R (max k r) i u v → JointTracking.Atom atom u v u' v' → V u' v') :
+  V a b
+'SFTDimension.JointTracking.serialize' depends on axioms: [propext, Quot.sound]
+SFTDimension.JointTracking.from_samples {G : Type} [Mul G] [One G] [Inv G] [LayerSymbol.Laws G]
+  {C : LoopTracking.Control G} {atom : G → Prop} {k r n : Nat} {L R : Nat → G} {e h : Nat}
+  {H : Rectangle.Positive.Layout (e + 2)} {A D : Rectangle.Counts (e + 2)} {table : G → G → Rectangle.Counts (e + 2)}
+  {U : Type} {ρ : U → G} {τ : Nat → U → G} {S T : LoopTracking.Control G} {P : U → Prop} {B E J i j : Nat} {M : Mat i i}
+  {N : Mat j j} {u : i ≤ e + 2} {v : j ≤ e + 2} (src : Rectangle.Move (Rectangle.unit M u) (Rectangle.lab (H.old A)))
+  (dst : Rectangle.Move (Rectangle.unit N v) (Rectangle.lab (H.old D))) (res : H.Reserves A) (res' : H.Reserves D)
+  (F : RoundedMesh.Scale S ρ P E) (coarse : RoundedMesh.Scale T ρ (fun x => True) B) (shrink : coarse.Shrink P)
+  (hb : 0 < B) (p : LoopTracking.Local C atom ρ τ B J k) (invA : ∀ (g : G), atom g → atom g⁻¹)
+  (incl : ∀ (x : G), S.ball 1 x → C.ball r x) (left : JointTracking.Samples F τ L n)
+  (right : JointTracking.Samples F τ R n) (hh : 0 < h) (init : JointTracking.Safe H h A D (table 1 1))
+  (last : table (L n)⁻¹ (R n)⁻¹ = H.table D)
+  (step : JointTracking.ExpandAt H h A D table C atom L R n (max (1 + k) (r + 1 + E * J))) : Topology.Conjugate M N
+'SFTDimension.JointTracking.from_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SFTDimension.SeriesDeterminant.DeepMatrix : {K : Type} →
+  [Lean.Grind.CommRing K] → {d : Nat} → Nat → SeriesDeterminant.Mat K d → Prop :=
+fun {K} [Lean.Grind.CommRing K] {d} a M =>
+  ∀ (i j : Fin d) (n : Nat), n < a → M i j n = if i = j then SeriesInverse.unit K n else 0
+def SFTDimension.SeriesDeterminant.Radius : {K : Type} →
+  [Lean.Grind.CommRing K] → {d : Nat} → [inst : LE K] → [DecidableLE K] → K → K → SeriesDeterminant.Mat K d → Prop :=
+fun {K} [Lean.Grind.CommRing K] {d} [LE K] [DecidableLE K] r b M =>
+  ∀ (n : Nat), SeriesDeterminant.Bounded r b n (SeriesDeterminant.diff M)
+def SFTDimension.SeriesDeterminant.grow : {K : Type} → [Lean.Grind.CommRing K] → Nat → K → K :=
+fun {K} [Lean.Grind.CommRing K] x x_1 =>
+  Nat.brecOn (motive := fun x => K → K) x
+    (fun x f x_2 =>
+      (match (motive := (x : Nat) → K → Nat.below (motive := fun x => K → K) x → K) x, x_2 with
+        | 0, b => fun x => b
+        | n.succ, b => fun x => SeriesDeterminant.timesFive (x.1 b))
+        f)
+    x_1
+def SFTDimension.SeriesDeterminant.timesFive : {K : Type} → [Lean.Grind.CommRing K] → K → K :=
+fun {K} [Lean.Grind.CommRing K] b => b + (b + b + (b + b))
+def SFTDimension.SeriesDeterminant.Cheap : {K : Type} →
+  [Lean.Grind.CommRing K] → [inst : LE K] → [DecidableLE K] → Nat → K → K → (Nat → K) → Prop :=
+fun {K} [Lean.Grind.CommRing K] [LE K] [DecidableLE K] a r b x =>
+  SeriesInverse.Delay a x ∧ SeriesInverse.Integral x ∧ ∀ (n : Nat), SeriesInverse.mass r x n ≤ b
+structure SFTDimension.SeriesDeterminant.Factor (K : Type) (d : Nat) : Type
+number of parameters: 2
+fields:
+  SFTDimension.SeriesDeterminant.Factor.target : Fin d
+  SFTDimension.SeriesDeterminant.Factor.source : Fin d
+  SFTDimension.SeriesDeterminant.Factor.ne : self.target ≠ self.source
+  SFTDimension.SeriesDeterminant.Factor.label : Nat → K
+constructor:
+  SFTDimension.SeriesDeterminant.Factor.mk {K : Type} {d : Nat} (target source : Fin d) (ne : target ≠ source)
+    (label : Nat → K) : SeriesDeterminant.Factor K d
+def SFTDimension.SeriesDeterminant.product : {K : Type} →
+  [Lean.Grind.CommRing K] → {d : Nat} → List (SeriesDeterminant.Factor K d) → SeriesDeterminant.Mat K d :=
+fun {K} [Lean.Grind.CommRing K] {d} x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List (SeriesDeterminant.Factor K d)) → List.below x → SeriesDeterminant.Mat K d) x with
+      | [] => fun x => SeriesDeterminant.identity K d
+      | f :: l => fun x => SeriesDeterminant.compose (SeriesDeterminant.elementary f) x.1)
+      f
+SFTDimension.SeriesDeterminant.Sweep.control {K : Type} [Lean.Grind.CommRing K] {d a n : Nat} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] {r b : K}
+  {M D : SeriesDeterminant.Mat K d} (s : SeriesDeterminant.Sweep a n M D) (ha : 0 < a) (hr : 0 ≤ r) (p : 0 ≤ b)
+  (t : SeriesDeterminant.grow n b + SeriesDeterminant.grow n b ≤ 1) (u : SeriesDeterminant.Radius r b M) :
+  SeriesDeterminant.Radius r (SeriesDeterminant.grow n b) D
+'SFTDimension.SeriesDeterminant.Sweep.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.cheap_pair {K : Type} [Lean.Grind.CommRing K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] {x : Nat → K} {a : Nat} {r b c : K} (ha : 0 < a)
+  (hr : 0 < r) (lt : r < 1) (bp : 0 ≤ b) (tiny : b + b ≤ 1) (rc : r ^ a ≤ c) (bc : b ≤ r ^ a * c)
+  (dx : SeriesInverse.Delay (a + a) x) (ix : SeriesInverse.Integral x)
+  (mx : ∀ (n : Nat), SeriesInverse.mass r x n ≤ b) :
+  ∃ u v z w,
+    SeriesInverse.plus (SeriesInverse.mul u v) = SeriesInverse.plus x ∧
+      SeriesDeterminant.Cheap a r (c + c) u ∧
+        SeriesDeterminant.Cheap a r (c + c) v ∧
+          SeriesDeterminant.Cheap a r (c + c) z ∧
+            SeriesDeterminant.Cheap a r (c + c) w ∧
+              (SeriesInverse.mul z (SeriesInverse.plus x) = fun t => -u t) ∧
+                w = fun t => -SeriesInverse.mul v (SeriesInverse.plus x) t
+'SFTDimension.SeriesDeterminant.cheap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.pair_down {K : Type} [Lean.Grind.CommRing K] {d : Nat} {P : (Nat → K) → Prop}
+  (M : SeriesDeterminant.Mat K d) (diag : ∀ (i j : Fin d), i ≠ j → M i j = fun x => 0)
+  (sl : SeriesDeterminant.det M = SeriesInverse.unit K)
+  (h :
+    ∀ (i : Fin d),
+      ∃ x y z w,
+        SeriesInverse.plus (SeriesInverse.mul x y) = M i i ∧
+          P x ∧
+            P y ∧
+              P z ∧ P w ∧ (SeriesInverse.mul z (M i i) = fun t => -x t) ∧ w = fun t => -SeriesInverse.mul y (M i i) t) :
+  SeriesDeterminant.Roots P (4 * d) M fun i j => if i = j then SeriesInverse.unit K else fun x => 0
+'SFTDimension.SeriesDeterminant.pair_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.small_edge {K : Type} [Lean.Grind.CommRing K] {d a : Nat} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] {r b c : K}
+  {M : SeriesDeterminant.Mat K d} (ha : 0 < a) (hr : 0 < r) (lt : r < 1) (p : 0 ≤ b)
+  (tiny : SeriesDeterminant.grow (d * d) b + SeriesDeterminant.grow (d * d) b ≤ 1) (rc : r ^ a ≤ c)
+  (bc : SeriesDeterminant.grow (d * d) b ≤ r ^ a * c) (deep : SeriesDeterminant.DeepMatrix (a + a) M)
+  (z : ∀ (i j : Fin d), SeriesInverse.Integral (M i j)) (u : SeriesDeterminant.Radius r b M)
+  (sl : SeriesDeterminant.det M = SeriesInverse.unit K) :
+  SeriesDeterminant.Roots (SeriesDeterminant.Cheap a r (c + c)) (d * d + 4 * d) M fun i j =>
+    if i = j then SeriesInverse.unit K else fun x => 0
+'SFTDimension.SeriesDeterminant.small_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFTDimension.SeriesDeterminant.small_word {K : Type} [Lean.Grind.CommRing K] {d a : Nat} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] {r b c : K}
+  {M : SeriesDeterminant.Mat K d} (ha : 0 < a) (hr : 0 < r) (lt : r < 1) (p : 0 ≤ b)
+  (tiny : SeriesDeterminant.grow (d * d) b + SeriesDeterminant.grow (d * d) b ≤ 1) (rc : r ^ a ≤ c)
+  (bc : SeriesDeterminant.grow (d * d) b ≤ r ^ a * c) (deep : SeriesDeterminant.DeepMatrix (a + a) M)
+  (z : ∀ (i j : Fin d), SeriesInverse.Integral (M i j)) (u : SeriesDeterminant.Radius r b M)
+  (sl : SeriesDeterminant.det M = SeriesInverse.unit K) :
+  ∃ l,
+    l.length ≤ d * d + 4 * d ∧
+      SeriesDeterminant.product l = M ∧
+        ∀ (f : SeriesDeterminant.Factor K d), f ∈ l → SeriesDeterminant.Cheap a r (c + c) f.label
+'SFTDimension.SeriesDeterminant.small_word' depends on axioms: [propext, Classical.choice, Quot.sound]

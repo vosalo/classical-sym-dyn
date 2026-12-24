@@ -1,0 +1,156 @@
+SFTDimension.Williams.conjugate_iff {d e : Nat} {A : Mat d d} {B : Mat e e} (ha : Primitive A) (hb : Primitive B) :
+  Topology.Conjugate A B ↔ Strong A B
+SFTDimension.AllSFT.conjugate_iff {d e : Nat} {A : Mat d d} {B : Mat e e} : Topology.Conjugate A B ↔ Strong A B
+SFTDimension.Signed.factorization {d : Nat} (A : Mat d d) : Factorization (OrbitCount.count A) (Signed.characters A)
+SFTDimension.Signed.chi_unipotent {d n : Nat} {X : Mat d d} {U : Iso X X} (h : Signed.Unipotent U) (hn : 0 < n) :
+  Signed.chi U n = 0
+SFTDimension.Signed.Unipotent.compatible {d : Nat} {X : Mat d d} {U : Iso X X} (h : Signed.Unipotent U) :
+  Signed.Compatible U
+SFTDimension.Signed.TopLayers.SameTops.characters {d e t : Nat} {X : Mat d d} {Y : Mat e e} {U V : Iso X Y}
+  {L : Signed.TopLayers.Op X} {M : Signed.TopLayers.Op Y} (h : Signed.TopLayers.SameTops L M t U V) (n : Nat) :
+  0 < n → Signed.chi U n = Signed.chi V n
+SFTDimension.FullRange.surjective {n : Nat} (hn : 0 < n) (U : Iso (Little.full n) (Little.full n)) : InImage U
+SFTDimension.PowerLift.prescribed {d e : Nat} {A : Mat d d} {B : Mat e e} (U : Iso A B) :
+  ∃ N,
+    0 < N ∧
+      ∀ (n : Nat),
+        n ≥ N →
+          ∃ F u,
+            PeriodicAction.Traversal (A.pow n) (B.pow n) u F ∧
+              ∀ (x : Dim (A.pow n)), PowerLift.cofinal B n (u x) = U.act (PowerLift.cofinal A n x)
+SFTDimension.PowerLift.realize_at {d e n k l : Nat} {A : Mat d d} {B : Mat e e} (U : Iso A B) {R : Mat d e}
+  {S : Mat e d} (rep : Represents U.act R k) (h : SE A B R S (k + l)) (hn : k + l ≤ n) :
+  ∃ F V,
+    PeriodicAction.Traversal (A.pow n) (B.pow n) V.act F ∧
+      PeriodicAction.Traversal (B.pow n) (A.pow n) V.inv F.flip ∧
+        F.m = 2 ∧
+          F.n = 2 ∧
+            (∀ (x : Dim (A.pow n)), PowerLift.cofinal B n (V.act x) = U.act (PowerLift.cofinal A n x)) ∧
+              ∀ (y : Dim (B.pow n)), PowerLift.cofinal A n (V.inv y) = U.inv (PowerLift.cofinal B n y)
+SFTDimension.Baker.stabilized (k q t : Nat) (hq : 0 < q) (ht : 0 < t) (divides : k ∣ q ^ t ∨ k + 1 ∣ q ^ t) :
+  ∃ F, F.m = t ∧ F.n = t
+SFTDimension.NoLocalGlobal.no_conjugacy (q : Nat) : ¬Topology.Conjugate (NoLocalGlobal.L q) (NoLocalGlobal.H q)
+SFTDimension.NoLocalGlobal.passes (q m : Nat) (hm : 0 < m) :
+  ArithMixMod.test m (NoLocalGlobal.L q) (NoLocalGlobal.H q) = true
+SFTDimension.NoLocalGlobal.stabilized (q y : Nat) :
+  Steps (NoLocalGlobal.scalar (NoLocalGlobal.D q y) (NoLocalGlobal.L q))
+    (NoLocalGlobal.scalar (NoLocalGlobal.D q y) (NoLocalGlobal.H q)) 1
+SFTDimension.NoLocalGlobal.all_periods (q n : Nat) (hn : 0 < n) :
+  0 < OrbitCount.count (NoLocalGlobal.L q) n ∧
+    OrbitCount.count (NoLocalGlobal.L q) n = OrbitCount.count (NoLocalGlobal.H q) n
+SFTDimension.FullLagLimit.compatible_iff {d e : Nat} {A : Mat d d} {B : Mat e e} (x : Primitive A) (y : Primitive B)
+  (D : FullLagLimit.domain A B = true) : FullLagLimit.check A B = true ↔ ∃ U, Signed.Compatible U
+SFTDimension.MinimalRules.decideWithRules_iff {d e : Nat} {A : Mat d d} {B : Mat e e} (h : WanderReturn.Combined A B) :
+  (MinimalRules.decideWithRules A B h).isSome = true ↔ Topology.Conjugate A B
+SFTDimension.ConjugacyFront.mixing_iff (R : ConjugacyFront.Arithmetic) :
+  (Combine.Correct fun {i j} => ConjugacyFront.mixing R) ↔ ConjugacyFront.FirstOnPrimitive
+SFTDimension.ConjugacyFront.nonwandering_correct {d e : Nat} {A : Mat d d} {B : Mat e e} (R : ConjugacyFront.Arithmetic)
+  (p : ConjugacyFront.FirstOnPrimitive)
+  (w : (∀ (x : Point A), Components.Nonwandering x) ∨ ∀ (x : Point B), Components.Nonwandering x) :
+  ConjugacyFront.nonwandering R A B = true ↔ Topology.Conjugate A B
+SFTDimension.ConjugacyFront.split_correct {d e : Nat} {A : Mat d d} {B : Mat e e} (R : ConjugacyFront.Arithmetic)
+  (p : ConjugacyFront.FirstOnPrimitive)
+  (w :
+    WanderExtra.FiniteOrbits (WanderReturn.part A false) ∧ WanderExtra.PeriodicFixed (WanderReturn.part A false) ∨
+      WanderExtra.FiniteOrbits (WanderReturn.part B false) ∧ WanderExtra.PeriodicFixed (WanderReturn.part B false)) :
+  ConjugacyFront.split R A B = true ↔ Topology.Conjugate A B
+SFTDimension.SeriesDeterminant.round_SL {K : Type} [Lean.Grind.CommRing K] {d a : Nat} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] {r b : K}
+  (F : IntegralRounding.Floor K) {P : IntegralRounding.Series K (d + 1)} (ha : 0 < a) (h : IntegralRounding.Delay a P)
+  (sl : SeriesDeterminant.det (SeriesDeterminant.entries (IntegralRounding.plus P)) = SeriesInverse.unit K) (hr : 0 ≤ r)
+  (lt : r < 1) (bp : 0 ≤ b) (hb : b ≤ 1) (costOK : r ^ a ≤ (b + b) * (1 - r))
+  (tiny : ↑(SeriesDeterminant.cost (d + 1)) * b + ↑(SeriesDeterminant.cost (d + 1)) * b ≤ 1) :
+  have A := SeriesDeterminant.entries (IntegralRounding.plus P);
+  have E := SeriesDeterminant.entries (IntegralRounding.error F (IntegralRounding.plus P));
+  SeriesDeterminant.Delayed a (SeriesDeterminant.correct E) ∧
+    (∀ (n : Nat), SeriesDeterminant.Bounded r (SeriesDeterminant.allowance (d + 1) b) n (SeriesDeterminant.correct E)) ∧
+      SeriesDeterminant.det (SeriesDeterminant.near (SeriesDeterminant.correct E)) = SeriesInverse.unit K ∧
+        SeriesDeterminant.det (SeriesDeterminant.compose A (SeriesDeterminant.near (SeriesDeterminant.correct E))) =
+            SeriesInverse.unit K ∧
+          ∀ (i j : Fin (d + 1)),
+            SeriesInverse.Integral
+              (SeriesDeterminant.compose A (SeriesDeterminant.near (SeriesDeterminant.correct E)) i j)
+SFTDimension.SeriesDeterminant.small_word {K : Type} [Lean.Grind.CommRing K] {d a : Nat} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] {r b c : K}
+  {M : SeriesDeterminant.Mat K d} (ha : 0 < a) (hr : 0 < r) (lt : r < 1) (p : 0 ≤ b)
+  (tiny : SeriesDeterminant.grow (d * d) b + SeriesDeterminant.grow (d * d) b ≤ 1) (rc : r ^ a ≤ c)
+  (bc : SeriesDeterminant.grow (d * d) b ≤ r ^ a * c) (deep : SeriesDeterminant.DeepMatrix (a + a) M)
+  (z : ∀ (i j : Fin d), SeriesInverse.Integral (M i j)) (u : SeriesDeterminant.Radius r b M)
+  (sl : SeriesDeterminant.det M = SeriesInverse.unit K) :
+  ∃ l,
+    l.length ≤ d * d + 4 * d ∧
+      SeriesDeterminant.product l = M ∧
+        ∀ (f : SeriesDeterminant.Factor K d), f ∈ l → SeriesDeterminant.Cheap a r (c + c) f.label
+SFTDimension.PerronDivision.right_correction {K : Type} [Lean.Grind.CommRing K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] (ρ r : K) (hp : 0 < ρ) (hr : ρ ≤ r) {d : Nat}
+  (o : Fin d) (F X A : Fin d → Fin d → K) (w v z : Fin d → K) (wf : PerronDivision.rowMul w F = fun x => 0)
+  (vx : PerronDivision.rowMul v X = fun x => 0) (align : PerronDivision.shearRow o z w = v)
+  (rows : ∀ (i : Fin d), ∃ c, A i = fun j => c * w j) (P : Fin d → Fin d → List K) (n : Nat) (hn : 0 < n)
+  (value :
+    ∀ (i j : Fin d),
+      PerronDivision.eval ρ (P i j) =
+        PerronDivision.rowMul (PerronDivision.shearRow o z (A i)) X j - PerronDivision.rowMul (A i) F j)
+  (late : ∀ (i j : Fin d) (l : Nat), l < n → PerronDivision.coeff (P i j) l = 0) (g : Nat → K) (B : K)
+  (bound : ∀ (k : Nat), SeriesInverse.mass r g k ≤ B) :
+  ∃ Z,
+    (∀ (i j : Fin d), PerronDivision.linear ρ (Z i j) = SeriesInverse.mul (PerronDivision.coeff (P i j)) g) ∧
+      (∀ (i j : Fin d), SeriesInverse.Delay n (Z i j)) ∧
+        ∀ (i j : Fin d) (k : Nat), (r - ρ) * SeriesInverse.mass r (Z i j) k ≤ PerronDivision.norm r (P i j) * B
+SFTDimension.StableSmallComm.one_spare {V T : Whitehead.Space} (P : Whitehead.Auto V) (u : Whitehead.Hom T V)
+  (v : Whitehead.Hom V T) (zero : ∀ (x : T.carrier), v.fn (u.fn x) = 0) (x : T.carrier) (y : V.carrier) :
+  (Interpolate.comm (P.f.comp u) (v.comp P.g)).f.fn (x, y) = (x, P.f.fn (P.g.fn y + u.fn (v.fn (P.g.fn y))))
+SFTDimension.StableTrackingNorm.integral_fixed_split_bound {K : Type} [Lean.Grind.CommRing K] [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [DecidableLE K] (r : K) (hr : 0 < r)
+  (h1 : r ≤ 1) (p : List K) (integral : SeriesInverse.Integral (PerronDivision.coeff p)) (j : Nat) (δ : K)
+  (small : PerronDivision.norm r p < r ^ (j + j)) (s : PerronDivision.norm r p ≤ r ^ j * δ) :
+  (∀ (i : Nat), i < j → PerronDivision.coeff (List.drop j p) i = 0) ∧ PerronDivision.norm r (List.drop j p) ≤ δ
+SFTDimension.FilteredRadical.Action.finite_pair {E V : Type} [Lean.Grind.Ring E] [Lean.Grind.IntModule V]
+  {I : FilteredRadical.Ideal E} {c d : E} {P Q C : V → Prop} (A : FilteredRadical.Action E V)
+  (L : FilteredRadical.Lattice I c) (dc : d * c = 1) {a b k l : Nat} (pos : 0 < k * b * a) (pos' : 0 < l * a * b)
+  (nil : A.NilOn I) (ir : Function.Injective fun v => ↑k • v) (is : Function.Injective fun v => ↑l • v)
+  (gp : BetweenLattices.Subgroup P) (gq : BetweenLattices.Subgroup Q) (up : ∀ (v : V), P v → C (↑b • v))
+  (uq : ∀ (v : V), Q v → C (↑a • v)) (lp : ∀ (v : V), C v → P (↑b • v)) (lq : ∀ (v : V), C v → Q (↑a • v))
+  (pres : ∀ (z : E), I.mem z → ∀ (v : V), C v → C (A.act z v)) :
+  A.Sends I P Q k ∧ A.Sends I Q P l ↔ A.Hits L P Q k (k * b * a) ∧ A.Hits L Q P l (l * a * b)
+SFTDimension.Hub.Succinct.Bits.complete :
+  (∀ (xs : List Bool),
+      (Hub.Succinct.Bits.decideBits xs = true ↔ Hub.Succinct.Bits.language xs) ∧ Hub.Succinct.Bits.Budgeted xs) ∧
+    ∀ (L : List Bool → Prop), Hub.Tape.PolynomialSpace L → ∃ R, Hub.Succinct.Bits.Generates L R
+SFTDimension.FourState.primitive : Primitive FourState.A
+SFTDimension.FourState.unitLift_code (k : Fin 6) :
+  ∃ F, PeriodicAction.Traversal FourState.A FourState.A (FourState.unitLift k).act F
+SFTDimension.FourState.unitLift_stage (k : Fin 6) (n : Nat) (x : Vec 4) :
+  (FourState.unitLift k).act (Dim.stage FourState.A n x) =
+    Dim.stage FourState.A (n + 1) ((FourState.R k).act ((FourState.S 0).act x))
+SFTDimension.FourState.preparation (m : Nat) : Rectangle.Chain (Rectangle.pad FourState.A 4) (FourState.prepared m)
+SFTDimension.FourState.shear_moves (q : Nat) (hq : 0 < q) :
+  Nonempty (Rectangle.Row (FourState.prepared (q + 2)) (FourState.changed q)) ∧
+    Nonempty
+      (Rectangle.Row (Rectangle.transpose (FourState.prepared (q + 2))) (Rectangle.transpose (FourState.changed q)))
+SFTDimension.FourState.shear_code (q : Nat) (hq : 0 < q) : BlockIso FourState.A FourState.A
+SFTDimension.CountableBridge.conclude {a b c : Nat} {A : Mat a a} {B : Mat b b} {C : Mat c c}
+  (P : CountableBridge.Projection C A) (Q : CountableBridge.Projection C B) (hp : P.backwardUnique)
+  (hq : Q.forwardUnique) (sp : Function.Surjective P.code) (sq : Function.Surjective Q.code)
+  (tp : ∀ (x y : Point C), P.code x = P.code y → ∀ (i : Int), ∃ t, t ≥ i ∧ (x.word t).src = (y.word t).src)
+  (tq : ∀ (x y : Point C), Q.code x = Q.code y → ∀ (i : Int), ∃ t, t ≤ i ∧ (x.word t).src = (y.word t).src) : Strong A B
+SFTDimension.CountableBridge.breaking_capacity {previous next extIn extOut : Nat}
+  (balance : next + extIn = previous + extOut) (hp : 0 < previous) (he : 0 < extIn) :
+  have k := CountableBridge.breakingSize previous next;
+  k + 1 ≤ previous ∧ k ≤ next ∧ previous - k ≤ extIn ∧ next - k ≤ extOut ∧ extIn - (previous - k) = extOut - (next - k)
+SFTDimension.CountableBridge.no_closed_walk (labels : Nat → Nat) (m : Nat)
+  (mono : ∀ (i : Nat), i < m → labels (i + 1) ≤ labels i) (closed : labels m = labels 0)
+  (strict : ∃ i, i < m ∧ labels (i + 1) < labels i) : False
+SFTDimension.FourState.nil_square (x : Vec 4) : FourState.nilMat.act (FourState.nilMat.act x) = fun x => 0
+SFTDimension.FourState.nil_commutes (x : Vec 4) :
+  FourState.nilMat.act (FourState.A.act x) = FourState.A.act (FourState.nilMat.act x)
+SFTDimension.FourState.shearIso_stage (n m : Nat) (x : Vec 4) :
+  (FourState.shearIso n).act (Dim.stage FourState.A m x) =
+    Dim.stage FourState.A (m + (n + 1)) fun j => (FourState.A.pow (n + 1)).act x j + FourState.nilMat.act x j
+SFTDimension.FourState.shear_min_delay (n k : Nat) (R : Mat 4 4) (h : Represents (FourState.shearIso n).act R k) :
+  n + 1 ≤ k
+SFTDimension.CountableBridge.marked_conclude {a b c : Nat} {A : Mat a a} {B : Mat b b} {C : Mat c c}
+  (P : CountableBridge.Projection C A) (Q : CountableBridge.Projection C B) (good : Fin c → Prop)
+  (h : CountableBridge.NoBadReturn good C)
+  (leftMark : ∀ (i j : Fin c), good i → good j → P.vertex i = P.vertex j → i = j)
+  (rightMark : ∀ (i j : Fin c), good i → good j → Q.vertex i = Q.vertex j → i = j) (hp : P.backwardUnique)
+  (hq : Q.forwardUnique) (sp : Function.Surjective P.code) (sq : Function.Surjective Q.code) : Strong A B

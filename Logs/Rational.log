@@ -1,0 +1,18 @@
+def RationalDescent.ShiftEquivalent : {ι κ : Type} →
+  [Fintype ι] → [Fintype κ] → [DecidableEq ι] → [DecidableEq κ] → Matrix ι ι ℚ → Matrix κ κ ℚ → Prop :=
+fun {ι κ} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] A B =>
+  ∃ m R S,
+    0 < m ∧ RationalDescent.NN R ∧ RationalDescent.NN S ∧ A * R = R * B ∧ S * A = B * S ∧ R * S = A ^ m ∧ S * R = B ^ m
+def RationalDescent.Elementary : RationalDescent.FinObj → RationalDescent.FinObj → Prop :=
+fun A B => ∃ T S, RationalDescent.NN T ∧ RationalDescent.NN S ∧ A.snd = T * S ∧ B.snd = S * T
+RationalDescent.boyle_finite {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (A : Matrix (Fin a) (Fin a) ℚ)
+  (B : Matrix (Fin b) (Fin b) ℚ) (R : Matrix (Fin a) (Fin b) ℚ) (S : Matrix (Fin b) (Fin a) ℚ) (m : ℕ) (hm : 0 < m)
+  (pa : ∀ (i j : Fin a), 0 < A i j) (pb : ∀ (i j : Fin b), 0 < B i j) (nr : ∀ (i : Fin a) (j : Fin b), 0 ≤ R i j)
+  (ns : ∀ (i : Fin b) (j : Fin a), 0 ≤ S i j) (ar : A * R = R * B) (sb : S * A = B * S) (rs : R * S = A ^ m)
+  (sr : S * R = B ^ m) : Relation.ReflTransGen RationalDescent.Elementary ⟨a, A⟩ ⟨b, B⟩
+'RationalDescent.boyle_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalDescent.boyle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalDescent.chain_iff_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalDescent.joinPresentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalDescent.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalDescent.cover' depends on axioms: [propext, Classical.choice, Quot.sound]

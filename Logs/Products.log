@@ -1,0 +1,10 @@
+Stabilization.conjugate_multiples {d e : ℕ} (hd : 0 < d) (he : 0 < e) (A : Matrix (Fin d) (Fin d) ℕ)
+  (B : Matrix (Fin e) (Fin e) ℕ) (pa : ∀ (i j : Fin d), 0 < A i j) (pb : ∀ (i j : Fin e), 0 < B i j)
+  (se : RationalDescent.ShiftEquivalent (Stabilization.rational A) (Stabilization.rational B)) :
+  ∃ q,
+    0 < q ∧
+      ∀ (k : ℕ),
+        0 < k →
+          SFTDimension.Topology.Conjugate (Stabilization.asGraph ((q * k) • A)) (Stabilization.asGraph ((q * k) • B))
+'Stabilization.conjugate_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalDescent.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]

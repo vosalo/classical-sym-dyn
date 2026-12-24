@@ -1,0 +1,10 @@
+✔ [145/366] Built SFTDimension.BetweenLattices (799ms)
+✔ [146/366] Built SFTDimension.NilImage (768ms)
+✔ [147/366] Built SFTDimension.SmallResidue (476ms)
+✔ [161/366] Built SFTDimension.ScaleInverse (847ms)
+✔ [269/366] Built SFTDimension.EntryMap (450ms)
+✔ [274/366] Built SFTDimension.BoundedCorrection (845ms)
+✔ [363/366] Built SFTDimension.SignedTimeCost (1.0s)
+✔ [364/366] Built SFTDimension.MutualCorrection (658ms)
+✔ [365/366] Built SFTDimension (401ms)
+Build completed successfully (366 jobs).

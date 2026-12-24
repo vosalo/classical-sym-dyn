@@ -1,0 +1,62 @@
+name = "Conjugacy"
+version = "0.1.0"
+defaultTargets = ["Boyle", "SFTDimension", "Stabilization", "Rotations", "CompressionCertificate"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "Boyle"
+
+[[lean_lib]]
+name = "SFTDimension"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "Stabilization"
+
+[[lean_lib]]
+name = "Delayed"
+
+[[lean_lib]]
+name = "Central"
+
+[[lean_lib]]
+name = "Aligned"
+
+[[lean_lib]]
+name = "Rotations"
+
+[[lean_lib]]
+name = "Compression"
+
+[[lean_lib]]
+name = "CompressionCertificate"
+
+[[lean_lib]]
+name = "CompressionCharacter"
+
+[[lean_lib]]
+name = "CompressionCongruence"
+
+[[lean_lib]]
+name = "CompressionDiagonal"
+
+[[lean_lib]]
+name = "CompressionPath"
+
+[[lean_lib]]
+name = "CompressionPathValue"
+
+[[lean_lib]]
+name = "CompressionResidue"
+
+[[lean_lib]]
+name = "CompressionTime"
+
+[[lean_lib]]
+name = "CompressionWitness"
