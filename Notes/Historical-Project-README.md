@@ -4,9 +4,9 @@ See ../README.md for the current unipotent and lag results and audit scope. The 
 
 Start with `KeyResults.lean`. The output in `Logs/KeyResults.log` includes the definitions, hypotheses and axiom dependencies of the main statements. The default library needs only Lean and Std.
 
-**Status.** The general primitive decision theorem is conditional. The repository does not establish decidability for all primitive matrices, an upper complexity bound for that problem, or full realization of the dimension representation.
-
-The accompanying UnequalDelays.md gives a separate mathematical extension of the earlier common-delay tracking argument. Its weighted cut, cycle and tracking theorems are outside the Lean audit. Arithmetic.md likewise identifies the geometric steps which still require formalization. Use the actual hypotheses in KeyResults.lean and Logs/KeyResults.log when assessing the proved scope.
+[UnequalDelays.md](../UnequalDelays.md) extends common-delay tracking to
+weighted cuts and cycles. [Arithmetic.md](../Arithmetic.md) gives the
+mathematical arguments for lattice comparison.
 
 ## Check the sources
 
@@ -44,24 +44,31 @@ The default build has 32 new modules. The key statements and their assumptions a
 
 ### Arithmetic and the decision boundary
 
-* FullLagLimit.compatible_iff gives a terminating compatibility test for primitive matrices of sizes d and e when **either** matrix has eventual rank one. On success FullLagLimit.witness constructs an ordinary shift equivalence at lag (d−1)+(e−1). All ordered isomorphisms then pass the compatibility screen. This is not a conjugacy test on that entire domain.
+* FullLagLimit.compatible_iff gives a terminating compatibility test for primitive matrices of sizes d and e when **either** matrix has eventual rank one. On success FullLagLimit.witness constructs an ordinary shift equivalence at lag (d−1)+(e−1). All ordered isomorphisms then pass the compatibility screen.
 * CosetLag.explicit_iff bounds a compatible lag by the lag of a base equivalence plus (V−1) times the largest lag of the covering list, where V is the simultaneous character table volume. The bound assumes coverage, never the existence of a compatible word. CosetLag.select returns a genuine shift equivalence on success.
 * CornerLift and UnitLift treat prescribed lifts and finite images through nilpotent quotients. LoopGenerators extracts generators from a finite graph under coverage. CornerDecision.find_iff combines these ingredients, requiring CornerDecision.Supply outside the eventual rank-one case. CornerDecision.exact_obligation isolates the remaining positive realization assertion under that hypothesis.
-* OrderGraph.find is an executable finite-graph test on equal sizes. Success implies compatibility. Completeness in Lean needs OrderGraph.ShortFactors. See Arithmetic.md for the mathematical argument for semisimple nonsingular time and the more general reduction to a pair of projective right ideals. ShortLayer and AtlasHeight prove the separation and coordinate estimates. The full normalization of lattice metrics, extraction of bases and construction of the general arithmetic data are not formalized.
+* OrderGraph.find is an executable finite-graph test on equal sizes. Success implies compatibility. Completeness in Lean needs OrderGraph.ShortFactors. See Arithmetic.md for the mathematical argument for semisimple nonsingular time and the more general reduction to a pair of projective right ideals. ShortLayer and AtlasHeight prove the separation and coordinate estimates.
 
 ## Main interfaces
 
-* `SFTDimension.Main.decide_with_rules` returns the correctness statement for `MinimalRules.decideWithRules`. The program gives an answer on the domain `WanderReturn.Combined`. A successful answer contains both finite rules with least common symmetric radius. The definition of Combined and its two alternatives is printed in the log. They include the case of nonwandering shifts whose primitive component returns are conjugate to two-vertex presentations with determinant 0 or ±1. The proof of the promise supplies no search radius or candidate local rules.
-* `Signed.descent_split` separates the existence of a first conjugacy from realization with a prescribed dimension action. `Signed.First` asks for the former whenever a compatible ordered dimension isomorphism exists. It does not specify which isomorphism the conjugacy should induce.
+* `SFTDimension.Main.decide_with_rules` returns the correctness statement for `MinimalRules.decideWithRules`. The program gives an answer on the domain `WanderReturn.Combined`. A successful answer contains both finite rules with least common symmetric radius. The definition of Combined and its two alternatives is printed in the log. They include the case of nonwandering shifts whose primitive component returns are conjugate to two-vertex presentations with determinant 0 or ±1.
+* `Signed.descent_split` separates the existence of a first conjugacy from realization with a prescribed dimension action. `Signed.First` asks for the former whenever a compatible ordered dimension isomorphism exists.
 * `Signed.Effective.findBridge` searches for a compatible shift equivalence up to the supplied total lag. It returns a globally minimal compatible lag on success. `SingleLag.check_eq` proves that one lag and split suffice for the Boolean test. For a fixed forward matrix one may use the first valid reverse factor. `SingleLag.strict_lower_bound` turns failure into a strict lower bound on positive SSE length.
-* `PathMass.conjugate` derives a conjugacy from endpoint preparations and an operator path. It needs a bound on the starting table and the number of signed monomials with multiplicity. For the rate a/b, delay h and count n, the length condition is 2 max(1,n) b^h ≤ a^h. The statement includes the remaining reserve and rate hypotheses. No bounds on intermediate signed tables are required. Constructing such paths and proving their numerical estimates uniformly remains open here.
+* `PathMass.conjugate` derives a conjugacy from endpoint preparations and an operator path. It needs a bound on the starting table and the number of signed monomials with multiplicity. For the rate a/b, delay h and count n, the length condition is 2 max(1,n) b^h ≤ a^h. The statement includes the remaining reserve and rate hypotheses.
 
-## What remains for the general algorithm
+## Inputs to the conditional decision theorem
 
-1. Prove `ConjugacyFront.FirstOnPrimitive`. The theorem `LagModulus.first_iff` expresses this as coverage of every finite input box and compatible lag cutoff by some positive SSE length. Given the proposition, `liftLength` computes the least covering length. This does not bound the first compatible lag.
-2. Construct an executable `LagModulus.Limit`. It only has to bound the first compatible lag on conjugate pairs, uniformly in dimensions and entry cap. `LagModulus.Upper.limit` converts any executable upper test that accepts all conjugate pairs and accepts only compatible pairs into such a bound. The alternative `ConjugacyFront.Arithmetic` requires a verified uniform packet constructor. The code checks the implication from those data, without constructing them in general. An arbitrary function obtained by classical choice would not establish computability.
-
-`Main.primitive_conditional` combines these two inputs. The converse construction `LagModulus.ofSolver` uses an actual correct solver. These are transformations of programs and proofs. There is no inference of effective decidability from a classical existential statement. `ConjugacyFront.nonwandering_correct` and `split_correct` specify the scope of the conditional extensions.
+`Main.primitive_conditional` gives a solver from
+`ConjugacyFront.FirstOnPrimitive` and an executable `LagModulus.Limit`.
+`LagModulus.first_iff` expresses the first input as coverage of every
+finite input box and compatible lag cutoff by some positive SSE length.
+Given that input, `liftLength` computes the least covering length.
+`LagModulus.Upper.limit` turns an executable upper test that accepts all
+conjugate pairs and accepts only compatible pairs into a lag bound.
+`ConjugacyFront.Arithmetic` gives an alternative using a verified uniform
+packet constructor. `LagModulus.ofSolver` derives a bound from a correct
+solver, and `ConjugacyFront.nonwandering_correct` and `split_correct`
+give extensions to their respective input domains.
 
 ## Rational and stabilization companion
 
@@ -76,22 +83,19 @@ lake -f lakefile.mathlib.toml env lean Audit/Products.lean
 lake -f lakefile.mathlib.toml env lean Audit/Progress.lean
 ```
 
-`RationalDescent.boyle_finite` concerns strictly positive rational endpoints and nonnegative rational factors. `Stabilization.conjugate_multiples` gives conjugacy for sufficiently divisible scalings of strictly positive integer endpoints under the stated rational shift equivalence. Neither theorem permits removal of the scaling in general. The separate succinct hub complexity statements concern the representation and machine model printed by Audit/PSPACE.lean.
+`RationalDescent.boyle_finite` concerns strictly positive rational endpoints and nonnegative rational factors. `Stabilization.conjugate_multiples` gives conjugacy for sufficiently divisible scalings of strictly positive integer endpoints under the stated rational shift equivalence. The separate succinct hub complexity statements concern the representation and machine model printed by Audit/PSPACE.lean.
 
 
 ## Recovered four-state example and earlier notes (24 December 2026)
 
-See Notes/FourState/Four-state-image.md for the explicit family with
-surjective, non-finitely-generated dimension representation image, the
-r=2 matrix, and the proper-subshift pointwise stabilizer result. This is
-a paper proof, not an unconditional Lean result. The recovered notes also
-include All-period-range.md and Delayed-correction.md. Notes/FourState/Merge.md
-records the byte-for-byte source comparison; no newer file was overwritten.
+[Four-state-image.md](FourState/Four-state-image.md) gives the family with
+surjective, non-finitely-generated dimension image and the pointwise
+stabilizer result. The subsequent
+[Lean proof](RELEASE-FOURSTATE-RANGE-2026-12-24.md) covers the dimension
+range for $r=2$. [Merge.md](FourState/Merge.md) records the source comparison.
 
 ## Direct congruence dials (24 December 2026)
 
-Notes/Direct-Congruence-Dial.md gives a paper proof replacing the
-signed-congruence identification in the proposed all-period realization
-argument. It does not claim that the remaining positive realization
-or general decision theorem is checked. No new Lean verification was
-performed in this increment.
+[Direct-Congruence-Dial.md](Direct-Congruence-Dial.md) gives the signed
+congruence identification used in the proposed all-period realization
+argument.

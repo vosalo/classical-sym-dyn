@@ -1,6 +1,7 @@
 # Two-coordinate corrections and the boundary half-turn
 
-Research note, 23 December 2026. This is a paper argument about the integral polynomial step. It uses the elementary congruence calculation of §3.1 of SFT-Recutting-and-Decidability.md. The statements below do not assume any classification of shifts.
+23 December 2026. The proof uses the elementary congruence calculation
+of §3.1 of SFT-Recutting-and-Decidability.md.
 
 ## 1. The question and the result
 
@@ -16,7 +17,7 @@ Write $G_n=E_r/N_n$, and write $[P]_n$ for the class of $P\in K_n$. The subgroup
 
 1. The class $z$ is representable by a word of ordinary roots of delay at least $l$ supported on any two designated coordinates if $\bar z=0$. If $J>2l$, this condition is also necessary for such a two-coordinate word.
 2. Allowing three designated coordinates, the exact condition is $\bar z\in\langle l c_{2l}\rangle$. This condition is necessary even with all $r$ coordinates available.
-3. In either construction the endpoint can be made arbitrarily close to identity in norm while remaining in $K_J$ with the exact class $z$. Every prefix and suffix differs from identity by at most $C_\beta\beta^{-l}$ in norm and has delay at least $l$ on the difference. With endpoint tolerance $\beta^{-J}/4$, the word can have $O_\beta(J^2)$ signed monomial letters. The bound is for representing a class, with no bound here for factoring an arbitrary specified matrix.
+3. In either construction the endpoint can be made arbitrarily close to identity in norm while remaining in $K_J$ with the exact class $z$. Every prefix and suffix differs from identity by at most $C_\beta\beta^{-l}$ in norm and has delay at least $l$ on the difference. With endpoint tolerance $\beta^{-J}/4$, the word can have $O_\beta(J^2)$ signed monomial letters.
 
 For $J=2l$ the three-coordinate conclusion concerns arbitrarily small representatives. A raw commutator on two coordinates already represents $lc_{2l}$ at that level but has a nonzero diagonal change at degree $2l$.
 
@@ -87,4 +88,6 @@ $$
 $$
 After the fine-scale corrections, use the displayed controlled word for $V^{-1}$ on the right. All its prefixes stay small and late, and the target acts as identity on those slots. In the twin embedding from §7.3 the directions and covectors are differences of two coordinate vectors with distinct anchors. The physical changes remain rectangles of the same delay with a uniform norm bound. The threshold for this word can therefore be fixed before the graph grows. With three slots one could allow the boundary subgroup from part 2 instead.
 
-This does not turn an arbitrary signed path into a positive one. Its hypotheses include an integral polynomial comparison of the required precision, the correct coarse classes, and a presentation with spare coordinates that can pay for the moves. The theorem concerns the residual class and gives no bound on the complete conjugacy.
+Applying this residual correction requires an integral polynomial
+comparison at the required precision, the prescribed coarse classes,
+and a presentation with spare coordinates that supply the moves.

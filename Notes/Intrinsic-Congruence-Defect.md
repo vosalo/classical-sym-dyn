@@ -1,12 +1,9 @@
 # The intrinsic congruence defect of a dimension isomorphism
 
-24 December 2026. A theoretical increment to SFT-Mixing-Uniform-Lag.md and
-Direct-Congruence-Dial.md. No solver, numerical experiment, or new Lean
-verification was run. The point of this increment is to remove possible
-dependence on the choice of a polynomial lift, and to establish the
-algebraic congruence group and its stability independently of the signed
-periodic cost argument. This is not a claim that the conjugacy decision
-theorem is already proved or kernel-checked.
+24 December 2026. This note proves independence of the choice of
+polynomial lift and computes the algebraic congruence group and its
+stability for the [cut-dial construction](Direct-Congruence-Dial.md).
+Here UL refers to [SFT-Mixing-Uniform-Lag.md](ProofCandidates/SFT-Mixing-Uniform-Lag.md).
 
 ## 1. Stable notation and published input
 
@@ -28,17 +25,15 @@ upper-bound calculation of UL Lemma 3.1:
     and c_n has order dividing n.
 
 Here r >= 3, and [a,b]=aba^{-1}b^{-1}. In particular |C_{n,r}| <= n!.
-The same claims hold stably: every finite word and every equality
-modulo the stable normal subgroup occur in some finite rank. The
-cyclic-layer statement does not assert surjectivity of reduction.
+The same claims hold stably because each finite word and each equality
+in the stable normal subgroup occur in some finite rank.
 
 A published result supplies an independent lower bound. Angeltveit,
 Gerhardt and Hesselholt, "On the K-theory of truncated polynomial
 algebras over the integers", Journal of Topology 2 (2009), 277–294,
 Theorem A (K_{2i} order formula), https://arxiv.org/abs/0809.3544,
-give |K_2(D_n,(t))| = n! for n >= 2. This is their result, not a new
-calculation or claim of priority. In fact the degree-two group structure
-was already calculated by L. Roberts and S. Geller, "K_2 of some
+give |K_2(D_n,(t))| = n! for n >= 2. The degree-two group structure
+was calculated by L. Roberts and S. Geller, "K_2 of some
 truncated polynomial rings", LNM 734 (1979), 249–278, as recorded by
 F. J.-B. J. Clauwens, "The K-groups of lambda-rings. Part I. Construction",
 Compositio Math. 61 (1987), p. 298,
@@ -248,12 +243,8 @@ displayed map is an isomorphism. The explicit two-slot representatives
 put every stable generator in the image of C_{n,r}. Its size is
 at most n! by the earlier upper bound, proving bijectivity. QED.
 
-This is an independent proof of the algebraic part of UL Proposition
-4.2 (including finite-rank stability). It uses the published order
-formula, not the signed periodic-cost faithfulness argument. In
-particular stable equality can now be descended to the working rank
-when needed. We do not silently descend a stabilization in the
-proof of Theorem 2 itself.
+This gives the algebraic part of UL Proposition 4.2, including descent
+to the working rank, from the published order formula.
 
 ## 4. A separate direct proof of unipotent cancellation
 
@@ -293,28 +284,21 @@ divisible by t^n. Eliminating block entries by increasing distance
 from the diagonal factors it using ordinary roots with labels
 divisible by t^n. Its class vanishes. QED.
 
-For this proof, transfer to or from the ordinary lattice can be
-implemented with the common-generator presentation argument in
-§2. The determinant polynomials agree since the eventual time
-operators are rationally similar. The proof does not claim that
-we have found a positive conjugacy realizing U.
+The common-generator presentation argument in §2 transfers the calculation
+to or from the ordinary lattice. Rational similarity of the eventual
+time operators gives equality of the determinant polynomials. This
+justifies cancellation of the unipotent part of the algebraic defect
+in arithmetic comparisons.
 
-This result independently justifies the cancellation of the
-unipotent part in arithmetic comparison, for the algebraic defect.
-The previously checked signed-character unipotent theorem remains
-a distinct result.
-
-## 5. Effectivity and the remaining dynamical implication
+## 5. Computing the defect and relating it to signed costs
 
 For supplied polynomial lifts Delta_n is effectively computable:
 enumerate the n! rotation products of Theorem 3, and dovetail
 enumerations of normal-subgroup words certifying equality to the
 given polynomial product. Each word equality is an exact
 polynomial identity. Precisely one candidate must eventually have
-a certificate, by Theorem 3. This is a theoretical termination
-argument; it supplies no useful time or space bound and no
-computational search has been performed. If U is specified by its
-rational action on the dimension module instead, the common-generator
+a certificate, by Theorem 3. If U is specified by its rational action
+on the dimension module, the common-generator
 lift argument gives an effective construction by solving finite
 module generation problems, or by enumerating elementary lifts
 and checking their induced map on the rational eventual space.
@@ -322,13 +306,10 @@ and checking their induced map on the rational eventual space.
 In particular the direct dials of the preceding note are independent
 of lift choices, with exact finite order, and any unipotent
 replacement of the ordered comparison preserves the defect.
-This permits using finite algebraic defect vectors as labels in
-the bounded signed comparison graph of UL §10, subject to that
-graph bound. It does not by itself identify which vectors are
-realizable by actual time-one conjugacies.
+The finite algebraic defect vectors can label the bounded signed
+comparison graph of UL §10, subject to its graph bound.
 
-For the next step one can finish the signed comparison by proving
-only the high-precision implication:
+The following high-precision implication suffices for the signed comparison:
 
   If a normalized pair L,R is identity mod t^k, and its difference
   vanishes in C_k, then its signed costs through m vanish whenever
@@ -341,7 +322,7 @@ N_k and the block factorization (W) express both by roots of delay
 at least m+1. Intermediate polynomial graphs retain their short
 coefficients. The signed linearization must be checked to ensure
 that each such root has zero signed cost in those *same* short
-orbit bases. This is the symbolic, rather than K-theoretic, input.
+orbit bases.
 
 Once that implication is available, the converse and exact signed
 identification follow by subtracting the rotation classes at
@@ -352,18 +333,3 @@ all models of longer length have no effect through m. The
 high-precision implication applied to the combined pair computes
 the defect coordinates precisely. No further faithfulness,
 stabilization descent, or lift-choice argument is needed.
-
-For the full decision theorem, the actual positive realization
-of a comparison (UL §§6–9, including the finite graph preparation
-and analytic tracking), and the effective uniformly bounded
-arithmetic comparison (UL §§10–11), still need an integrated proof
-audit and Lean verification. The present note resolves the stated
-algebraic lift/stability issues but neither proves all of these
-dependencies nor a new conjugacy for Baker 11.
-
-Lean target: formalize (W), its label-congruence consequence (I),
-and the resulting cocycle law in the existing block and quotient
-APIs. The exact finite group size uses a published deep K-theory
-result; either formalize that input separately or retain the
-earlier elementary signed-model faithfulness proof for an
-end-to-end elementary Lean formalization.

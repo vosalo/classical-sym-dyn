@@ -374,3 +374,9 @@ import SFTDimension.FourStateTracked
 import SFTDimension.FourStateInfinite
 import SFTDimension.FourStateShears
 import SFTDimension.FourStateRange
+import SFTDimension.IntrinsicDefect
+import SFTDimension.VirtualRange
+import SFTDimension.DefectTransport
+
+import SFTDimension.ProtectedTiling
+import SFTDimension.ProtectedSupply

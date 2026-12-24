@@ -1,9 +1,9 @@
 import SFTDimension.PeriodBound
 
 /-!
-Geometric absence of gaps for primitive two-vertex shifts and
-nonsingleton one-vertex shifts. The positive comparison is kept as an
-explicit hypothesis for lifting a prescribed isomorphism.
+Primitive two-vertex shifts and nonsingleton one-vertex shifts have
+points of every least period of two or more. Given this supply, an orbit
+cover and a positive comparison suffice to lift a prescribed isomorphism.
 -/
 namespace SFTDimension.TwoVertex
 open Bipartite PeriodBound
@@ -75,8 +75,8 @@ theorem feasible (full : FullSupply A) (rep : Covers A a) (c : Nat → Nat) :
     Feasible a c :=
   ⟨fun _ => false, by simp, fun i hi e => ((Nat.ne_of_gt (supply full rep i hi)) e).elim⟩
 
-/-- Here the positive comparison alone is enough. There is no necessity,
-enumeration, or independent eventual-positivity hypothesis. -/
+/-- Lifts the prescribed isomorphism from full period supply, an orbit
+cover, and a positive comparison. -/
 theorem prescribed (full : FullSupply A) (rep : Covers A a)
     (pos : Decision.Positive a χ) (U : Iso A B) : Relative.IntegralLift U :=
   Decision.lift_of_feasible pos (feasible full rep _)
@@ -215,8 +215,8 @@ theorem ordered (k : Nat) (hk : 2 ≤ k) :
 theorem periods (k : Nat) (hk : 2 ≤ k) : FullSupply (A k) :=
   two (primitive_A k hk)
 
-/-- This last step still requires the positive comparison. The shift
-equivalence above alone does not produce an SSE or a conjugacy. -/
+/-- Lifts the Baker pair's prescribed dimension map given an orbit cover
+and a positive comparison. -/
 theorem conditional_lift (k : Nat) (hk : 2 ≤ k) {a : Nat → Nat}
     {χ : Iso (A k) (B k) → Nat → Nat} (rep : Covers (A k) a)
     (pos : Decision.Positive a χ) :

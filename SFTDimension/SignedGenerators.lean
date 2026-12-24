@@ -2,10 +2,9 @@ import SFTDimension.SignedScreen
 /-!
 A single coset from a base equivalence and relative generators.
 The rows are computed from pairs of nonnegative matrices and delays.
-Their soundness is unconditional. To get completeness it suffices to
-supply one least positive residue at each missing period, subject to
-vanishing at the earlier gaps. This does not decide when such a
-residue exists or certify its minimality.
+For completeness, each missing period with a positive residue must have
+a supplied generator that attains the least positive residue among maps
+vanishing at the earlier gaps.
 -/
 namespace SFTDimension.Signed.Effective
 open FiniteImage OrbitCount

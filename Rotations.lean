@@ -5,9 +5,8 @@ import Mathlib.Tactic.FinCases
 /-!
 ## A normalized rotation on a single cyclic presentation
 
-The construction uses no localization. Its output is a pair of elementary
-matrices over the original ring. It does not assert that these matrices
-are products of positive graph moves.
+The construction gives a pair of elementary matrices over the original
+ring.
 -/
 
 namespace IntegralCorrection.Rotation

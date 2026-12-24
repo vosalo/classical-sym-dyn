@@ -116,8 +116,8 @@ theorem Comparison.conjugate {a c : Nat → Nat} (C : Comparison A B a c) (feas 
 
 variable {χ : Iso A B → Nat → Nat} {cs : List Coset}
 
-/-- Conditional correctness for a finite input list. The arithmetic list,
-the necessity theorem and the positive construction are still required. -/
+/-- Correctness given the arithmetic comparison, necessity, and a
+positive comparison for each feasible isomorphism. -/
 theorem correct (ha : Primitive A) (hb : Primitive B)
     (arith : Arithmetic χ cs) (nec : Necessity (OrbitCount.count A) χ)
     (build : ∀ U, Feasible (OrbitCount.count A) (χ U) →

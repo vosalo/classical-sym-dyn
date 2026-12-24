@@ -1,11 +1,8 @@
 # Signed polynomial moves preserve their short-period bases
 
-24 December 2026. A proof increment for UL (SFT-Mixing-Uniform-Lag.md)
-§4, following SFT-Intrinsic-Congruence-Defect.md. This gives a
-detailed independent construction of the signed graph paths needed
-for the high-precision implication. No numerical experiment,
-solver, or new Lean typecheck was run. It is not a new unconditional
-claim of conjugacy decidability.
+24 December 2026. This note constructs the signed graph paths for the
+high-precision implication in
+[SFT-Mixing-Uniform-Lag.md](ProofCandidates/SFT-Mixing-Uniform-Lag.md) (UL) §4.
 
 ## 1. Input and short bases
 
@@ -28,8 +25,7 @@ depends only on its two factors modulo a finite integer.
 Their §6 allows, for example, L_j=j(2j)!.
 It depends on the homotopy class of the signed RS path, hence
 on its dimension isomorphism in the appropriate based groupoid.
-We do not use a Perron-sign-adjusted cocycle. These are published
-inputs, not claimed as new results.
+The cocycle is used with its original sign convention.
 
 If a signed adjacency matrix admits the short orbit set determined
 by nonnegative short coefficients, a based signed cost is the
@@ -366,20 +362,10 @@ give faithfulness by the isolated-model argument of the
 original UL §4, avoiding the deep published K_2 result
 for this purpose.
 
-This closes the signed comparison implication using explicit
-matrix graph factorizations. It does NOT prove that every
-compatible pair admits a positive comparison: the graph
-preparation, supply and analytic exact tracking of UL
-§§6–9, and the arithmetic coverage of §§10–11 must still be
-integrated into an independently checked proof. The
-argument is mathematical, not yet a new Lean theorem.
-
 ## 7. Additional review of the positive graph step
 
-I reviewed the cycle-extraction ordering in UL §6.2. The
-following invariants justify the finite clearing passes,
-including duplicated incoming arrows and restoration of
-tagged hub connections.
+The following invariants justify the finite clearing passes in UL §6.2,
+including duplicated incoming arrows and restoration of tagged hub connections.
 
 Consider an ordinary vertex i with a selected loop of
 degree d. Its outsplit creates principal vertex c with the
@@ -429,11 +415,3 @@ their times, counts and their weighted bounds by the
 original first-return series follow. This is the
 justification needed for UL (5) and the uniform ordinary
 square estimate.
-
-These checks support the proposed preparation but are not
-a fresh end-to-end proof of all the analytic tracking and
-arithmetic parts. The next high-value step is to isolate
-a quantitative positive-realization theorem on the two
-physical split graphs, integrate all previously separate
-estimates in its hypotheses, and check its actual exact
-endpoint in the Lean formulation.

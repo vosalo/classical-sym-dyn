@@ -6,10 +6,8 @@ import Std
 A refinement of §§1–2 of the finite sign–gyration note. To rule out
 relations, lift a proposed coefficient list while retaining its low digits.
 The cardinality m! becomes a consequence instead of an input.
-The type `D` is intended to include signed systems on disjoint sums. The
-hypotheses of `System` are algebraic and dynamical inputs, not axioms.
-In particular, this file does not construct algebraic K-theory or
-prove the positive graph factorization used for the coarse implication.
+The type `D` can model signed systems on disjoint sums. The short-character
+comparison uses the `System.coarse` hypothesis.
 -/
 
 namespace SFTDimension.Jet

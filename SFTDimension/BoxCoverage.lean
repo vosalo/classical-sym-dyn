@@ -4,10 +4,9 @@ import SFTDimension.BoxFinish
 import SFTDimension.BoxWords
 
 /-!
-The sum of the input orders is always enough. For each pair, the
-missing-period image stabilizes at a finite coefficient height. This
-is a statement in Prop. Finite stabilization does not by itself give
-a way to detect stabilization.
+For each pair there is a finite coefficient height covering the
+missing-period image, with the dimension bound equal to the sum of
+the input orders.
 -/
 namespace SFTDimension.SignedBox
 open Signed Signed.Effective OrbitCount Signed.Transport ArithMixReduce Topology

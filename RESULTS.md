@@ -72,6 +72,37 @@ and `Williams.conjugate_iff`. [Lean statement](SFTDimension/AllSFT.lean)
   (`PerronDivision.right_correction`, `StableSmallComm.one_spare`,
   `StableTrackingNorm.integral_fixed_split_bound`, `JointTracking.from_samples`).
 
+### Congruence defects and relative realization
+
+- **Fixed-stabilization defect.** High polynomial lift pairs exist for
+  ordered dimension automorphisms of a square nonnegative matrix.
+  Their stabilized class is independent of the lift, multiplicative,
+  and zero on commutators. Zero defect transfers between normalized
+  free presentations of a common quotient after identity padding.
+  `IntrinsicDefect.concrete_high`, `HighPair.independent`,
+  `HighPair.multiplicative`, `concrete_commutator_words`,
+  `DefectTransport.common_transfer`. [Axiom checks](Audit/VirtualRange.lean)
+- **Protected rectangular moves.** Long signed rectangular changes
+  between nonnegative weighted tables give finite-window conjugacies
+  preserving start times, edge types, and copy indices on tilings using
+  only short arrows. The column result uses bounded arrow durations. For a supplied buffered
+  route, every sufficiently late common supply stop gives a code for the
+  specified steps. A closed route from a ready finite table gives a
+  time-one automorphism fixing points of period at most the cutoff and
+  short tilings avoiding the incoming nonloop supplier arrows.
+  `Rectangle.signed_rectangle_code`, `Rectangle.Positive.Coeff.protected_column`,
+  `Rectangle.Positive.LongRoute.transport`, `periodic_loop_code`.
+  [Protected supply](Notes/RELEASE-PROTECTED-SUPPLY-2026-12-24.md)
+- **Conditional relative range.** `VirtualRange.PositiveCompletion`
+  supplies a block isomorphism with the prescribed dimension action
+  that fixes the specified points whenever the action has zero defect.
+  Given this hypothesis, `relative_commutator_subgroup` realizes every
+  finite product of commutators. With `LayerOrders`, `relative_power`
+  realizes the $h!$-th power of any ordered dimension automorphism.
+  With `FiniteCover`, `finite_relative_cover` gives a list of at most
+  $h!$ representatives covering the relative image cosets.
+  [Theorems and hypotheses](SFTDimension/VirtualRange.lean)
+
 ### Algorithms and their input domains
 
 - **Eventual rank one.** Terminating ordinary and compatible comparison
@@ -91,8 +122,7 @@ and `Williams.conjugate_iff`. [Lean statement](SFTDimension/AllSFT.lean)
   proves correctness with two inputs. `ConjugacyFront.FirstOnPrimitive`
   gives existence of a conjugacy from a compatible ordered dimension
   isomorphism. `LagModulus.Limit` supplies an executable uniform
-  compatible-lag bound. Both are hypotheses of the theorem.
-  [Exact statement](KeyResults.lean)
+  compatible-lag bound. [Exact statement](KeyResults.lean)
 
 ## Mathematical arguments and their Lean coverage
 
@@ -102,5 +132,19 @@ and `Williams.conjugate_iff`. [Lean statement](SFTDimension/AllSFT.lean)
 | [Four-state family](Notes/FourState/Four-state-image.md). The writeup treats the arbitrary even-parameter family, abstract group structure, stabilizers, and quantitative coding radii. | The complete dimension range and non-finite-generation are checked for the specific matrix above. `FourState.shear_min_delay` computes a minimum representative stage. The family theorem, abstract group isomorphism, stabilizer, and coding-radius results have partial Lean coverage. |
 | [Coupled sign–gyration obstructions](Notes/Coupled-Sign-Gyration-Obstructions.md). The writeup gives a primitive graph construction and the character calculation for an arbitrary-rank family. | Lean checks the simultaneous obstruction, exclusion under the stated character hypotheses, and the signed trace results. The construction realizing the full data of the family is in the writeup. |
 
-[Proof candidates](Notes/ProofCandidates/) and archived research notes
-are kept separately from these statements.
+## Proposed relative realization proofs
+
+- The [rectangular unipotent note](Notes/ProofCandidates/SFT-Rectangular-Unipotent-Realization-2026-12-24.md)
+  treats a commuting integral matrix supported on a disjoint row and
+  column rectangle for a strictly positive presentation. It gives the
+  proposed realization fixing a proper subshift pointwise, with
+  logarithmic dependence of the coding radius on the coefficient size.
+- The [unipotent note](Notes/ProofCandidates/SFT-Unipotent-Relative-Realization-2026-12-24.md)
+  proposes a time-one lift of any rationally unipotent ordered dimension
+  action fixing a given proper subshift of a mixing SFT.
+- The [finite-index range note](Notes/ProofCandidates/Relative-Virtual-Range-2026-12-24.md)
+  proposes a finite quotient whose kernel lies in the dimension image of
+  the pointwise stabilizer of a proper subshift. Its size bound depends
+  on the shift and one admissible word absent from the subshift. The
+  conditional Lean results above give the group-theoretic consequences
+  of explicit completion and arithmetic inputs.

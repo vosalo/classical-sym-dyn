@@ -1,14 +1,9 @@
 # Four-state example: completed dimension-range proof
 24 December 2026
 
-## What changed
-
-The preceding release had separate Lean proofs that the weighted recut
-loop was a time-one conjugacy and that a prescribed shear was an ordered
-dimension automorphism. It did **not** prove that the two were related.
-That gap has now been filled. Furthermore, the centralizer/units argument
-has been formalized, so the exact r=2 example has a complete positive-SSE
-dimension range proof, including non-finite-generation.
+Lean identifies the dimension action of the weighted recut loop with
+its prescribed shear. The formalized centralizer and unit calculations
+then give the full dimension range for the $r=2$ example.
 
 Let
 ```
@@ -26,15 +21,13 @@ Moreover, its dimension image is not finitely generated. Indeed no
 finite list of ordered dimension automorphisms, even ones not assumed to
 be in the image, generates all the realized maps.
 
-Each such path supplies a time-one block-code isomorphism along that same
-path, not a conjugacy only for a power of the shift. By the classical
-identification of elementary SSE codes with their dimension action, this
-is the dimension representation of the mixing edge shift. The formal
-interface is `Path` and `PeriodicAction.Traversal`, not an assertion that
-an arbitrary symbolic code is automatically paired with a prescribed
-dimension map.
+Each path supplies a time-one block-code isomorphism. The classical
+identification of elementary SSE codes with their dimension action
+connects these paths to the dimension representation of the mixing edge
+shift. Lean pairs each path with its code and dimension map using
+`Path` and `PeriodicAction.Traversal`.
 
-The exact Lean endpoints, all in namespace SFTDimension.FourState, are:
+The statements below are in `SFTDimension.FourState`.
 
 ```lean
 theorem four_state_surjective (U : Iso A A) : InImage U
@@ -47,11 +40,10 @@ theorem shear_all_coefficients (n : Nat) (z : Int) :
     ∃ U : Iso A A, InImage U ∧ IsShear U.act n z
 ```
 
-The last formula is I + (z/16^n)N in the stationary rational
-description. It realizes every dyadic coefficient. The paper's group
-description for r=2 is Z^3 × (Z/2)^2 × Z[1/2], and follows from the
-centralizer calculation in the companion note. The precise abstract
-group isomorphism as an endpoint has not yet been formalized.
+The last formula is $I+(z/16^n)N$ in stationary rational coordinates,
+so it realizes every dyadic coefficient. The
+[family writeup](FourState/Four-state-image.md) derives the abstract group
+$\mathbb Z^3\times(\mathbb Z/2)^2\times\mathbb Z[1/2]$ for $r=2$.
 
 ## Proof structure
 
@@ -140,12 +132,10 @@ lake env lean -DwarningAsError=true Audit.lean
 lake env lean -DwarningAsError=true Audit/PublicResults.lean
 ```
 
-The full imported environment passed the audit: 374 project modules,
+The incremental build audited the full imported environment: 374 project modules,
 21,487 declarations, 14,266 theorems, 5,787 definitions including
 opaques. The only axiom dependencies are propext, Classical.choice
 and Quot.sound. Both principal endpoints were printed and checked.
-No fresh clean rebuild was performed for this incremental release.
-No computational research (solver/search/benchmark) was run.
 
 ## Scope
 

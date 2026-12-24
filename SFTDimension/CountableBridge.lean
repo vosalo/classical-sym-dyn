@@ -1,10 +1,8 @@
 import SFTDimension.AllSFT
 
-/-! Synchronizing bridge with deterministic asymptotic states.
-This is the final implication in the countable SFT argument in
-Notes/COUNTABLE-SFT-SE.md.  It isolates the finite combinatorial construction
-from the topological step. Cofinal state agreement and surjectivity are
-explicit hypotheses, not claimed for arbitrary shift equivalences. -/
+/-! A bridge with surjective one-sided deterministic projections and
+cofinal state agreement gives an SSE between the projected shifts.
+This is the final step of the construction in `Notes/COUNTABLE-SFT-SE.md`. -/
 
 namespace SFTDimension.CountableBridge
 open Bipartite Topology

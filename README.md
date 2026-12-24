@@ -22,6 +22,17 @@ nonnegative integer matrix presentations, and their ordered dimension groups.
   periodic matching equations can be individually solvable and jointly
   incompatible. It also derives signed time costs from integer trace
   counts. See [the obstruction audit](Audit/Obstructions.lean).
+- **Congruence defect.** At a fixed stabilization the defect depends only
+  on the ordered dimension action, and it vanishes on commutators.
+  Vanishing transfers between normalized free presentations after
+  identity padding. [Lean source](SFTDimension/IntrinsicDefect.lean) ·
+  [Axiom audit](Audit/VirtualRange.lean)
+- **Protected tilings.** A supplied buffered route of long signed
+  rectangular moves gives a time-one code at sufficiently late common
+  supply stops. It preserves the named starts of short tilings. With
+  a ready supplier, a closed route gives a code fixing all periodic
+  points of least period at most the cutoff.
+  [Protected supply](Notes/RELEASE-PROTECTED-SUPPLY-2026-12-24.md)
 
 The library also formalizes Williams’s classical characterization of edge
 shift conjugacy by SSE over the nonnegative integers.
@@ -29,17 +40,22 @@ shift conjugacy by SSE over the nonnegative integers.
 
 ## Mathematical notes
 
-- **Countable SFTs.** The [countable-SFT note](Notes/COUNTABLE-SFT-SE.md)
-  presents a proof that ordinary shift equivalence over the nonnegative
-  integers is equivalent to conjugacy for countable two-sided SFTs. This
-  yields decidability using the cited Kim–Roush theorem. Lean checks the
-  [bridge lemmas and the conclusion under explicit bridge hypotheses](SFTDimension/CountableBridge.lean).
-  The full bridge construction and coding-radius bound are in the note.
+- **Countable SFTs.** The note constructs a bridge from shift equivalence
+  over the nonnegative integers to conjugacy, with a coding-radius bound.
+  The Kim–Roush theorem then gives decidability for countable two-sided
+  SFTs. Lean derives conjugacy from explicit bridge data.
+  [Mathematical note](Notes/COUNTABLE-SFT-SE.md) ·
+  [Lean statements](SFTDimension/CountableBridge.lean)
 - **Four-state family.** The [family writeup](Notes/FourState/Four-state-image.md)
   extends the example to an even-parameter family and gives an abstract
   group description, stabilizer results, and coding-radius bounds.
-  The checked range and non-finite-generation statements concern the
-  specific matrix linked above.
+
+- **Relative realization.** The proof candidates concern unipotent
+  dimension actions and finite-index relative range for mixing SFTs,
+  with pointwise fixation of a proper subshift.
+  [Unipotent realization](Notes/ProofCandidates/SFT-Unipotent-Relative-Realization-2026-12-24.md) ·
+  [Rectangular case and coding radii](Notes/ProofCandidates/SFT-Rectangular-Unipotent-Realization-2026-12-24.md) ·
+  [Finite-index range](Notes/ProofCandidates/Relative-Virtual-Range-2026-12-24.md)
 
 [Results and formalization status](RESULTS.md) gives a fuller inventory with
 theorem names and hypotheses. [Public Lean statements](Audit/PublicResults.lean)
@@ -57,8 +73,8 @@ consulting Claude’s conjugacy results.
 The default library uses Lean 4.28.0 and Std. With elan installed, run
 [`sh check.sh`](check.sh) in a POSIX shell. It builds [the core library](SFTDimension.lean)
 and checks the public statements and axiom audits. The
-[latest saved audit](Logs/2026-12-24-fourstate-range-summary.txt) records
-374 project modules and the axioms `propext`, `Quot.sound`, and `Classical.choice`.
+[saved whole-library audit](Logs/protected-supply-full-audit.log) records
+379 project modules and the axioms `propext`, `Quot.sound`, and `Classical.choice`.
 
 The optional [mathlib companion](lakefile.mathlib.toml) covers rational
 positive SSE and scalar stabilization. To check it, run these commands

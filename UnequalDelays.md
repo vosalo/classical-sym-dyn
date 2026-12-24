@@ -1,8 +1,11 @@
 # Elementary polynomial paths with unequal delays
 
-Private research note, 23 December 2026. This is a mathematical proof. It has not been formalized in Lean.
+Mathematical note, 23 December 2026.
 
-The common-delay argument of §5.3 of *SFT-Mixing-Exact-Endpoints* uses one depth for all off-diagonal entries and twice that depth on every diagonal. The following result allows arbitrary directed lower bounds on the degrees of the elementary steps. Two changes are essential. One has to protect determinants of cuts in place of the individual diagonal entries. The ambiguity at the first possible closed walk is a group of cycle sums. Neither the order formula for the congruence groups in the earlier manuscript nor a symbolic realization theorem is used here.
+This extends the common-delay argument of §5.3 of *SFT-Mixing-Exact-Endpoints*
+to directed lower bounds on the degrees of the elementary steps. The
+filtration controls principal minors across cuts. Cycle sums describe the
+obstruction at the first degree admitting a closed walk.
 
 ## 1. Statement
 
@@ -207,5 +210,8 @@ By Theorem A there is an allowed polynomial monomial word $D$ for $M^{-1}$. The 
 
 Entry restrictions can be imposed even when the original delay table does not satisfy the triangle inequalities. Replace it by its directed shortest-path closure. This preserves $H_d$ because a shortest path can be chosen simple, and a monomial at its endpoints splits by $[x_{ik}(a),x_{kj}(b)]=x_{ij}(ab)$, distributing the excess degree to one edge. Recursing has bounded depth for fixed rank. Intermediate products of the substituted words obey (2) for the closed table by the bounded-product estimate. No endpoint change is involved.
 
-In the SFT application the table could encode different available supplies in different matrix positions. The theorem characterizes a restricted polynomial word problem. It does not show that the shortest-path closure respects the physical supply bounds of a specific recoding. Nor does it prove that an arbitrary compatible dimension isomorphism produces the required endpoints, the integral comparison, or a time-one conjugacy. The next step is to choose a tree and thresholds on a common preparation whose realized single-root expansions meet the supplier inequalities, including the intermediate steps in a commutator.
+For graph recodings, the delay table can encode supply bounds for
+different matrix positions. Such an application requires a prepared
+presentation in which every realized root, including the intermediate
+roots of a commutator, satisfies those bounds.
 

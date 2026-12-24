@@ -48,8 +48,8 @@ theorem transfer {q r : Nat} (hq : 0 < q) (t : Nat) (hr : r ∣ q^t) (x y : Nat)
     rw [Nat.mul_assoc a b y,show a*b*x=b*(a*x) by grind,Nat.add_comm t 1]
     exact (crossing ha x (b*y)).1.trans (ih hb (a*x))
 
-/-- The two-sided stabilized Baker shifts. The bounds are on coding
-radii in both directions. No claim of optimality is intended. -/
+/-- The stabilized Baker shifts are conjugate with coding radius
+bounded by `t` in both directions. -/
 theorem stabilized (k q t : Nat) (hq : 0 < q) (ht : 0 < t)
     (divides : k ∣ q^t ∨ k+1 ∣ q^t) :
     ∃ F : BlockIso (colored q (k+1) k) (colored q (k*(k+1)) 1),

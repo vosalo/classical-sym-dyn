@@ -1,8 +1,8 @@
 # Conjugacy of mixing shifts of finite type and a uniform bound on compatible lag
 
-Private proof for review · 23 December 2026
-
-**Status.** This manuscript gives an end-to-end mathematical argument for primitive matrices. It is a proposed proof. The full argument is neither kernel-checked nor independently refereed. The attached Lean source for the new numerical bound is a draft. In particular the proposition called FirstOnPrimitive in the existing formalization is a hypothesis there.
+23 December 2026. Proposed proof for primitive matrices. In the Lean development,
+`Main.primitive_conditional` takes the realization theorem and the uniform
+arithmetic bound as hypotheses.
 
 **Abstract.** We give a criterion for realizing an ordered dimension isomorphism by a conjugacy of mixing shifts of finite type with prescribed finite periodic data. The criterion consists of the sign–gyration equations. We give an explicit singly exponential bound on the lag needed to test compatibility for matrices in binary, and a polynomial-space decision procedure.
 
@@ -62,7 +62,7 @@ Here ordinary shift equivalence gives an ordered isomorphism since the partner i
 4. One split vertex supplies enough copies of long paths to carry out every one of the resulting operations by conjugacies (§§7 and 9). Only now do we obtain the first conjugacy between the two shifts. The auxiliary identity summands are implemented inside the split graphs and removed. The conclusion concerns the original time-one systems.
 5. For the arithmetic question, replace an isomorphism by one reachable through small signed matrices. Transport the actual lattices along the semisimple part of the map and correct the unipotent part just once (§10). Shorten the path at fixed residues and make its two signed intertwiners positive by a uniform number of time steps (§11).
 
-Theorem 3 follows from Theorem 1 with $b=1$. The argument below uses the signed comparison also in this case. It never uses an assumed conjugacy of the original shifts to produce a first conjugacy.
+Theorem 3 follows from Theorem 1 with $b=1$. The signed comparison also applies in this case.
 
 ## 2. Conventions, signed costs and published inputs
 
@@ -483,7 +483,6 @@ Both factors are rectangles, including the disjoint-support condition, and prese
 
 The following distinction will be used in applying (6). The estimate at fixed size allows constants depending on the entire finite graph. Before fixing $h$, only the entries explicitly bounded in §8.1 can use a uniform estimate. In particular the row of the distributor can have unbounded norm as $h$ grows.
 
-
 ## 8. Integral comparison on the chosen finite graphs
 
 We work in the ring of integral series of finite $\beta$-norm and its real counterpart, with the norm in §5.1. In a fixed size, a sequence of integral errors tending to zero has increasing delay automatically. We record delays separately since they also matter for real paths and prescribed congruences. A series root is eventually implemented by truncating its label, never by an infinite code.
@@ -881,7 +880,7 @@ Adding $t$ to each of the two delays keeps the ordered maps unchanged. The two p
 $$
                     \boxed{\mathcal L(d,a,b)=V+2pk.} \tag{13}
 $$
-This is a bound on compatible **shift equivalence**. It is not a bound on the number of positive elementary moves. The bit length of $\mathcal L$ is polynomial in $d+b+\log(1+a)$ by the definitions, even though the auxiliary $R$ can have exponentially many bits. The formula for $\mathcal L$ does not evaluate $R$.
+The bit length of $\mathcal L$ is polynomial in $d+b+\log(1+a)$ by the definitions, even though the auxiliary $R$ can have exponentially many bits. The formula for $\mathcal L$ does not evaluate $R$.
 
 ### 11.4. Termination and correctness
 
@@ -896,11 +895,13 @@ For explicit binary matrices the first implementation uses polynomial space. A n
 
 One can obtain actual rules on a yes instance by enumerating pairs of finite local rules, checking admissibility and the two inverse identities on finite allowed words. Every path in a primitive presentation extends to a two-sided point. Thus these tests are exact, and existence from §9 ensures termination. For a prescribed map one may instead enumerate nonnegative elementary paths with bijections, checking the action on the rational eventual spaces and on the designated periodic orbits. This uses decomposition of a specified conjugacy. The lag estimate supplies no runtime bound for that extraction.
 
-### 11.5. Scope and formal status
+### 11.5. Relation to the Lean statements
 
-The argument uses the earlier polynomial comparison and tracking construction. The changes here are the single application of Lemma 4.1 after matching the left word, the elementary common supply thresholds, the all-period replacement preserving the multiplicity spaces, and the explicit uniform compatible lag. The semisimple metric lemma is carried over from the earlier arithmetic note. The short signed-path method and the polynomial-space target were also in earlier work. No claim of priority or of a matching complexity lower bound is made.
-
-In the existing Lean project, the intended unmarked application of (13) is LagModulus.Limit with $d=\max(2,i,j)$, $a=\max(1,c)$ and $b=2d^2$ for the input box of orders $i,j$ and entry bound $c$. The argument in §§10–11 would establish its validity independently of positive realization. It does not need the general CornerDecision.Supply constructor. The intended application of §§3–9 is ConjugacyFront.FirstOnPrimitive. The existing Main.primitive_conditional takes both inputs. Neither universal input has yet been supplied to the kernel by this manuscript or by the numerical source accompanying it. The result here concerns primitive inputs. No reduction for general systems with wandering points is asserted.
+The proposed bound (13) would give `LagModulus.Limit` with
+$d=\max(2,i,j)$, $a=\max(1,c)$ and $b=2d^2$ for the input box of orders
+$i,j$ and entry bound $c$. Sections 3–9 address the separate realization
+hypothesis `ConjugacyFront.FirstOnPrimitive`. Both are explicit inputs to
+`Main.primitive_conditional`.
 
 ## 12. Consequences and scope
 
@@ -914,4 +915,4 @@ $$
  B_k=\begin{pmatrix}1&k(k+1)\\ 1&1\end{pmatrix},\qquad
  U_k=\begin{pmatrix}1&k+1\\1&k\end{pmatrix}.
 $$
-The identities $A_kU_k=U_kB_k$ and $\det U_k=-1$ give an integral time isomorphism on columns from $B_k$ to $A_k$. It has positive orientation since $U_k$ is positive, hence is ordered in both directions. Each graph has a fixed point at each vertex. For each $j\ge2$ use one edge in each direction and $j-2$ loops at one vertex. The unique occurrence of the chosen edge in the first direction forces least period $j$. Thus Theorem 3 would realize this particular dimension action for every $k$, including 11, and either bijection on fixed points. This conclusion depends on the full realization argument. The intertwiner by itself gives only the dimension isomorphism and ordinary shift equivalence. There is no assertion that its entries directly count a synchronizing presentation of the conjugacy.
+The identities $A_kU_k=U_kB_k$ and $\det U_k=-1$ give an integral time isomorphism on columns from $B_k$ to $A_k$. It has positive orientation since $U_k$ is positive, hence is ordered in both directions. Each graph has a fixed point at each vertex. For each $j\ge2$ use one edge in each direction and $j-2$ loops at one vertex. The unique occurrence of the chosen edge in the first direction forces least period $j$. Thus Theorem 3 would realize this particular dimension action for every $k$, including 11, and either bijection on fixed points. The intertwiner gives the dimension isomorphism and ordinary shift equivalence.

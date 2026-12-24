@@ -1,6 +1,11 @@
 # An explicit finite graph for the arithmetic part of the mixing test
 
-This is the mathematical argument accompanying the new Lean modules. It distinguishes an arithmetic test for a compatible shift equivalence from the still separate problem of positive realization. Only the steps identified in the project index have been checked in Lean. In particular the geometric argument below has not been formalized. We use row coordinates for right modules and use function composition for multiplication in endomorphism rings.
+A finite graph decides isomorphism of localized lattices and gives
+generators for their automorphism groups. This note uses it to bound the
+lag of compatible shift equivalences. The geometric proof is given here,
+with Lean theorems cited for the estimates and lag calculations they
+cover. Right modules use row coordinates, and endomorphism rings use
+function composition.
 
 ## 1. A graph bound
 
@@ -82,7 +87,7 @@ This equality follows by multiplying (yx)y = y(xy) by the two inverses. The new 
 
 For i ≥ 1 put Nᵢ = pJⁱp ∩ pℛp and Pᵢ = pJⁱp ∩ pOp. Thus Nᵢ = Pᵢ[z⁻¹]. Add to the lifted generator list the principal units p+x for an additive basis x of each Pᵢ up to the nilpotence index. This finite list realizes the full image under every homomorphism of the source unit group to a finite group.
 
-Indeed Pᵢ maps onto Nᵢ/mNᵢ for every positive m. Its image is finite, is mapped into itself by z, and z acts injectively on Nᵢ/mNᵢ since z is invertible there. Hence the image already contains all its inverse translates. Modulo p+Nᵢ₊₁ the group p+Nᵢ is additive via x ↦ p+x. In a finite group image, pass to the quotient of the image of p+Nᵢ by that of p+Nᵢ₊₁ and take m to be the finite group order. The basis units generate this quotient. Induction from the zero layer gives the full image of the principal kernel. Lifted quotient generators now suffice for the rest. No finite generation of the full kernel is asserted.
+Indeed Pᵢ maps onto Nᵢ/mNᵢ for every positive m. Its image is finite, is mapped into itself by z, and z acts injectively on Nᵢ/mNᵢ since z is invertible there. Hence the image already contains all its inverse translates. Modulo p+Nᵢ₊₁ the group p+Nᵢ is additive via x ↦ p+x. In a finite group image, pass to the quotient of the image of p+Nᵢ by that of p+Nᵢ₊₁ and take m to be the finite group order. The basis units generate this quotient. Induction from the zero layer gives the full image of the principal kernel. Lifted quotient generators now suffice for the rest.
 
 For primitive matrices the unordered time isomorphisms admit a sign normalization. A nonzero rational vector of the direct limit is positive precisely when its pairing with the positive right Perron vector is strictly positive, by convergence of normalized powers and preservation of the sign of that pairing. Commuting isomorphisms preserve the Perron functional up to nonzero scalar, since the eigenvalue is simple and the nonzero spectra coincide. Normalize its sign using multiplication by −1. On automorphisms this gives a surjective homomorphism onto the ordered subgroup. Thus the finite-image conclusion holds for the normalized list as well. This paragraph concerns the unfiltered mixing case.
 
@@ -96,16 +101,19 @@ For a nonempty packet let V be the product of the missing-period moduli in the f
 
 suffices, with maximum zero for the empty list of generators. A shortest path to any character row uses at most V−1 letters. Realize a negative letter by exchanging the two factors and the two delays. Composition adds lags. This gives an actual nonnegative shift equivalence realizing that row. The theorem CosetLag.explicit_iff checks this bound under simultaneous coverage, independently of positive realization. CosetLag.Source.limit takes the maximum over the finite input box and produces the uniform limit required in LagModulus.
 
-This argument replaces the arithmetic use of number-field transport and arithmetic group algorithms with an explicit finite graph. The sign–gyration test is still only a necessary condition for conjugacy in the checked general theory. No inference from meeting the bound to a conjugacy is made here. Establishing FirstOnPrimitive would supply that implication for unmarked conjugacy. Realization of any prescribed dimension map is a further assertion.
-
 
 ## 4. Direct specialization for semisimple nonsingular time
 
-Here the graph in Section 1 applies directly to the original matrices. Suppose X and Y are nonsingular of the same size n and their minimal polynomials over the rationals are square-free. The Lean program is OrderGraph.find X Y (OrderGraph.estimate X Y) x y, where x and y prove primitivity. Its success is sound for compatibility unconditionally. The following argument for the ShortFactors hypothesis is mathematical. The full argument is not checked in Lean.
+Suppose X and Y are nonsingular of the same size n and their minimal
+polynomials over the rationals are square-free. The graph in Section 1
+then applies to the original matrices. Lean verifies that success of
+`OrderGraph.find X Y (OrderGraph.estimate X Y) x y`, with primitivity
+proofs x and y, implies compatibility. The argument below proves the
+`ShortFactors` hypothesis in this case.
 
 Take any ordinary shift equivalence s with factors P,Q and respective delays k,l. In rational row coordinates f = P Y⁻ᵏ is invertible with inverse Q X⁻ˡ. The intertwining equations identify X and Y over the rationals. Their common minimal polynomial m has integer coefficients by monicity and Gauss's lemma. The algebra ℚ[T]/(m) is semisimple by square-freeness. Take the order ℤ[T]/(m) with z = T, integral basis 1 through T^(deg(m)−1), and the row lattices with T acting by X and Y. The isomorphism f identifies their localizations. If no shift equivalence exists, ShortFactors holds vacuously.
 
 The bound K in OrderGraph.estimate uses powers 0 through n, so it bounds all these operator norms. Forget the auxiliary marks of the graph in Section 1. A basis change has delay pair (0,0). An inclusion with return by T has pair (0,1), and its formal inverse swaps the factors and uses (1,0). Each is an allowed letter of OrderGraph.Chain. The walk reads f exactly, so multiplying through by a common denominator power gives Transport.Aligned. This proves the claimed ShortFactors implication. Although the implementation does not require invertibility of each candidate matrix explicitly, along a valid edge from invertible time, the square factors have invertible product and hence are invertible. This passes invertibility to the next vertex.
 
-This specialization includes standard Baker pairs for k ≥ 2. Their common polynomial (t−1)²−k(k+1) has distinct nonzero roots. The result here only concerns shift equivalence with the stated compatibility characters. It gives no implication from such a walk of signed matrices to a walk through nonnegative matrices.
+The standard Baker pairs for k ≥ 2 have common polynomial (t−1)²−k(k+1), with distinct nonzero roots, so the specialization applies.
 

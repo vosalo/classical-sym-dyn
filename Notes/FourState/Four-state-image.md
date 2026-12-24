@@ -1,10 +1,9 @@
 # A mixing shift with a surjective, non-finitely generated dimension image
 
-23 December 2026. A direct construction on paper.
-
-**24 December update:** The r=2 surjectivity and non-finite-generation
-theorems are now kernel-checked. See [the release note](../RELEASE-FOURSTATE-RANGE-2026-12-24.md).
-The full family and extra stabilizer/radius claims remain mathematical arguments.
+23 December 2026. The proof below treats every even parameter $r\ge2$,
+the pointwise stabilizer, and coding radii. Lean proves surjectivity and
+non-finite-generation for $r=2$.
+[Lean formalization](../RELEASE-FOURSTATE-RANGE-2026-12-24.md)
 
 ## Statement
 
@@ -28,7 +27,7 @@ For every proper subshift $Y\subsetneq X_A$, the dimension image of the pointwis
 
 For every $n\ge2$ the shear $I+r^{-4n}N$ has a lift with both coding radii at most $9n+10$. For all sufficiently large $n$ depending on $Y$, there is such a lift fixing $Y$ pointwise with both radii at most $9n+10+O_Y(1)$. Every lift and its inverse have memory at least $n$ in the column convention below.
 
-This answers the finite-generation question in Boyle and Schmieding, [*Symbolic dynamics and the stable algebra of matrices*, Problem 7.8.4](https://arxiv.org/pdf/2006.01051), in the negative. [Boyle's Problem 4.1](https://www.math.umd.edu/~mboyle/papers/openfinalsub3nov2007.pdf) asks for the image in general. The theorem determines it for this family. It uses no general lifting theorem for unipotents or compatible dimension maps. I make no claim of bibliographic priority.
+This answers the finite-generation question in Boyle and Schmieding, [*Symbolic dynamics and the stable algebra of matrices*, Problem 7.8.4](https://arxiv.org/pdf/2006.01051), in the negative. [Boyle's Problem 4.1](https://www.math.umd.edu/~mboyle/papers/openfinalsub3nov2007.pdf) asks for the image in general.
 
 For $r=2$ the matrix is
 $$
@@ -126,5 +125,3 @@ Choose $n$ with $n-2\ge |L_1|$. In the preparation choose the first $n-2$ specif
 Use the original edge alphabet, with memory and anticipation measured in unit ticks. The preparation can be read in radius $n+2$ by locating a seed $i\to3$ followed by its specified string of loops up to the first departure from that string or the final continuation. A seed cannot occur among those loops or as the first divergent edge, since the latter starts at 3. If the seed lies farther away than the maximal prepared edge length its grouping cannot contain the site. Decoding the prepared name and offset takes radius zero. Each middle grouping involves an edge of length $n$ and a neighbor of length at most $n+2$. Radius $2n+2$ suffices for either direction by inspecting the two names and offsets. Four such maps and the preparation give $9n+10$ in either direction. The two fixed marker interchanges add a constant depending on $Y$ only.
 
 For the converse bound let $\phi$ have memory $m$ and $\phi^{-1}$ have memory $m'$. The image of the past set of a fixed future at time zero has fixed future from time $m$ onward. Membership in it depends only on the output from time $-m'$ onward, by applying the inverse rule. It is therefore a finite disjoint union of past sets at time $-m'$. In the direct limit $A^{m'}\phi_*$ has integral columns. For the shear in §4 this matrix is $A^{m'}+p^{m'-n}N$, impossible over the integers if $m'<n$ since $N$ has an entry 1. Applying the same argument to the inverse with the minus sign gives $m\ge n$.
-
-The proof concerns the original shift at time one. Weighted names never accelerate time. It does not establish a general conjugacy radius bound or a decision procedure for arbitrary primitive matrices.

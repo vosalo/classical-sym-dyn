@@ -7,9 +7,7 @@ import SFTDimension.OrbitCost
 
 For a primitive matrix of order at least two the arithmetic array decides
 gaps at arbitrary positive indices. Given a list of simultaneous character
-cosets it decides feasibility for a single common word in one of them.
-The cosets are input data. No assertion identifying them with an image
-of dimension isomorphisms is used or inferred.
+cosets, it decides feasibility for a single common word in one of them.
 
 We also bound the bit lengths of the powers and traces through the cutoff.
 -/

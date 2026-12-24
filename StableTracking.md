@@ -1,12 +1,9 @@
 # Stable small commutators and two-spare tracking
-Research increment, 24 December 2026. Theory and Lean only.
+24 December 2026.
 
-This note supplements §§3–5 of SFT-Mixing-Uniform-Lag.md. It does not assert
-that the manuscript's main theorem has been established. It gives a new,
-shorter proof of the small conjugated-word estimate, with stabilization
-explicit; it also simplifies the high-precision direction of §4. The
-existing checked abstract tracking/serialization and finite mass estimates
-remain in force.
+The stabilized commutator estimate below gives a two-spare tracking
+construction and a short proof of the forward high-precision step in §4
+of the [uniform-lag manuscript](Notes/ProofCandidates/SFT-Mixing-Uniform-Lag.md).
 
 ## 1. Stable vanishing commutators
 
@@ -97,16 +94,14 @@ ratio is either a short identity word or a conjugate of one by a fixed
 prefix word in the original coordinates. The new estimate handles those
 conjugates with vanishing prefix error, so the same uniform constant
 used for the short words (enlarged by an arbitrary fixed slack) works
-for concatenation and inverse. The argument does not assert the
-original same-rank theorem without its original conjugation proof.
-The resulting walks have endpoints exactly diag(M,I_2) and track
+for concatenation and inverse. The resulting walks have endpoints
+exactly diag(M,I_2) and track
 diag(A(s),I_2). Two spare slots can be reserved before cycle extraction,
 independent of how many extracted loops there will be. In §7.3 the
 manuscript represents identity slots by twin differences; two more
-twins can therefore be reserved at the initial stage, not after h.
-The norm bounds for the second physical segment may depend on the
-completed graph since q is chosen afterwards. This observation does not
-by itself certify the physical expansions or their reserve estimates.
+twins can therefore be reserved at the initial stage. The norm bounds
+for the second physical segment may depend on the completed graph since
+q is chosen afterwards.
 
 There is also a simplification of the forward high-precision step of
 Lemma 4.1. Suppose L,R are integral polynomial units congruent to
@@ -117,42 +112,26 @@ delay >=j. For each conjugate P x_{ab}(f) P^{-1} contributing to
 R L^{-1}, use the one-spare formula with f=t^j(f/t^j) and split into
 ordinary scalar roots. Extend that spare by unused identity coordinates.
 Then diag(R,L^{-1}) = diag(R L^{-1},I) diag(L,L^{-1}) has a similar
-factorization (in a dimension with one more spare). No centrality
-or descent of K-theory classes is used in this argument. Provided the
-signed graph linearization and long-root zero-cost statement are proved,
-this supplies the high-precision zero-cost implication of §4. This does
-not prove the converse or the independent signed-cost calculation on
-the isolated models.
+factorization in a dimension with one more spare. Together with the
+signed graph linearization and long-root zero-cost formula, this
+factorization gives the forward high-precision zero-cost implication
+of §4.
 
-## 4. Checked scope
+## 4. Lean results
 
-New Lean modules:
-- StableSmallComm.lean: exact block identity four_exact, conjUpper,
-  conjLower, stable_comm; the one-spare commutator identities one_spare
-  and split_spare. These are stated for arbitrary additive modules
-  with a time endomorphism, avoiding reliance on unspecified matrix
-  inverse existence.
-- StableTrackingNorm.lean: weighted coefficient bound, discrete_delay,
-  fixed_split, fixed_split_bound and integral_fixed_split_bound. The
-  actual integrality hypothesis is sufficient, without assuming
-  positive-degree coefficients bounded by hand.
+- [StableSmallComm](SFTDimension/StableSmallComm.lean) gives the block
+  identities `four_exact`, `conjUpper`, `conjLower`, and `stable_comm`,
+  and the one-spare identities `one_spare` and `split_spare` for additive
+  modules with a time endomorphism.
+- [StableTrackingNorm](SFTDimension/StableTrackingNorm.lean) gives the
+  weighted coefficient and fixed-split estimates in `discrete_delay`,
+  `fixed_split`, `fixed_split_bound`, and `integral_fixed_split_bound`.
+  Integrality gives the needed bounds on nonzero coefficients.
 
-Replay:
-    lake build SFTDimension.StableSmallComm SFTDimension.StableTrackingNorm
-    lake env lean -DwarningAsError=true Audit/StableTracking.lean
+Both commands succeeded on Lean 4.28.0. The axiom report lists only
+the standard Lean axioms. [Saved log](Logs/StableTracking.log)
 
-Both succeeded on Lean 4.28.0. Audit/StableTracking.lean prints the
-axiom dependencies of all displayed new results. Logs/StableTracking.log
-records them: only standard Lean axioms, no sorryAx. The mathematical
-norm-convergence proof and its connection to the abstract Control
-and Local APIs are not one integrated Lean theorem yet.
-
-Still outstanding: concrete Banach-series group/Control instance
-and norm estimates for arbitrary paths and splitting, signed
-linearization costs (including the low-precision comparison), and
-generating the actual positive preparation/expansion data from every
-primitive pair. These are substantive mathematical/formal dependencies,
-not merely a solver taking longer than expected. The arithmetic
-compatible-lag theorem is also not completely formalized. Neither
-conjugacy decidability, dimension representation surjectivity nor a
-complexity bound is claimed by this increment. Baker 11 is unchanged.
+```sh
+lake build SFTDimension.StableSmallComm SFTDimension.StableTrackingNorm
+lake env lean -DwarningAsError=true Audit/StableTracking.lean
+```

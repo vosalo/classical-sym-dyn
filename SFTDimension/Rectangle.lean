@@ -2,8 +2,7 @@ import Std
 /-!
 Positive scheduling for rectangular signed row moves on subdivided graphs.
 An edge type (u,v,k) means a path of length k+1 with private interior.
-The mathematical statement is about edge counts and legal expansions.
-It does not identify their actions on the topological shift.
+The scheduling lemmas track edge counts through legal expansions.
 -/
 namespace SFTDimension.Rectangle
 variable {d : Nat}

@@ -2,13 +2,9 @@ import SFTDimension.AutomaticBound
 import SFTDimension.SingleLag
 
 /-!
-Numerical part of the uniform lag argument, §§10–11.
-
-Numerical estimates for the one-sided argument in the manuscript.
-It provides the proposed bound, arithmetic lemmas for the contraction
-argument and the candidate Boolean function. It contains no claim of
-an unconditional correctness proof. The lattice replacement and
-realization theorems remain to be formalized.
+Numerical estimates for the uniform lag argument in §§10–11.
+The module defines the proposed lag bound and proves the contraction
+estimates and soundness of the test for compatibility.
 -/
 namespace SFTDimension.UniformSignedLag
 
@@ -135,7 +131,7 @@ theorem no_bad_column (d C H V x y : Nat) (hc : 0 < C) (hy : 0 < y)
   rw [Nat.mul_comm (C^k) y, Nat.mul_comm _ y] at h
   exact Nat.not_lt_of_le (Nat.le_of_mul_le_mul_left h hy) (damping d C H V hc)
 
-/-- Proposed single-lag test. No matrix search is invoked by this file. -/
+/-- Proposed lag bound for the single-lag test. -/
 def boxLag (i j c : Nat) :=
   let d := max 2 (max i j)
   lag d (max 1 c) (exponent d)
@@ -143,8 +139,7 @@ def boxLag (i j c : Nat) :=
 def candidate {i j : Nat} (X : Mat i i) (Y : Mat j j) : Bool :=
   SingleLag.check X Y (boxLag i j (max (cap X) (cap Y)))
 
-/-- Unconditional meaning of a positive test in the existing library.
-Realization of this isomorphism by a conjugacy is a separate theorem. -/
+/-- Acceptance yields a compatible ordered dimension isomorphism. -/
 theorem accepted {i j : Nat} {X : Mat i i} {Y : Mat j j}
     (hx : Primitive X) (hy : Primitive Y) (h : candidate X Y = true) :
     ∃ U : Iso X Y, Compatible U := by

@@ -109,8 +109,8 @@ theorem HeightRule.correct (b : HeightRule) (first : ConjugacyFront.FirstOnPrimi
   rw [SingleLag.check_eq x y]
   exact b.limit.correct first A B x y
 
-/-- For clarity the proposed numerical height is a separate definition.
-The proof that it suffices is an explicit hypothesis, not a default. -/
+/-- Coefficient height used by `proposedRule` with a supplied small-path
+bound. -/
 def proposed (i j c : Nat) := UniformSignedLag.height (max 2 (i+j)) (max 1 c)
 
 def proposedRule

@@ -3,11 +3,9 @@ import SFTDimension.SignedEndpoints
 import SFTDimension.TransportRange
 
 /-!
-Interface between the signed endpoint theorem and the physical
-positive comparison. The outstanding comparison data consist of
-raw presentations, a partition of departures, and a signed polynomial
-path with explicit coefficient bounds. No positive chain across the
-two shifts is supplied as input.
+Conjugacy from signed endpoint data. The comparison takes raw
+presentations, a partition of departures, and a signed polynomial path
+with coefficient bounds.
 -/
 
 namespace SFTDimension.Rectangle.Positive

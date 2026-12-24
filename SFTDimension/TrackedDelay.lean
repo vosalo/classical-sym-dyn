@@ -2,8 +2,7 @@ import SFTDimension.TrackedRecut
 import SFTDimension.Rectangle
 
 /-! Countdown and countup linearizations, with a tracked elementary SSE
-which slides a terminal source layer into the destination countdown.
-No assertion about a block map's action is inferred from count equality. -/
+which slides a terminal source layer into the destination countdown. -/
 namespace SFTDimension.TrackedDelay
 open Dim Rectangle TrackedRecut
 set_option linter.unusedSimpArgs false

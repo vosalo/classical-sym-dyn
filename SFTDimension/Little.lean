@@ -9,9 +9,8 @@ by minimizing a positive coordinate on the image. When this matrix
 is a power of A, the action of A on the image gives an actual shift
 equivalence to a one-by-one matrix.
 
-The spectral reduction to a rank-one power is separate. Passing from
-shift equivalence to strong shift equivalence in the general case below
-still uses the indicated positive realization hypothesis.
+The conjugacy theorem for shifts equivalent to a full shift on more than one
+symbol takes a positive comparison and an orbit cover as hypotheses.
 -/
 
 namespace SFTDimension.Little

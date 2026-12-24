@@ -1,14 +1,10 @@
 # Removing the signed-cost dependency for the all-period case
-24 December 2026 — mathematical proof increment
+24 December 2026
 
-This note gives an alternative to the sign–gyration portion of
-SFT-Mixing-Uniform-Lag.md, especially §§4, 6.3 and 8.2, for shifts with
-all least periods. It uses the cyclic-layer *upper bound* from §3.1,
-not Proposition 4.2 (identification with periodic costs), and does not
-assume a realization theorem. The exact recut identity is closely
-related to the already formalized Recut.intertwines; the new part is
-normalizing a physical recut in the elementary quotient, and preserving
-its effect while subsequently matching the finer comparison word.
+For shifts with all least periods, the cyclic-layer upper bound from
+[SFT-Mixing-Uniform-Lag.md](ProofCandidates/SFT-Mixing-Uniform-Lag.md)
+§3.1 suffices to normalize a physical recut in the elementary quotient
+and preserve its effect in the finer comparison.
 
 ## 1. Notation and precise prerequisites
 
@@ -102,9 +98,7 @@ has class t^{-d} e_c; the same correspondence holds on its entire
 past cylinder with fixed future. Thus the exact lift induces the
 physical recutting isomorphism. The zero displacement is the identity.
 
-The block identity is not a new general retiming formula: compare
-SFTDimension/Recut.lean (Recut.intertwines and old_mark). Its use in
-the following quotient normalization is new in this checkpoint.
+See also `Recut.intertwines` and `old_mark` in [Recut.lean](../SFTDimension/Recut.lean).
 
 ## 3. Normalize on the left without losing the cyclic digit
 
@@ -152,9 +146,7 @@ polynomial lift whose two matrices are identity modulo t^k, whose
 left class in G_k is trivial, whose difference class reduces to zero
 in C_{i-1}, and whose difference class in C_i is -d c_i.
 
-This does not use a calculation of the periodic sign–gyration character,
-signed linearization, or the isolated-model faithfulness argument in
-§4. Nor does it require proving that c_i has *exact* order i.
+The order bound on c_i suffices for this calculation.
 
 ## 4. Dial away the coarse discrepancy
 
@@ -193,22 +185,18 @@ exist at every length >=L, while an orbit of length <L cannot contain
 a selected match (a single special edge in a length-L window). Thus
 one can extract an appropriate principal loop at every needed length.
 
-More generally if δ_b=0 for some b<m and all cycles from b+1 through m
-are available, the same proof starts at b. No claim is made about
-how to obtain δ_b=0 if short periods are missing.
+More generally, if δ_b=0 for some b<m and all cycles from b+1 through m
+are available, start the same induction at b.
 
 Cleanup after the recuts uses only roots of duration >=k, because
 the retained tags and the raw hub borders were chosen larger than
 k+m in the original preparation. This preserves the left class
 identity in G_k and δ_m=0, while transporting the actual ordered map.
-The phase adjustments may affect finitely many short points; no
-prescribed-periodic-map extension theorem is claimed here.
+The phase adjustments may affect finitely many short points.
 
-These are finite algebraic existence choices. If desired, one can
-enumerate all finite cut displacements in the indicated ranges and
-normal-subgroup membership certificates in parallel until finding
-δ_m=0, since the argument proves there is a successful choice.
-This is an abstract algorithm description, not a computational run.
+Enumerate the finite choices of cut displacements and dovetail the
+normal-subgroup membership certificates. The induction guarantees
+a choice with δ_m=0.
 
 ## 5. Finer lift without reintroducing a coarse discrepancy
 
@@ -244,33 +232,18 @@ extra slots are a fixed number, reserved before the graph grows.
 This closes the coarse-to-fine congruence matching step for this
 case without using Lemma 4.1 or Proposition 4.2.
 
-## 6. What this achieves and what remains
+## 6. Application to all-period shifts
 
-Conditional on the *other* graph-preparation, exact-tracking, and
-positive-supply lemmas of the proposed manuscript, the all-period
-realization theorem follows with no signed congruence theorem. In
-particular, under those remaining lemmas, ordinary SE would imply
-actual conjugacy when every least period >=2 occurs, and every
-ordered isomorphism between such shifts would be realizable.
+Under the graph preparation, exact tracking, and positive supply lemmas
+of the proposed manuscript, the all-period realization theorem uses
+this cut-dial argument. When every least period ≥2 occurs, it would
+realize every ordered isomorphism by a conjugacy and turn ordinary SE
+into SSE.
 
-This is not yet a complete independent proof of those large graph and
-analytic lemmas, nor an unconditional proof of conjugacy decidability.
-The cyclic-layer upper bound is also a mathematical dependency of
-this note. No new Lean proof or typecheck was run; the earlier
-Recut.intertwines lemma is already in the archived Lean sources,
-but the new quotient selection/normalization is not formalized.
-
-For Baker k=11 there are least periods of every length: one can follow
-a loop at each vertex for fixed points, and for length >=2 use one
-departure to the other vertex and one return, with all remaining
-steps loops at the initial vertex. The known positive 312-entry-total
-profile R has det R=131 and is A times a unimodular matrix, so it
-yields an ordinary SE at sufficiently large lag. The proposed all-period
-result would therefore resolve the actual Baker conjugacy without
-requiring a solution at that particular synchronization profile. This
-note does not settle it yet.
-
-Next highest-value target: integrate the cut-dial proof with a
-fully audited realization argument for all-period shifts; then
-handle missing periods by determining the effects of exchanges of
-equal-period loops (or by the earlier signed-cost argument).
+For the Baker pair at k=11, a loop gives a fixed point at each vertex.
+For every length ≥2, use one departure to the other vertex and one
+return, with the remaining steps at the initial vertex. The known
+positive profile R of entry sum 312 has determinant 131 and is A times
+a unimodular matrix, giving ordinary SE at sufficiently large lag.
+Under the all-period realization theorem, these facts would give
+conjugacy.

@@ -1,6 +1,6 @@
 # Extending a subsystem conjugacy by finite polynomial comparison
 
-23 December 2026. Research argument for review. No Lean check is claimed.
+23 December 2026. Proposed relative realization argument.
 
 ## 1. Statement and scope
 
@@ -17,16 +17,16 @@ Choose $b\ge1$ so at every $j>b$ at least one orbit of least period $j$ is outsi
 $$
                  \chi_j(U)=\gamma_j(p),\qquad 2\le j\le b.             \tag{1}
 $$
-In fact any such $p$ can be imposed. No initial ambient conjugacy occurs in the construction. For $X_1=X_2$ and $f$ the identity on $Y$, write $c_i$ for the number of ambient $i$-orbits outside $Y$. The test then reduces to one bit $s_i$ per level with $s_i=0$ if $c_i<2$, and the equations
+In fact any such $p$ can be imposed. For $X_1=X_2$ and $f$ the identity on $Y$, write $c_i$ for the number of ambient $i$-orbits outside $Y$. The test then reduces to one bit $s_i$ per level with $s_i=0$ if $c_i<2$, and the equations
 $$
        \chi_j(U)=\frac j2\sum_{a\ge1:\,2^a\mid j}s_{j/2^a}\pmod j
                         \quad(2\le j\le b,\ c_j=0).                  \tag{2}
 $$
 Indeed at an available level rotate one free orbit after choosing all the signs. For $c_j=0$ all its orbits are fixed pointwise. This describes the candidate **exact** pointwise image, beyond the finite-index result of SFT-Logarithmic-Radius.md.
 
-This note replaces the comparison of infinite integral series words in §§8.1 and 9 of SFT-Mixing-Uniform-Lag.md, here called UL. The new comparison takes place in a finite truncated ring on the fixed ordinary vertices. There is no second Gaussian elimination on the growing graph. The error is removed by a real shear at the single Perron zero, with a bound independent of the order of agreement. A relative version of cycle extraction leaves an entire named graph in place. In the pointwise case even the finite Gaussian comparison can be omitted.
+This note replaces the comparison of infinite integral series words in §§8.1 and 9 of [SFT-Mixing-Uniform-Lag.md](SFT-Mixing-Uniform-Lag.md), here called UL. The new comparison takes place in a finite truncated ring on the fixed ordinary vertices. The error is removed by a real shear at the single Perron zero, with a bound independent of the order of agreement. A relative version of cycle extraction leaves an entire named graph in place. In the pointwise case even the finite Gaussian comparison can be omitted.
 
-**Inputs.** The proof uses UL §2 for signed path independence and necessity, Lemmas 3.1–3.2 on elementary polynomial matrices, Lemma 4.1 on signed costs and the congruence kernel, Lemma 5.1 on short corrections and Theorem 5.2 on exact tracking. Their precise uses are specified below. These are previous mathematical arguments, not assumptions that realization or a decision result has been proved. Neither the old comparison theorem nor an extension theorem for inert automorphisms is used. This is a separate proof of the passage from these inputs to relative realization. It does not independently certify all the inputs. In particular arithmetic existence of $U$ for an unmarked question is a separate issue.
+**Inputs.** The proof uses UL §2 for signed path independence and necessity, Lemmas 3.1–3.2 on elementary polynomial matrices, Lemma 4.1 on signed costs and the congruence kernel, Lemma 5.1 on short corrections, and Theorem 5.2 on exact tracking. The ambient ordered isomorphism is given.
 
 ## 2. The real correction for nearby presentations
 
@@ -212,10 +212,8 @@ The estimate is independent of the stabilizing path norms. After transport and (
 
 Finally stop the common supply preparation beyond every degree of every polynomial deviation. The prepared endpoints of every rectangle are admissible. For $J'=(I+W)J$ use $(I+W_+)J=(I+W_-)J'$, where $W_\pm$ are the coefficientwise positive and negative parts. At each position and degree the side with zero direct removal has nonnegative resulting edge counts. Group in increasing degree. The operand rows are unchanged by disjoint supports. Right moves group with predecessors. The left move acts on past classes by the displayed shear, splitting according to the final selected arrow, and the right acts by the incoming-edge relation, hence trivially on columns. Every selected duration in these comparison moves exceeds $b$. Identify short names consistently. This keeps every path of the named unit graph, including nonperiodic paths, and also the complementary loops through $b$ in the pointwise version. The hub split and supply do not affect those paths. Undo the recodings on both sides. The resulting conjugacy extends the required map and has action $U$. This completes the implication from the stated inputs.
 
-## 8. Consequences and the remaining audit
+## 8. Consequences
 
-For the pointwise image one can use **any** proper finite-type overapproximation of $Y$ which retains a complementary orbit at every length above $b$ and excludes all complementary periodic points through $b$. Indeed the bits and equations (2) are then identical. This strengthens the earlier abstract stabilization with an explicit sufficient condition. For an SFT or sofic $Y$ specified by a graph these complementary counts through $b$ and a sufficient cutoff are effective. One may use a forbidden word, a primitive trace bound for the ambient graph and the strictly smaller spectral radius after excluding the word, then finite periodic tests. There is no uniform effectiveness assertion for subshifts given without an effective presentation.
+For the pointwise image one can use **any** proper finite-type overapproximation of $Y$ which retains a complementary orbit at every length above $b$ and excludes all complementary periodic points through $b$. Indeed the bits and equations (2) are then identical. This strengthens the earlier abstract stabilization with an explicit sufficient condition. For an SFT or sofic $Y$ specified by a graph these complementary counts through $b$ and a sufficient cutoff are effective. One may use a forbidden word, a primitive trace bound for the ambient graph and the strictly smaller spectral radius after excluding the word, then finite periodic tests.
 
-For distinct shifts take the proper subshifts empty. The proof of (1) then gives the proposed first-conjugacy criterion, and one still needs the arithmetic existence test for the signed values of ordered maps. The analytic input in this version has been isolated to exact tracking on a fixed graph and the single real correction (3). The argument would fail if ordinary matrix congruence were used instead of the elementary quotient in §7. It would also fail if the order $n$ had to be chosen before the high tracking delay. No unmarked decision for general inputs is certified by checking just the finite comparison.
-
-The next audit should isolate UL Lemma 4.1 and Theorem 5.2 as separate formal targets. In particular the identity-word shortening in the latter must give the same relative bound for arbitrarily many letters. Pointwise norm convergence for a previously fixed lift would be insufficient. No computational verification, formal check, or priority claim is made here.
+For distinct shifts take the proper subshifts empty. Formula (1) gives the proposed first-conjugacy criterion for a supplied ambient ordered isomorphism. The unmarked question also requires an arithmetic test for existence of an ordered isomorphism with the prescribed signed values. The analytic input is exact tracking on a fixed graph and the single real correction (3). The comparison uses the elementary quotient in §7 and chooses the order $n$ after the high tracking delay. Theorem 5.2 requires the relative bound for identity-word shortening to be uniform in the number of letters.

@@ -4,11 +4,9 @@ import SFTDimension.RectPositive
 import SFTDimension.SignedTriangle
 import SFTDimension.BridgeGrowth
 
-/-! Explicit four-state example (r=2 in Notes/FourState/Four-state-image.md).
-The unit lifts use elementary positive RS factorizations. The second part
-checks the concrete weighted common expansions for every shear depth.
-The identification of their actions on the stationary dimension group is
-not inferred just from the existence of the weighted conjugacies. -/
+/-! The four-state example (`r = 2` in `Notes/FourState/Four-state-image.md`).
+Positive elementary factorizations give the unit lifts. The weighted
+common expansions are checked at every shear depth. -/
 
 namespace SFTDimension.FourState
 open Bipartite Dim
@@ -299,9 +297,7 @@ theorem shear_moves (q : Nat) (hq : 0 < q) :
     reverseList (plusEdges q),reverseList (minusEdges q),reverse_rect q,reverse_disjoint q,
     right_algebra q⟩⟩
 
-/-- Explicit return to the original graph via the two distinct legal
-recodings. This is not a statement identifying the resulting action
-on the dimension triple. -/
+/-- Returns to the original graph via the two legal recodings. -/
 noncomputable def shear_loop (q : Nat) (hq : 0 < q) :
     Conj (pad A 4) (pad A 4) :=
   let l := Classical.choice (shear_moves q hq).1
@@ -513,9 +509,8 @@ private theorem even_image (x : Vec 4) (j : Fin 4) : A x j % 2 = 0 := by
   · intro x y h g; rw [A.add]; omega
   · intro x h; rw [A.neg]; omega
 
-/-- The shear's minimal possible stationary representative delay is its
-specified exponent. This is an algebraic lower bound, not an asserted
-coding radius theorem. -/
+/-- A stationary representative of the shear `shearIso n` has delay at
+least `n + 1`. -/
 theorem shear_min_delay (n k : Nat) (R : Mat 4 4) (h : Represents (shearIso n).act R k) :
     n+1 ≤ k := by
   by_cases hk : n+1 ≤ k

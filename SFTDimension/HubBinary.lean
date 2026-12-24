@@ -199,9 +199,8 @@ theorem hard (L : List Bool → Prop) (p : PolynomialSpace L) :
   · rw [decideBits,r]
     exact (k x).2
 
-/-- Binary input, with unconditional rejection of malformed descriptions.
-The constructor bounds and storage bounds refer to the explicit machines.
-They do not measure the runtime of the Lean evaluator. -/
+/-- Rejects malformed binary descriptions. The constructor and storage
+bounds refer to the explicit machines. -/
 theorem complete :
     (∀ xs, (decideBits xs = true ↔ language xs) ∧ Budgeted xs) ∧
     (∀ L : List Bool → Prop, PolynomialSpace L → ∃ R : Recognizer, Generates L R) :=

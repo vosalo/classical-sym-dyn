@@ -5,10 +5,10 @@ import SFTDimension.LocalCost
 /-!
 # Character of the signed time map
 
-The cost of (T,I) is obtained from the signed orbit-count recurrence.
-This is not a positivity argument or a computation of a signed periodic
-space. First compute the cost of the genuine shift on nonnegative T;
-then use the signed congruence theorem and compare the trace recurrences.
+The cost of `(T,I)` is obtained from the signed orbit-count recurrence.
+For nonnegative `T`, the cost is computed from the shift action.
+Signed congruence and comparison of trace recurrences give the formula
+for arbitrary integer `T`.
 -/
 namespace SFTDimension.Signed
 open Periodic PeriodicAction OrbitCount Bipartite

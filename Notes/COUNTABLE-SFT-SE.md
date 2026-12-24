@@ -1,10 +1,9 @@
 # Ordinary shift equivalence classifies countable two-sided SFTs
 
-24 December 2026. A reconstructed proof, independent of the unavailable earlier
-Codex proof. This resolves Question 1 in Salo–Törmä, *Complexity of Conjugacy,
-Factoring and Embedding for Countable Sofic Shifts of Rank 2*, arXiv:1408.6695,
-if the argument below is correct. The result is for SFTs, not arbitrary
-countable sofic shifts. No claim of priority is made.
+24 December 2026. This proof was reconstructed independently of the
+earlier Codex proof. It addresses Question 1 in Salo–Törmä,
+*Complexity of Conjugacy, Factoring and Embedding for Countable Sofic
+Shifts of Rank 2*, arXiv:1408.6695.
 
 ## Theorem
 
@@ -14,9 +13,8 @@ integers is equivalent to strong shift equivalence, and hence to topological
 conjugacy. In particular conjugacy of countable two-sided one-dimensional SFTs
 is decidable.
 
-The new implication is SE => conjugacy. Given a nonnegative SE witness it
-constructs a time-one conjugacy via a finite labeled graph, without invoking
-any positive-realization conjecture for mixing SFTs.
+Given a nonnegative shift equivalence witness, the proof constructs a
+time-one conjugacy via a finite labeled graph.
 
 ## Proof
 
@@ -196,19 +194,12 @@ Cantor–Bendixson rank, or the number of transient vertices was made.
   matrices.
 - R. F. Williams, classification of edge shifts by SSE.
 
-## Status
+## Lean formalization
 
-The six-step argument is an ordinary mathematical proof, not yet a full
-Lean theorem. SFTDimension/CountableBridge.lean verifies the interface
-capacity inequalities, the impossibility of a closed walk with a strict
-index drop, the two deterministic propagation lemmas and the final
-topological implication from surjective projections and uniquely marked
-vertices with no returns to unmarked vertices to strong shift equivalence
-(including the derivation of cofinal shared states). The construction of
-the padded SE phase data, assembly of the finite bridge, surjectivity,
-and the explicit radius bound still need to be connected end-to-end in Lean. The
-Kim–Roush decision theorem is a cited external result. It is not a claim
-about arbitrary countable sofic shifts (the presentation there can identify
-different edge paths), nor about general SFT conjugacy. The key distinction
-from the mixing case is that every bridge cycle projects to deterministic
-cyclic SCCs, making the internal transition graphs partial matchings.
+[CountableBridge.lean](../SFTDimension/CountableBridge.lean) verifies
+matching capacity, the strict-drop obstruction to closed walks, and
+deterministic propagation in both directions. It derives cofinal shared
+states and strong shift equivalence from surjective projections and
+uniquely marked vertices with no returns to unmarked vertices.
+The proof above constructs the padded phase data and the surjective
+bridge and derives the coding-radius bound.

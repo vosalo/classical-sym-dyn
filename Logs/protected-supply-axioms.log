@@ -1,0 +1,17 @@
+'SFTDimension.Rectangle.Merge.elementary_avoids_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.Merge.elementary_protects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.ExpansionCode.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.scheduled_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.signed_rectangle_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.columnMap_protects' depends on axioms: [propext, Quot.sound]
+'SFTDimension.Rectangle.Positive.Coeff.protected_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.ProtectedChain.periodic_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.Protects.fixes_after_preparation_of_short' depends on axioms: [propext, Quot.sound]
+'SFTDimension.Rectangle.Positive.cancelLists_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.Positive.row_after_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.Positive.col_after_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.Positive.LongStep.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.Positive.LongRoute.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFTDimension.Rectangle.Positive.LongRoute.periodic_loop_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

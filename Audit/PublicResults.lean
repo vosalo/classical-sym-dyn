@@ -1,7 +1,6 @@
 import SFTDimension
 
-/-! A selection of end-to-end checked statements, and their exact scope.
-These statements are not assertions of historical novelty. -/
+/-! Selected theorem signatures and axiom checks. -/
 open SFTDimension
 #check Williams.conjugate_iff
 #check AllSFT.conjugate_iff

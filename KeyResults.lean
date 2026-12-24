@@ -1,29 +1,25 @@
 import SFTDimension
 
-/-!
-Top-level statements for independent checking.  The unqualified
-decision in this file has an explicit domain. The arbitrary primitive
-case still needs a lag bound and a realization theorem.
--/
+/-! Conjugacy decision theorems and bounds for SSE paths. -/
 namespace SFTDimension.Main
 open Signed Signed.Effective Topology LagModulus ArithMixReduce
 variable {d e : Nat} {A : Mat d d} {B : Mat e e}
 
-/-- Total on the stated domain of pairs. Neither a rule nor a search
-bound is supplied. The positive answer contains a two-way block code. -/
+/-- Decides conjugacy on `WanderReturn.Combined`. On positive instances,
+the procedure returns mutually inverse block codes. -/
 theorem decide_with_rules (h : WanderReturn.Combined A B) :
     (MinimalRules.decideWithRules A B h).isSome = true ↔ Conjugate A B :=
   MinimalRules.decideWithRules_iff h
 
-/-- At every cutoff a failed screen gives a strict length lower bound.
-This assertion uses neither of the hypotheses of the general reduction. -/
+/-- A failed screen at cutoff `L` implies that every SSE path has length
+greater than `L`. -/
 theorem lower_bound (x : Primitive A) (y : Primitive B) (L : Nat)
     (miss : SingleLag.check A B L = false) :
     ∀ k, Steps A B k → L < k :=
   fun _ s => SingleLag.strict_lower_bound x y miss s
 
-/-- A verified witness of the least compatible lag. The input need
-not include a conjugacy or a bound on either matrix factor. -/
+/-- Returns the least compatible lag given existence of a compatible
+dimension isomorphism. -/
 def minimumLag (x : Primitive A) (y : Primitive B)
     (u : ∃ U : Iso A B, Compatible U) :=
   MinimalRules.least (SingleLag.check A B) (by
@@ -36,7 +32,7 @@ theorem minimum_le (x : Primitive A) (y : Primitive B)
   Nat.le_of_not_gt (fun lt => (minimumLag x y u).property.2 n lt
     (SingleLag.necessary x y s (Nat.le_refl n)))
 
-/-- The arithmetic object is input data, not a proof of its existence. -/
+/-- Runs the single-lag test at the bound supplied by `limit`. -/
 def primitiveSolver (limit : LagModulus.Limit) : Combine.Solver :=
   fun {i j} X Y _ _ => SingleLag.check X Y (limit.lag i j (max (cap X) (cap Y)))
 

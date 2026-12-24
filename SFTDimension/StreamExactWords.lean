@@ -5,9 +5,8 @@ import SFTDimension.StreamFrameCut
 
 Use the high-precision word classes in §8.2, including the two-slot
 identity loop, to obtain actual signed monomial factorizations on the
-given board. This uses the same-rank normal subgroup theorem, so no
-extra copy of the presentation or additional coordinate is needed.
-No claim on prefix norms of the two resulting factorizations is made.
+given board. The same-rank normal subgroup theorem keeps the construction
+in the original coordinates.
 -/
 namespace SFTDimension.Stream.SeriesSlot
 open Whitehead PresentationModel Precision LayerSymbol DirectCut Shear Recut Interpolate
