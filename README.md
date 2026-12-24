@@ -1,14 +1,17 @@
 # Strong shift equivalence and dimension representations in Lean
 
-This repository contains Lean formalizations and mathematical notes on
-two-sided shifts of finite type (SFTs), their nonnegative integer matrix
-presentations, and their ordered dimension groups.
+The mathlib companion contains a Lean proof of **Boyle’s Positive Rational
+Shift Equivalence Conjecture**. For square, entrywise strictly positive
+rational matrices, shift equivalence over the nonnegative rationals implies
+strong shift equivalence (SSE) over the same semiring.
+[Boyle’s Conjecture 5.1](https://math.umd.edu/~mboyle/papers/ppost10sept.pdf#page=7) ·
+[Lean proof](Boyle.lean#L15) · [Axiom audit](Logs/Rational.log#L13)
 
-## Lean results
+## Other Lean results
 
-- **Williams’s characterization.** Two edge shifts are topologically
-  conjugate exactly when their matrices are related by strong shift
-  equivalence (SSE) over the nonnegative integers. See [`AllSFT.conjugate_iff`](SFTDimension/AllSFT.lean).
+The Std library studies two-sided shifts of finite type (SFTs), their
+nonnegative integer matrix presentations, and their ordered dimension groups.
+
 - **Dimension representation.** The range is the full group of ordered
   dimension automorphisms for every full shift on a nonempty finite alphabet
   and for [one explicit positive 4×4 matrix](Notes/RELEASE-FOURSTATE-RANGE-2026-12-24.md).
@@ -19,6 +22,10 @@ presentations, and their ordered dimension groups.
   periodic matching equations can be individually solvable and jointly
   incompatible. It also derives signed time costs from integer trace
   counts. See [the obstruction audit](Audit/Obstructions.lean).
+
+The library also formalizes Williams’s classical characterization of edge
+shift conjugacy by SSE over the nonnegative integers.
+[`AllSFT.conjugate_iff`](SFTDimension/AllSFT.lean)
 
 ## Mathematical notes
 

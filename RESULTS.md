@@ -4,18 +4,37 @@ Lean names below are in the namespace `SFTDimension` unless noted.
 [PublicResults.lean](Audit/PublicResults.lean) and
 [Obstructions.lean](Audit/Obstructions.lean) list exact Lean statements.
 
+## Boyle’s conjecture and the mathlib companion
+
+**Boyle’s Positive Rational Shift Equivalence Conjecture.** Let $A$ and $B$
+be square, entrywise strictly positive rational matrices, possibly of
+different orders. If they are shift equivalent over the nonnegative
+rationals, then they are strong shift equivalent over the nonnegative
+rationals. `RationalDescent.boyle_finite` proves this by giving a finite
+chain of elementary factorizations with nonnegative rational factors.
+[Boyle’s Conjecture 5.1](https://math.umd.edu/~mboyle/papers/ppost10sept.pdf#page=7) ·
+[Lean proof](Boyle.lean#L15) · [Axiom audit](Logs/Rational.log#L13)
+
+**Scalar stabilization.** `Stabilization.conjugate_multiples` gives
+conjugacy for sufficiently divisible common scalings of strictly positive
+integer matrices with a shift equivalence over the nonnegative rationals.
+[Lean proof](Stabilization.lean#L35)
+
 ## Formalized in the Std library
 
 ### Edge shifts and the dimension representation
 
 | Result | Scope and Lean statements |
 | --- | --- |
-| Williams’s characterization | Conjugacy is equivalent to strong shift equivalence (SSE) over the nonnegative integers for finite nonnegative matrices. `AllSFT.conjugate_iff`, `Williams.conjugate_iff`. |
 | Full shifts | Every ordered dimension automorphism of a full shift on a nonempty finite alphabet is realized. The result transfers along supplied SSEs. `FullRange.surjective`, `FullRange.transfer`. |
 | Explicit positive 4×4 matrix | Every ordered dimension automorphism is realized by an elementary SSE loop with a time-one block code. The image is not finitely generated and contains shears with every dyadic coefficient. `FourState.four_state_surjective`, `FourState.four_state_realization`, `FourState.image_not_finitely_generated`, `FourState.shear_all_coefficients`. [Matrix and proof outline](Notes/RELEASE-FOURSTATE-RANGE-2026-12-24.md) |
 | Powers | Every prescribed ordered dimension isomorphism is realized at all sufficiently large powers under the cofinal identifications, with radius 2 in the powered alphabets. `PowerLift.prescribed`, `PowerLift.realize_at`. |
 | Scalar stabilization | The scaled Baker pair admits a conjugacy when $k$ or $k+1$ divides $q^t$ for positive $q,t$, with coding radius at most $t$ in both directions. `Baker.stabilized`. |
 | Limits of congruence tests | An explicit positive 2×2 family has matching periodic counts, every least period, and passes the specified test at every modulus. The pairs are not shift equivalent. Certain scalings are conjugate. `NoLocalGlobal.no_se`, `passes`, `all_periods`, `stabilized`. |
+
+The library formalizes Williams’s classical characterization of edge shift
+conjugacy by SSE over the nonnegative integers in `AllSFT.conjugate_iff`
+and `Williams.conjugate_iff`. [Lean statement](SFTDimension/AllSFT.lean)
 
 ### Sign–gyration and arithmetic
 
@@ -85,14 +104,3 @@ Lean names below are in the namespace `SFTDimension` unless noted.
 
 [Proof candidates](Notes/ProofCandidates/) and archived research notes
 are kept separately from these statements.
-
-## Formalized in the optional mathlib companion
-
-- `RationalDescent.boyle_finite` concerns strictly positive rational
-  endpoints. Nonnegative rational shift equivalence implies nonnegative
-  rational SSE for these endpoints.
-- `Stabilization.conjugate_multiples` gives conjugacy for sufficiently
-  divisible positive scalings of strictly positive integer matrices given a
-  nonnegative rational shift equivalence.
-
-[Companion statements and axiom checks](Audit/Rational.lean)
