@@ -45,6 +45,13 @@ shift conjugacy by SSE over the nonnegative integers.
 theorem names and hypotheses. [Public Lean statements](Audit/PublicResults.lean)
 lists the exact signatures.
 
+## Provenance
+
+The proof of Boyle’s conjecture was completed before Claude’s reported
+resolution of the SFT conjugacy problem. The results dated 24 December
+2026 were obtained under an explicit instruction to work without
+consulting Claude’s conjugacy results.
+
 ## Build and verification
 
 The default library uses Lean 4.28.0 and Std. With elan installed, run
