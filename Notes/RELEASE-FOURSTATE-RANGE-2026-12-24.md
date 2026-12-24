@@ -147,22 +147,12 @@ and Quot.sound. Both principal endpoints were printed and checked.
 No fresh clean rebuild was performed for this incremental release.
 No computational research (solver/search/benchmark) was run.
 
-## Relation to the research program
+## Scope
 
-This gives the negative answer to the finite-generation question in
-Boyle–Schmieding, *Symbolic dynamics and the stable algebra of matrices*
-(arXiv:2006.01051v3), Problem 7.8.4. The example answers the range
-question for this particular primitive matrix, not for all matrices.
-It does not rely on any sign–gyration sufficiency conjecture or on
-a general lifting theorem. No historical priority claim is made.
-
-The next theoretical target is to abstract the tracked, physical
-positive recut calculus beyond this disjoint-support square-zero case.
-Merely having a signed integer or rational equality does not give the
-required supply and delay tracking; the main bottleneck in arbitrary
-primitive SSE is still the general positive realization of an allowed
-dimension map. In particular this argument does not resolve the
-Baker k=11 conjugacy, general mixing SFT decidability, general SFT
-decidability or complexity. The fixed-subshift stabilizer and radius
-statements for the family remain in the mathematical note and have not
-been entirely checked in Lean.
+The example answers the finite-generation question in Boyle–Schmieding,
+*Symbolic dynamics and the stable algebra of matrices*
+(arXiv:2006.01051v3), Problem 7.8.4. The Lean range theorem concerns
+the explicit matrix above. The
+[family writeup](FourState/Four-state-image.md) gives the general
+even-parameter construction, abstract group description, stabilizer
+statement, and coding-radius bounds.

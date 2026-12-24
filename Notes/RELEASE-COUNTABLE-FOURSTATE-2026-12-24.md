@@ -1,8 +1,8 @@
 # Update: countable SFT conjugacy and the explicit four-state family
-24 December 2026.
+24 December 2026. This checkpoint predates the
+[completed four-state range formalization](RELEASE-FOURSTATE-RANGE-2026-12-24.md).
 
-- Reconstructed the countable SFT proof from scratch. No earlier Codex
-  proof file was located. The current proof works for arbitrary periods
+- The [countable SFT proof](COUNTABLE-SFT-SE.md) works for arbitrary periods
   and transient vertices. It reduces conjugacy to ordinary SE, using
   the established Kim–Roush theorem. The note includes the phase-count
   saturation, an explicit matching with strict index decrease, and a
@@ -23,8 +23,3 @@
   incremental audit is fresh; the earlier clean rebuild/replay record
   remains in the previous release note. No fresh full clean rebuild
   or mathlib companion verification was performed.
-- No proof of decidability in the general mixing case, no new
-  general complexity classification, no claim of historical priority.
-- Next: formalize the countable phase matching and bridge assembly;
-  for four-state, track the dimension map of weighted recuts. These
-  are separate from the outstanding general primitive realization.
