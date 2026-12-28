@@ -1,7 +1,7 @@
 # Two-sided shifts of finite type in Lean
 
-**Main result 1.** A total Lean decision procedure for topological
-conjugacy of two-sided one-dimensional shifts of finite type. The same
+**Main result 1.** A total Lean **decision procedure for topological
+conjugacy of two-sided one-dimensional shifts of finite type**. The same
 procedure decides strong shift equivalence (SSE) over the nonnegative
 integers. [Core theorem](SFTDimension/TotalDecision.lean) ·
 [Statement in terms of paths and matrices](Audit/Standalone.lean)
