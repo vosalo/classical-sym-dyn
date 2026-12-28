@@ -18,11 +18,20 @@ directly in terms of bilateral paths and elementary matrix factorizations.
 [Core theorem](SFTDimension/TotalDecision.lean) ·
 [Standalone statement](Audit/Standalone.lean)
 
-## Ordinary shift equivalence and marked realization
+## Ordinary shift equivalence is decidable
+
+`RawMatrixDecision.ordinaryRun` is a terminating algorithm that decides
+whether any two finite square nonnegative integer matrices are shift
+equivalent over the nonnegative integers. `RawMatrixDecision.ordinary_spec`
+proves that it returns `true` exactly when there are nonnegative integer
+factors and a lag satisfying the four shift-equivalence equations.
+[Algorithm](SFTDimension/PhaseOrdinary.lean#L67) ·
+[Correctness theorem](SFTDimension/PhaseFinal.lean#L45)
+
+## Marked realization
 
 | Result | Scope and Lean statements |
 | --- | --- |
-| Ordinary shift equivalence | `RawMatrixDecision.ordinary_spec` characterizes a separate Boolean test by the four nonnegative-integer SE equations. [Lean source](SFTDimension/PhaseFinal.lean) |
 | Prescribed action for mixing shifts | For primitive matrices, `ExactRange.canonical_range` characterizes the dimension actions of time-one block isomorphisms by simultaneous signed compatibility. If the source has every least period from two onward, `ExactRange.every_map` realizes every ordered dimension isomorphism. [Lean source](SFTDimension/ExactRange.lean) |
 | Prescribed action for arbitrary presentations | `Shear.Recur.Total.rawMarked_spec` tests realization of the ordered dimension map given by valid SE data. It also characterizes realization by simultaneous eventual padding of the two supplied factors. [Lean source](SFTDimension/RecurRange.lean) |
 | Baker pairs | `Baker.conjugate` and `Baker.strong` give time-one conjugacy and SSE for every $k\ge 2$. `Baker.eleven` states both conclusions at $k=11$. [Lean source](SFTDimension/BakerTimeOne.lean) |
