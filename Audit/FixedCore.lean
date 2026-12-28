@@ -1,0 +1,32 @@
+import SFTDimension
+open SFTDimension
+#print axioms LoopOutsplit.Spec.split
+#print axioms LoopOutsplit.Spec.preserves_hub
+#print axioms RankTiling.padding_keeps
+#print axioms RankTiling.tracked
+#print axioms IsolateLoop.extract_from_split
+#print axioms IsolateLoop.extract_pick_orbit
+#print axioms IsolateLoop.split_other_orbit
+#print axioms CoreSchedule.prepare
+#print axioms IsolatedInventory.Normal.classify
+#print axioms IsolatedInventory.cycle_bijection
+#print axioms IsolatedInventory.counts_eq
+#print axioms IsolatedInventory.rank_eq
+#print axioms CoreExtract.loop
+#print axioms CoreExtract.nonloop
+#print axioms CoreExtract.prepare
+#print axioms CoreExtract.precision_rank
+#print axioms CoreExtract.Mark.reserved_bound
+#print axioms CoreExtract.Mark.mass_bound
+#print axioms MergeRouteAction.LongRoute.loop_action_exits
+#print axioms MergeRouteAction.LongRoute.open_action_exits
+#print axioms MergeRouteAction.LongRoute.loop_action_avoidingCover
+#print axioms MergeRouteAction.LongRoute.open_action_avoidingCover
+#print axioms MergeRouteAction.ExpansionCode.common_support
+#print axioms MergeRouteAction.Buffered.eventual_incoming
+#print axioms MergeRouteAction.ExpansionCode.reflected_cover_action
+#print axioms MultiBridgeAssembly.encoded_iff
+#print axioms MultiBridgeAssembly.encoded_shift_equivalent
+#print axioms MultiBridgeAssembly.encoded_iff_map
+#print axioms MultiBridgeAssembly.encoded_shapes
+#print axioms MultiBridgeAssembly.encoded_decide

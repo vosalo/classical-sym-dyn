@@ -1,0 +1,34 @@
+import SFTDimension
+open SFTDimension
+#print axioms AnalyticMatrix.nested_params
+#print axioms OrderedScale.nested_params
+#print axioms ArchFloor.floor
+#print axioms OrderedWordEndpoint.shared_endpoint
+#print axioms ExactAnalyticCompletion.uniform
+#print axioms AnalyticSpareBounds.polynomial_root_bound_one_generic
+#print axioms AnalyticTrackBridge.local_twoSpare
+#print axioms AnalyticStableTrack.concrete_track
+#print axioms AnalyticPathSampling.common_exact_tracks
+#print axioms AnalyticJointError.uniform_exact_trace
+#print axioms AnalyticJointError.Trace.finite_supply_stop
+#print axioms AnalyticStreamBridge.word_supply_stop
+#print axioms AnalyticStreamBridge.physical_word_eq
+#print axioms StableFactorInverse.StableFactorization.hasInverse
+#print axioms StableFactorInverse.normalized_quotient_uniform
+#print axioms PolynomialEval.normalized_root
+#print axioms PolynomialEval.MatrixEval.mul
+#print axioms SeriesAdjugate.adjugate_left
+#print axioms SeriesAdjugate.adjugate_right
+#print axioms SeriesAdjugate.adjugate_finite
+#print axioms PerronLift.lift_unit
+#print axioms PerronLift.matrix_quotient_uniform
+#print axioms PerronRootLift.lift_root_uniform
+#print axioms PerronRootLift.span_from_minor
+#print axioms PerronRootLift.lift_lipschitz
+#print axioms PerronPathLift.lift_path
+#print axioms PerronPathLift.inversePath
+#print axioms PerronPathLift.lift_endpoint
+#print axioms HubPaddingSupply.ReturnPrefix.prepare_based
+#print axioms HubPaddingSupply.UniformPadding.realizes
+#print axioms HubPaddingSupply.DeletedGrowth.primitive_padding
+#print axioms PerronTrace.uniform_stabilizer_trace

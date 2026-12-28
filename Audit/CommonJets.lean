@@ -1,0 +1,35 @@
+import SFTDimension
+open SFTDimension
+#print axioms IsolateShort.clean_next
+#print axioms IsolateShort.prepare_finite
+#print axioms IsolateShort.prepare_tracked
+#print axioms ShortWindow.separates
+#print axioms ShortWindow.exists_window
+#print axioms ShortWindow.rank_lower
+#print axioms ShortCycleTable.clean
+#print axioms ShortCycleTable.unique_out
+#print axioms ShortCycleTable.unique_in
+#print axioms ShortCycleTable.unitIso
+#print axioms ShortCycleTable.primitive
+#print axioms HubVisits.row
+#print axioms HubVisits.elementary
+#print axioms HubVisits.Keeps.reverse
+#print axioms HubVisits.outsplit
+#print axioms BridgeSylvester.certified_bridge_iff
+#print axioms BridgeSpectral.semisimple_bridge_iff
+#print axioms BridgeSylvesterSharp.primitive_iff_signed
+#print axioms BridgeSylvesterSharp.jordan_fails
+#print axioms MultiBridgeImage.aligned
+#print axioms MultiBridgeImage.realized
+#print axioms MultiBridgeImage.grouped_shift_equivalence
+#print axioms MultiBridgeImage.restrict_mask_product
+#print axioms MultiBridgeImage.transport_component
+#print axioms MultiBridgeImage.product_diag
+#print axioms MultiBridgeImage.extract_initial
+#print axioms MultiBridgeImage.extract_terminal
+#print axioms MergeRouteAction.elementary_column_loops
+#print axioms MergeRouteAction.LongRoute.loop_action
+#print axioms MergeRouteAction.LongRoute.loop_action_shortLoops
+#print axioms MergeRouteAction.Data.elementary_row_cover
+#print axioms MergeRouteAction.Data.elementary_column_cover
+#print axioms MultiBridgeImage.matched_precedes

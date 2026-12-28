@@ -1,0 +1,36 @@
+import SFTDimension
+open SFTDimension
+#print axioms ActiveBoard.pad_comp
+#print axioms ActiveBoard.pad_error
+#print axioms ActiveBoard.retained_loop_rank
+#print axioms HubChart.ProtectedHub.uniform_embedded_perron
+#print axioms PerronMinorStable.minor_family_uniform
+#print axioms PerronComparisonTrace.uniform_original_family_trace
+#print axioms HubChart.ProtectedHub.uniform_family_completion
+#print axioms HubChart.LowPlan.realize
+#print axioms SupportedLayerCorrection.pair_finite_correction
+#print axioms PairEndpointCorrection.corrected_pair_right
+#print axioms HubChart.ProtectedHub.pair_physical_from_identity
+#print axioms Interpolate.interpolate_both
+#print axioms Interpolate.normalize_both
+#print axioms MergeRouteAction.Data.retime_at_cut
+#print axioms WeightedPresentation.weighted
+#print axioms WeightedPresentation.retime_quotient
+#print axioms WeightedPresentation.Panel.cancel_low
+#print axioms WeightedPresentation.missing_chart
+#print axioms WeightedPresentation.extract_needed_charts
+#print axioms WeightedPresentation.chart_rank_bound
+#print axioms WeightedPresentation.mark_live
+#print axioms WeightedWalkCount.count_card
+#print axioms WeightedWalkCount.counts_resolvent
+#print axioms WeightedWalkCount.equal_based_cofactor
+#print axioms HubCofactor.cofactor_deleted
+#print axioms PolynomialDetUnit.deleted_det_comparison
+#print axioms ReturnRenewal.Cyclic.hit_card
+#print axioms CommonHubMatching.live_chart_pair
+#print axioms CoreExtract.prepare_aligned_pair
+#print axioms ReturnRenewal.UnitChart.first_eventual_rich
+#print axioms ReturnRenewal.family_menu
+#print axioms HubChart.SharedPreparation.aligned_common_chart
+#print axioms PerronLift.matrix_quotient_rank_free
+#print axioms PerronLift.root_quotient_rank_free

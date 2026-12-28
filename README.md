@@ -1,9 +1,15 @@
-# Strong shift equivalence and dimension representations in Lean
+# Two-sided shifts of finite type in Lean
+
+The Std library gives a total Boolean decision procedure for topological
+conjugacy of two-sided edge shifts and for strong shift equivalence (SSE)
+over the nonnegative integers. The presenting matrices can have different
+finite orders. [Core theorem](SFTDimension/TotalDecision.lean) ·
+[Statement in terms of paths and matrices](Audit/Standalone.lean)
 
 The mathlib companion contains a Lean proof of **Boyle’s Positive Rational
 Shift Equivalence Conjecture**. For square, entrywise strictly positive
 rational matrices, shift equivalence over the nonnegative rationals implies
-strong shift equivalence (SSE) over the same semiring.
+strong shift equivalence over the same semiring.
 [Boyle’s Conjecture 5.1](https://math.umd.edu/~mboyle/papers/ppost10sept.pdf#page=7) ·
 [Lean proof](Boyle.lean#L15) · [Axiom audit](Logs/Rational.log#L13)
 
@@ -12,6 +18,20 @@ strong shift equivalence (SSE) over the same semiring.
 The Std library studies two-sided shifts of finite type (SFTs), their
 nonnegative integer matrix presentations, and their ordered dimension groups.
 
+- **Prescribed dimension actions.** For primitive presentations, an
+  ordered dimension isomorphism is realized by a time-one block
+  isomorphism exactly when it satisfies simultaneous sign–gyration
+  compatibility. If the source has every least period from two onward,
+  every ordered dimension isomorphism is realized.
+  [Marked range](SFTDimension/ExactRange.lean)
+- **Witnesses and bounds.** Positive decisions yield elementary SSE
+  factors and mutually inverse local rules. The two matrix orders and
+  an entry bound determine computable bounds on chain length and coding
+  radius. [Chain certificates](SFTDimension/PeakExport.lean) ·
+  [Rules and bounds](SFTDimension/TotalBounds.lean)
+- **Baker pairs.** The explicit Baker pairs are conjugate at time one
+  for every parameter $k\ge 2$, including $k=11$.
+  [Baker time-one theorem](SFTDimension/BakerTimeOne.lean)
 - **Dimension representation.** The range is the full group of ordered
   dimension automorphisms for every full shift on a nonempty finite alphabet
   and for [one explicit positive 4×4 matrix](Notes/RELEASE-FOURSTATE-RANGE-2026-12-24.md).
@@ -49,7 +69,6 @@ shift conjugacy by SSE over the nonnegative integers.
 - **Four-state family.** The [family writeup](Notes/FourState/Four-state-image.md)
   extends the example to an even-parameter family and gives an abstract
   group description, stabilizer results, and coding-radius bounds.
-
 - **Relative realization.** The proof candidates concern unipotent
   dimension actions and finite-index relative range for mixing SFTs,
   with pointwise fixation of a proper subshift.
@@ -72,9 +91,8 @@ consulting Claude’s conjugacy results.
 
 The default library uses Lean 4.28.0 and Std. With elan installed, run
 [`sh check.sh`](check.sh) in a POSIX shell. It builds [the core library](SFTDimension.lean)
-and checks the public statements and axiom audits. The
-[saved whole-library audit](Logs/protected-supply-full-audit.log) records
-379 project modules and the axioms `propext`, `Quot.sound`, and `Classical.choice`.
+and checks the public statements and axiom audits, including the
+[standalone decision theorem](Audit/Standalone.lean).
 
 The optional [mathlib companion](lakefile.mathlib.toml) covers rational
 positive SSE and scalar stabilization. To check it, run these commands

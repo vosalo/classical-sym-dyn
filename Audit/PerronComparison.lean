@@ -1,0 +1,32 @@
+import SFTDimension
+open SFTDimension
+#print axioms PerronHomotopy.left_homotopy
+#print axioms PerronRayComponent.positive_component
+#print axioms PerronEndpointTrace.uniform_endpoint_trace
+#print axioms PerronMinorStable.minor_near_uniform
+#print axioms PerronInitialCorrection.align_uniform
+#print axioms PerronInitialPath.align_path_uniform
+#print axioms PerronComparisonPath.comparison_paths
+#print axioms PerronComparisonTrace.uniform_original_trace
+#print axioms CongruenceLayerCorrection.layer_correction
+#print axioms CongruenceLayerCorrection.power_correction
+#print axioms CongruenceLayerCorrection.finite_correction
+#print axioms CongruenceComparisonCorrection.corrected_right
+#print axioms CrossPresentationLift.exists_iff_jets
+#print axioms CrossPresentationDefect.Comparison.zero_iff
+#print axioms CrossResidualClass.difference_iff
+#print axioms CrossResidualClass.zero_iff_of_base
+#print axioms StreamNormalEndpoint.normal_certificate
+#print axioms StreamBalancedEndpoint.cross_certificates
+#print axioms StreamComparisonMatrix.balanced_matrix
+#print axioms OrderedEndpointProperties.rel_endpoint_properties
+#print axioms CoreComparisonBounds.uniform_common_hub
+#print axioms CoreSupportTransport.hub_split_error_bound
+#print axioms CoreComparisonResidual.actual_endpoint_tail
+#print axioms CoreComparisonResidual.right_step_bound
+#print axioms CoreComparisonResidual.left_step_bound
+#print axioms HubChart.ProtectedHub.lift_route
+#print axioms HubChart.ProtectedHub.completion
+#print axioms HubChart.ProtectedHub.completion_from
+#print axioms HubChart.ProtectedHub.choose_envelope
+#print axioms HubChart.ProtectedHub.ActiveTrace.logical_endpoint

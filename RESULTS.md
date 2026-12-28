@@ -4,6 +4,39 @@ Lean names below are in the namespace `SFTDimension` unless noted.
 [PublicResults.lean](Audit/PublicResults.lean) and
 [Obstructions.lean](Audit/Obstructions.lean) list exact Lean statements.
 
+## Total decision and marked realization
+
+| Result | Scope and Lean statements |
+| --- | --- |
+| Conjugacy and SSE | `Shear.Full.run_spec` proves that one Boolean decides both relations for arbitrary finite nonnegative integer matrices of independent orders, including reducible presentations and transient vertices. `Standalone.decision` states the result using paths, continuity on finite windows, and elementary factorizations. [Core](SFTDimension/TotalDecision.lean) · [Standalone statement](Audit/Standalone.lean) |
+| Ordinary shift equivalence | `RawMatrixDecision.ordinary_spec` characterizes a separate Boolean test by the four nonnegative-integer SE equations. [Lean source](SFTDimension/PhaseFinal.lean) |
+| Prescribed action for mixing shifts | For primitive matrices, `ExactRange.canonical_range` characterizes the dimension actions of time-one block isomorphisms by simultaneous signed compatibility. If the source has every least period from two onward, `ExactRange.every_map` realizes every ordered dimension isomorphism. [Lean source](SFTDimension/ExactRange.lean) |
+| Prescribed action for arbitrary presentations | `Shear.Recur.Total.rawMarked_spec` tests realization of the ordered dimension map given by valid SE data. It also characterizes realization by simultaneous eventual padding of the two supplied factors. [Lean source](SFTDimension/RecurRange.lean) |
+| Baker pairs | `Baker.conjugate` and `Baker.strong` give time-one conjugacy and SSE for every $k\ge 2$. `Baker.eleven` states both conclusions at $k=11$. [Lean source](SFTDimension/BakerTimeOne.lean) |
+
+### Certificates and bounds
+
+- **Rules and uniform bounds.** `Shear.Full.rules_iff` proves when the
+  procedure returns mutually inverse local rules. `radius_iff` and
+  `uniform_chain` give computable bounds on coding radius and chain
+  length in terms of the two orders and an entry bound.
+  [Lean source](SFTDimension/TotalBounds.lean)
+- **Elementary SSE certificates.** `Peak.decideWithProof_spec` gives
+  verifiable factor lists for positive instances and proves that a
+  negative answer excludes every such list. `SFTCertificate.sound` and
+  `SFTCertificate.complete` verify the chain-checking interface.
+  [Certificate procedure](SFTDimension/PeakExport.lean) · [Checker](SFTDimension/PeakCheck.lean)
+- **Shortest chains and width–length tradeoffs.** For primitive inputs,
+  `RawMatrixDecision.shortest_spec` gives a shortest SSE chain when one
+  exists. For endpoints whose edges all lie on cycles,
+  `Peak.profile_spec` gives the Pareto-minimal width and length pairs
+  and their witnesses. [Shortest chains](SFTDimension/ShortestCertificate.lean) ·
+  [Width–length profile](SFTDimension/PeakFinal.lean)
+- **Coding-radius lower bound.** For the explicit conjugate positive
+  two-state family in `SlowLag`, the forward and inverse coding radii
+  $m,r$ of any block isomorphism satisfy $n+2\le 20\max(m,r)+6$.
+  [Lean source](SFTDimension/SlowLag.lean)
+
 ## Boyle’s conjecture and the mathlib companion
 
 **Boyle’s Positive Rational Shift Equivalence Conjecture.** Let $A$ and $B$
@@ -20,7 +53,7 @@ conjugacy for sufficiently divisible common scalings of strictly positive
 integer matrices with a shift equivalence over the nonnegative rationals.
 [Lean proof](Stabilization.lean#L35)
 
-## Formalized in the Std library
+## Further results in the Std library
 
 ### Edge shifts and the dimension representation
 
@@ -103,7 +136,7 @@ and `Williams.conjugate_iff`. [Lean statement](SFTDimension/AllSFT.lean)
   $h!$ representatives covering the relative image cosets.
   [Theorems and hypotheses](SFTDimension/VirtualRange.lean)
 
-### Algorithms and their input domains
+### Earlier algorithms and complexity results
 
 - **Eventual rank one.** Terminating ordinary and compatible comparison
   when either primitive input has eventual rank one.
@@ -123,6 +156,17 @@ and `Williams.conjugate_iff`. [Lean statement](SFTDimension/AllSFT.lean)
   gives existence of a conjugacy from a compatible ordered dimension
   isomorphism. `LagModulus.Limit` supplies an executable uniform
   compatible-lag bound. [Exact statement](KeyResults.lean)
+
+### Products with full shifts
+
+Suppose two primitive matrices are shift equivalent over the
+nonnegative integers and the first has a loop. Their products with the
+full $q$-shift are conjugate for every $q\ge 2$. Scaling both matrices
+by $q$ preserves primitivity and shift equivalence. The scaled loop has
+two distinct edge copies, so a word using one copy exactly once gives
+an orbit of each least period from two onward. The scaled matrices
+therefore satisfy `ExactRange.se_iff_strong`.
+[Lean criterion](SFTDimension/BakerTimeOne.lean#L37)
 
 ## Mathematical arguments and their Lean coverage
 

@@ -181,6 +181,28 @@ theorem split_strong {X Y : Type} {P Q : Part X} {f : X → Int → Y} {s : Int}
   obtain ⟨R,S,rs,sr⟩ := split_step hs mp kf h
   exact .step R S rs sr
 
+/-- The actual oriented factors, not merely an existential factorization.
+For a future split they regroup at the present time. -/
+theorem split_future_factors {X Y : Type} {P Q : Part X} {f : X → Int → Y}
+    (mp : P.Markov) (kf : Known P f) (h : Split P Q f 1) :
+    (inc (fun p q => ∃ x t, P.obs x t = p ∧ Q.obs x t = q)).thenM
+      (inc (fun q p => ∃ x t, Q.obs x t = q ∧ P.obs x (t+1) = p)) = P.mat ∧
+    (inc (fun q p => ∃ x t, Q.obs x t = q ∧ P.obs x (t+1) = p)).thenM
+      (inc (fun p q => ∃ x t, P.obs x t = p ∧ Q.obs x t = q)) = Q.mat :=
+  ⟨(factors_P kf h).product,(factors_Q (.inl rfl) mp kf h).product⟩
+
+/-- For a past split the factors are oriented from Q to P, so that
+the inverse of the forward regrouping preserves physical time. -/
+theorem split_past_factors {X Y : Type} {P Q : Part X} {f : X → Int → Y}
+    (mp : P.Markov) (kf : Known P f) (h : Split P Q f (-1)) :
+    (inc (fun q p => ∃ x t, P.obs x t = p ∧ Q.obs x t = q)).thenM
+      (inc (fun p q => ∃ x t, Q.obs x t = q ∧ P.obs x (t+(-1)) = p)) = Q.mat ∧
+    (inc (fun p q => ∃ x t, Q.obs x t = q ∧ P.obs x (t+(-1)) = p)).thenM
+      (inc (fun q p => ∃ x t, P.obs x t = p ∧ Q.obs x t = q)) = P.mat := by
+  have a := (factors_P kf h).reverse.product
+  have b := (factors_Q (.inr rfl) mp kf h).reverse.product
+  rw [jump_back] at a b
+  exact ⟨b,a⟩
+
 end
 end SFTDimension.Williams
-

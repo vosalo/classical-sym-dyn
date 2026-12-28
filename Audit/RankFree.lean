@@ -1,0 +1,32 @@
+import SFTDimension
+open SFTDimension
+#print axioms WeightedPerronPaths.comparison_weighted_paths
+#print axioms WeightedPerronPaths.align_weighted_path
+#print axioms RankFreeSpectralReference.reference_spectral_uniform
+#print axioms RankFreeReferenceAdjugate.reference_perturbation
+#print axioms RankFreeDiscountRounding.round_weighted_discount
+#print axioms RankFreeScaledSmallRoute.small_weighted_route
+#print axioms RankFreeCapNorm.EntryCaps.right_weighted
+#print axioms RankFreeCapNorm.EntryCaps.left_scaled
+#print axioms RankFreeCapNorm.RightWeightBound.comp
+#print axioms Supply.Family.threshold_seed_gap
+#print axioms Supply.Family.uniform_relative
+#print axioms Rectangle.Positive.RelativeRoute.chain
+#print axioms HubChart.MatrixRoute.shifted_chain
+#print axioms HubChart.relative_of_scaled_cap
+#print axioms HubChart.ProtectedHub.filtered_charts
+#print axioms CoreExtract.Mark.deletion_inverse_col_bound
+#print axioms CoreExtract.Mark.protected_affine_connectors
+#print axioms WeightedMergeDeterminant.det_row_expand
+#print axioms WeightedMergeDeterminant.det_column_expand
+#print axioms WeightedMergeDeterminant.cofactor_row_expand
+#print axioms WeightedMergeDeterminant.cofactor_column_expand
+#print axioms LoopOutsplitDeterminant.det_split
+#print axioms LoopOutsplitDeterminant.cofactor_split
+#print axioms RankFreeCapNorm.DiscountBurst.error
+#print axioms HubChart.MatrixRoute.shifted_conjugate
+#print axioms ReturnPathMass.firstMass_of_budget
+#print axioms WeightedBasedTiling.based_counts_transport
+#print axioms WeightedBasedTiling.hub_cofactor_invariant
+#print axioms HubChart.ProtectedHub.zero_row_charts
+#print axioms RankFreeCapNorm.RightWeightBound.chart

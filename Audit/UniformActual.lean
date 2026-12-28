@@ -1,0 +1,35 @@
+import SFTDimension
+open SFTDimension
+#print axioms StabilizedPaidShape.embed_weight
+#print axioms StabilizedPaidShape.place_trace_six
+#print axioms PaidRadiusTransfer.old_column_prefix
+#print axioms PrepaidPorts.Board.SmallWitness.compile_virtual
+#print axioms CommonHubMatching.PreparedPair.table_conjugacy
+#print axioms UniformActualCompiler.uniform
+#print axioms UniformCappedReference.references
+#print axioms UniformCappedPair.pair
+#print axioms UniformPreparedClosure.closure
+#print axioms PackedHighComparison.high_lift
+#print axioms StableComparisonInvariant.independent
+#print axioms ExactBalancedCompiler.exact_units
+#print axioms AcceptedHighUnits.accepted
+#print axioms ActualAcceptedCertificate.certificate
+#print axioms UniformAcceptedClosure.closure
+#print axioms CommonHubMatching.PreparedPair.uniform_supplier_exists
+#print axioms NormalizedPresentationDet.invariant
+#print axioms WeightedTableDet.dim_invariant
+#print axioms ExactBalancedCompiler.weighted_exact_ray_from_cofactor
+#print axioms SteinbergSplitKernel.relativeToHigh_inj
+#print axioms SteinbergSplitKernel.relativeToHigh_onto
+#print axioms SteinbergSplitKernel.fullOrder_of_classical_inputs
+#print axioms Signed.Countdown.RightRoot.right_root
+#print axioms Signed.Countdown.left_root_inverse
+#print axioms Signed.Countdown.right_root_inverse
+#print axioms Signed.Countdown.Expr.transport
+#print axioms Signed.Countdown.compose_base
+#print axioms Signed.Countdown.realize_left
+#print axioms Signed.Countdown.realize_left_inverse
+#print axioms Signed.Countdown.realize_right
+#print axioms Signed.Countdown.realize_right_inverse
+#print axioms Signed.Countdown.Realizes.then
+#print axioms Signed.Walk.independent_base
