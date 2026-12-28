@@ -1,12 +1,12 @@
 # Two-sided shifts of finite type in Lean
 
-**Main result 1.** A total Lean **decision procedure for topological
+**Main result 1.** A **decision procedure for topological
 conjugacy of two-sided one-dimensional shifts of finite type**. The same
 procedure decides strong shift equivalence (SSE) over the nonnegative
 integers. [Core theorem](SFTDimension/TotalDecision.lean) ·
 [Statement in terms of paths and matrices](Audit/Standalone.lean)
 
-**Main result 2.** A Lean proof of **Boyle’s Positive Rational Shift
+**Main result 2.** A proof of **Boyle’s Positive Rational Shift
 Equivalence Conjecture**. For square, entrywise strictly positive
 rational matrices, shift equivalence over the nonnegative rationals
 implies strong shift equivalence over the same semiring.
