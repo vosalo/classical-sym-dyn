@@ -1,17 +1,40 @@
 # Two-sided shifts of finite type in Lean
 
-The Std library gives a total Boolean decision procedure for topological
-conjugacy of two-sided edge shifts and for strong shift equivalence (SSE)
-over the nonnegative integers. The presenting matrices can have different
-finite orders. [Core theorem](SFTDimension/TotalDecision.lean) ·
+**Main result 1.** A total Lean decision procedure for topological
+conjugacy of two-sided one-dimensional shifts of finite type. The same
+procedure decides strong shift equivalence (SSE) over the nonnegative
+integers. [Core theorem](SFTDimension/TotalDecision.lean) ·
 [Statement in terms of paths and matrices](Audit/Standalone.lean)
 
-The mathlib companion contains a Lean proof of **Boyle’s Positive Rational
-Shift Equivalence Conjecture**. For square, entrywise strictly positive
-rational matrices, shift equivalence over the nonnegative rationals implies
-strong shift equivalence over the same semiring.
+**Main result 2.** A Lean proof of **Boyle’s Positive Rational Shift
+Equivalence Conjecture**. For square, entrywise strictly positive
+rational matrices, shift equivalence over the nonnegative rationals
+implies strong shift equivalence over the same semiring.
 [Boyle’s Conjecture 5.1](https://math.umd.edu/~mboyle/papers/ppost10sept.pdf#page=7) ·
 [Lean proof](Boyle.lean#L15) · [Axiom audit](Logs/Rational.log#L13)
+
+## Provenance and verification
+
+Our research thread reported a proposed proof of Boyle’s conjecture
+at **09:53:07 on 21 December 2026 (UTC+02:00)**. Our chronology places
+Claude’s reported resolution of conjugacy on the following day. The
+completed Lean proof of Boyle’s conjecture was reported at
+**12:17:46 on 23 December 2026 (UTC+02:00)**.
+
+The Boyle proof encouraged us to pursue the conjugacy problem. After
+learning of Claude’s result, we reviewed the project chats for possible
+consultation of that work. The instructions for the 24 December 2026
+work excluded literature dated after 30 November 2026, including
+Claude’s conjugacy results. To the best of our knowledge, we obtained
+the decision proof without consulting Claude’s paper.
+
+The research thread reported the general conjugacy theorem and a
+successful Lean rebuild by **07:40 on 27 December 2026 (UTC+02:00)**.
+A fresh local Lean check of `Standalone.decision` completed at
+**10:11:39 on 28 December 2026 (UTC+02:00)**.
+
+The conjugacy proof uses the libraries bundled with Lean. The proof of
+Boyle’s conjecture uses the separate Mathlib build.
 
 ## Other Lean results
 
@@ -79,13 +102,6 @@ shift conjugacy by SSE over the nonnegative integers.
 [Results and formalization status](RESULTS.md) gives a fuller inventory with
 theorem names and hypotheses. [Public Lean statements](Audit/PublicResults.lean)
 lists the exact signatures.
-
-## Provenance
-
-The proof of Boyle’s conjecture was completed before Claude’s reported
-resolution of the SFT conjugacy problem. The results dated 24 December
-2026 were obtained under an explicit instruction to work without
-consulting Claude’s conjugacy results.
 
 ## Build and verification
 
