@@ -4,11 +4,24 @@ Lean names below are in the namespace `SFTDimension` unless noted.
 [PublicResults.lean](Audit/PublicResults.lean) and
 [Obstructions.lean](Audit/Obstructions.lean) list exact Lean statements.
 
-## Total decision and marked realization
+## Conjugacy of two-sided one-dimensional SFTs is decidable
+
+Given any two finite square nonnegative integer matrices, a terminating
+algorithm answers whether their two-sided edge shifts are topologically
+conjugate. The matrices may have different sizes, and their graphs may
+be reducible or contain transient vertices.
+
+The same algorithm decides strong shift equivalence (SSE) over the
+nonnegative integers. In Lean, `SFTDimension.Shear.Full.run_spec` proves
+both correctness statements. `Standalone.decision` states the result
+directly in terms of bilateral paths and elementary matrix factorizations.
+[Core theorem](SFTDimension/TotalDecision.lean) ·
+[Standalone statement](Audit/Standalone.lean)
+
+## Ordinary shift equivalence and marked realization
 
 | Result | Scope and Lean statements |
 | --- | --- |
-| Conjugacy and SSE | `Shear.Full.run_spec` proves that one Boolean decides both relations for arbitrary finite nonnegative integer matrices of independent orders, including reducible presentations and transient vertices. `Standalone.decision` states the result using paths, continuity on finite windows, and elementary factorizations. [Core](SFTDimension/TotalDecision.lean) · [Standalone statement](Audit/Standalone.lean) |
 | Ordinary shift equivalence | `RawMatrixDecision.ordinary_spec` characterizes a separate Boolean test by the four nonnegative-integer SE equations. [Lean source](SFTDimension/PhaseFinal.lean) |
 | Prescribed action for mixing shifts | For primitive matrices, `ExactRange.canonical_range` characterizes the dimension actions of time-one block isomorphisms by simultaneous signed compatibility. If the source has every least period from two onward, `ExactRange.every_map` realizes every ordered dimension isomorphism. [Lean source](SFTDimension/ExactRange.lean) |
 | Prescribed action for arbitrary presentations | `Shear.Recur.Total.rawMarked_spec` tests realization of the ordered dimension map given by valid SE data. It also characterizes realization by simultaneous eventual padding of the two supplied factors. [Lean source](SFTDimension/RecurRange.lean) |
